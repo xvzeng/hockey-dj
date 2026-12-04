@@ -134,7 +134,7 @@ window.HOCKEY_DJ_TRACKS = [
 {
   label: "12 - Back on Track",
   type: "youtube",
-  url: "https://www.youtube.com/results?search_query=DJVI+Back+on+Track+official"
+  url: "https://youtu.be/N9vDTYZpqXM?si=LPJNyjxYrEAjg7CC"
 },
 
   // ---------- ROW 7 ----------
