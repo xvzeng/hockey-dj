@@ -122,17 +122,17 @@ window.HOCKEY_DJ_TRACKS = [
 
   // ---------- ROW 6 ----------
 {
-  label: "11 - Viva La Vida",
+  label: "10 - Viva La Vida",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=dvgZkm1xWPE"
 },
 {
-  label: "12 - Party Till We Die",
+  label: "11 - Party Till We Die",
   type: "spotify",
   url: "https://youtu.be/qRJejXo8AFs?si=2KcUrjxX3xxVjWEK"
 },
 {
-  label: "13 - Back on Track",
+  label: "12 - Back on Track",
   type: "youtube",
   url: "https://www.youtube.com/results?search_query=DJVI+Back+on+Track+official"
 },
