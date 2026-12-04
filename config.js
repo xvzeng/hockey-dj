@@ -40,21 +40,22 @@ window.HOCKEY_DJ_TRACKS = [
   // ---------- ROW 1 ----------
 
   {
-    label: '🏒 Team Intro 1',
+    label: '⚔️ Sabre's Edge Intro',
     type: 'audio',
     url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%201.mp3'
   },
 
   {
-    label: '🏒 Team Intro 2',
+    label: '🔥 No More Fear Intro',
     type: 'audio',
     url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%202.mp3'
   },
 
+
   {
-    label: '🎵 Warm Up',
-    type: 'spotify',
-    url: ''
+    label: '🏆 Victory',
+    type: 'audio',
+    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/victory.mp3'
   },
 
 
@@ -62,20 +63,20 @@ window.HOCKEY_DJ_TRACKS = [
 
   {
     label: '⚡ Power Play',
-    type: 'youtube',
-    url: ''
+    type: 'audio',
+    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/power.mp3'
   },
 
   {
-    label: '🥅 Penalty',
-    type: 'youtube',
-    url: ''
+    label: '🥅 Goalie Love #1',
+    type: 'audio',
+    url: 'https://audio.atmoscraft.com/hockey/hockified-hits/he-will-block-you.mp3'
   },
 
   {
-    label: '🏆 Victory',
-    type: 'youtube',
-    url: ''
+    label: '🥅 Goalie Love #2',
+    type: 'audio',
+    url: 'https://audio.atmoscraft.com/hockey/hockified-hits/where-them-goals-at.mp3'
   },
 
 
