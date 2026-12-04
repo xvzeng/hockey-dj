@@ -732,11 +732,15 @@
       // 6. PLAY TRACK
       // ==========================================
 
-      function playTrack(track, button = null) {
+  function playTrack(track, button = null) {
+  // 再次点击正在播放的歌曲，就停止
+    if (button && activeButton === button) {
+      stopPlayback();
+      return;
+    }
 
-        // Stop the previous webpage player.
-
-        stopPlayback();
+  // 点击其他歌曲，先停止上一首
+    stopPlayback();
 
         const label =
           track.label || "Untitled";
