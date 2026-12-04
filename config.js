@@ -121,9 +121,21 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=KDdvGZn6Gfs' },
 
   // ---------- ROW 6 ----------
-  { label: 'Song 16', type: 'spotify', url: '' },
-  { label: 'Song 17', type: 'spotify', url: '' },
-  { label: 'Song 18', type: 'spotify', url: '' },
+{
+  label: "11 - Viva La Vida",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=dvgZkm1xWPE"
+},
+{
+  label: "12 - Party Till We Die",
+  type: "spotify",
+  url: ""
+},
+{
+  label: "13 - Back on Track",
+  type: "youtube",
+  url: "https://www.youtube.com/results?search_query=DJVI+Back+on+Track+official"
+},
 
   // ---------- ROW 7 ----------
   { label: 'Song 19', type: 'spotify', url: '' },
