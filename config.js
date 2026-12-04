@@ -210,6 +210,26 @@ window.HOCKEY_DJ_TRACKS = [
 },
 
 
+  // ---------- ROW 11 ----------
+
+{
+  label: "🌊 Tsunami (Radio Edit) - DVBBS & Borgeous",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=PiY_93NKUtw"
+},
+{
+  label: "🦣 Mammoth (Radio Edit) - Dimitri Vegas & Like Mike, MOGUAI",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=8oP5dUVWSno"
+},
+{
+  label: "👣 Bigfoot - W&W",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=9ytt1ELA82U"
+},
+
+
+
 ];
 
 
