@@ -89,30 +89,36 @@ window.HOCKEY_DJ_TRACKS = [
   //   url: ''
  //  }))
 
-   
+
   // ---------- ROW 3 ----------
-  { label: '1 - The Hockey Song', type: 'youtube', 
-   url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
-  { label: '2 - Get Ready Audio', type: 'spotify', 
-   url: 'https://youtu.be/joUdzB_fg7s?si=xY81-erkBDk-oGnc' },
-  { label: '3 - Levels', type: 'youtube', 
-   url: 'https://youtu.be/_ovdm2yX4MA?si=7myJQq_xlqaEDDyU' },
+  { label: '1 - The Hockey Song', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
+
+  { label: '2 - Get Ready Audio', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=joUdzB_fg7s' },
+
+  { label: '3 - Levels', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=_ovdm2yX4MA' },
 
   // ---------- ROW 4 ----------
-  { label: '4 - Believer', type: 'youtube', 
-   url: 'https://youtu.be/7wtfhZwyrcc?si=XwDg5kU7GOq5J7ir' },
-  { label: '5 - Crazy Train', type: 'youtube', 
-   url: 'https://youtu.be/7wtfhZwyrcc?si=ysDpgyRdWNHYk774' },
-  { label: '6 - xStep', type: 'youtube',  
-   url: 'https://youtu.be/PSvYfVGyQfw?si=mvWKSmnlAwNrt_bu' },
+  { label: '4 - Believer', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=7wtfhZwyrcc' },
+
+  { label: '5 - Crazy Train', type: 'youtube',
+    url: '' }, // TODO: Add correct Crazy Train URL
+
+  { label: '6 - xStep', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=PSvYfVGyQfw' },
 
   // ---------- ROW 5 ----------
-  { label: '7 - Legends Are Made', type: 'youtube', 
-   url: 'https://www.youtube.com/watch?v=EKVZrbitbd8' },
-  { label: '8 - Animals', type: 'youtube', 
-   url: 'https://youtu.be/LyHn4Gyl9pQ?si=436EZf8pkuPXqXOt' },
-  { label: '9 - Cycles', type: 'youtube', 
-   url: 'https://youtu.be/KDdvGZn6Gfs?si=95tiJoTWgxdd-vkD' },
+  { label: '7 - Legends Are Made', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=EKVZrbitbd8' },
+
+  { label: '8 - Animals', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=LyHn4Gyl9pQ' },
+
+  { label: '9 - Cycles', type: 'youtube',
+    url: 'https://www.youtube.com/watch?v=KDdvGZn6Gfs' },
 
   // ---------- ROW 6 ----------
   { label: 'Song 16', type: 'spotify', url: '' },
