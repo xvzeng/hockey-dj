@@ -48,6 +48,20 @@ if (t.type === 'audio') {
                                                                                                                                                                                                                                                                       
 const frame=document.createElement('iframe');frame.className='embed';frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen';frame.referrerPolicy='strict-origin-when-cross-origin';frame.title=`Player for ${t.label}`;
 if(t.type==='youtube'){const id=ytId(t.url);if(!id){setStatus('Invalid YouTube video link. Ask the manager to update it.');return}frame.src=`https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&playsinline=1&rel=0`;setStatus('YouTube: playing in-page if allowed. On iPhone, tap ▶ inside the player if autoplay is blocked.')}else if(t.type==='spotify'){const u=spotifyEmbed(t.url);if(!u){setStatus('Invalid Spotify link. Ask the manager to update it.');return}frame.src=u;frame.classList.add('spotify');setStatus('Spotify embed: tap play in the player. Full-track playback and external controls depend on Spotify restrictions.')}else if(t.type==='website'){try{const u=new URL(t.url);if(u.protocol!=='https:')throw Error();frame.src=u.href;setStatus('Team site: playback works only if the site allows iframe embedding; tap its own player.')}catch(e){setStatus('Invalid HTTPS team website link.');return}}else{setStatus('Unknown source type.');return}slot.append(frame)}
-tracks.forEach((t,i)=>{const b=document.createElement('button');b.className='tile'+(!t.url?' empty':'');b.textContent=t.label;b.type='button';b.addEventListener('click',()=>play(i));grid.append(b)});document.getElementById('goal').addEventListener('click',()=>play(0));document.getElementById('stop').addEventListener('click',stop);
+tracks.forEach((t,i)=>{const b=document.createElement('button');b.className='tile'+(!t.url?' empty':'');b.textContent=t.label;b.type='button';b.addEventListener('click',()=>play(i));grid.append(b)});
+      
+      
+      
+document.getElementById('goal')
+  .addEventListener('click', () => {
+    playTrack({
+      label: '🚨 GOAL',
+      type: 'audio',
+      url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/goal.mp3'
+    });
+  });
+      
+      
+      document.getElementById('stop').addEventListener('click',stop);
 })();
 </script></body></html>
