@@ -10,7 +10,7 @@
 // 01. TOP GOAL BUTTON — independent of the 30 music slots.
 window.HOCKEY_DJ_GOAL = {
   label: '🚨 GOAL!',
-  type: 'audio',
+  type: 'https://audio.atmoscraft.com/hockey/clubs/sabres/goal.mp3',
   url: '' // Paste the authorized Goal Horn MP3 URL here.
 };
 
