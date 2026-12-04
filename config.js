@@ -99,8 +99,8 @@ window.HOCKEY_DJ_TRACKS = [
    url: 'https://youtu.be/_ovdm2yX4MA?si=7myJQq_xlqaEDDyU' },
 
   // ---------- ROW 4 ----------
-  { label: '1 - The Hockey Song', type: 'youtube', 
-   url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
+  { label: '4 - Believer', type: 'youtube', 
+   url: 'https://music.youtube.com/watch?v=Kx7B-XvmFtE&si=APkVYvm1IPCL5wc9&drli=1' },
   { label: 'Song 11', type: 'spotify', url: '' },
   { label: 'Song 12', type: 'spotify', url: '' },
 
