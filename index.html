@@ -407,6 +407,10 @@
 }
 
 
+    .grid > .music-section-title {
+  grid-column: 1 / -1;
+}
+
   </style>
 
   <!--
@@ -1051,8 +1055,16 @@
 
         grid.replaceChildren();
 
+        
         tracks.forEach(
           (track, index) => {
+
+              if (index === 6) {
+    const heading = document.createElement("div");
+    heading.className = "music-section-title";
+    heading.textContent = "HOCKEY MUSIC LIBRARY";
+    grid.appendChild(heading);
+  }
 
             const button =
               document.createElement("button");
