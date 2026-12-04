@@ -40,7 +40,7 @@ window.HOCKEY_DJ_TRACKS = [
   // ---------- ROW 1 ----------
 
   {
-    label: '⚔️ Sabre's Edge Intro',
+    label: "⚔️ Sabre's Edge Intro",
     type: 'audio',
     url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%201.mp3'
   },
