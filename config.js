@@ -129,7 +129,7 @@ window.HOCKEY_DJ_TRACKS = [
 {
   label: "12 - Party Till We Die",
   type: "spotify",
-  url: ""
+  url: "https://youtu.be/qRJejXo8AFs?si=2KcUrjxX3xxVjWEK"
 },
 {
   label: "13 - Back on Track",
