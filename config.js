@@ -154,11 +154,7 @@ window.HOCKEY_DJ_TRACKS = [
   url: "https://www.youtube.com/watch?v=c6rP-YP4c5I"
 },
 
-  // ---------- ROW 8 ----------
-  { label: 'Song 22', type: 'spotify', url: '' },
-  { label: 'Song 23', type: 'spotify', url: '' },
-  { label: 'Song 24', type: 'spotify', url: '' },
-   
+  // ---------- ROW 8 ----------   
 {
   label: "16 - Eye of the Tiger",
   type: "youtube",
@@ -177,9 +173,23 @@ window.HOCKEY_DJ_TRACKS = [
 
 
   // ---------- ROW 9 ----------
-  { label: 'Song 25', type: 'spotify', url: '' },
-  { label: 'Song 26', type: 'spotify', url: '' },
-  { label: 'Song 27', type: 'spotify', url: '' },
+
+{
+  label: "19 -  I'm Shipping Up to Boston",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=x-64CaD8GXw"
+},
+{
+  label: "20 - High Hopes",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=IPXIgEAGe4U"
+},
+{
+  label: "21 - On Top of the World",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=w5tWYmIOWGk"
+},
+
 
   // ---------- ROW 10 ----------
   { label: 'Song 28', type: 'spotify', url: '' },
