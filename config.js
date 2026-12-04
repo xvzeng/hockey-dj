@@ -94,7 +94,7 @@ window.HOCKEY_DJ_TRACKS = [
   { label: '1 - The Hockey Song', type: 'youtube', 
    url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
   { label: '2 - Animals', type: 'youtube', 
-   url: 'https://youtu.be/wPCL07CwBJA?si=0aJC3OMhQXAS0Rmk' },
+   url: 'https://music.youtube.com/watch?v=IPYTxAHeR_o&si=iDKFMbW1DCYgoCoN&drli=1' },
   { label: '3 - Levels', type: 'youtube', 
    url: 'https://youtu.be/_ovdm2yX4MA?si=7myJQq_xlqaEDDyU' },
 
