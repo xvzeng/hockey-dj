@@ -138,9 +138,21 @@ window.HOCKEY_DJ_TRACKS = [
 },
 
   // ---------- ROW 7 ----------
-  { label: 'Song 19', type: 'spotify', url: '' },
-  { label: 'Song 20', type: 'spotify', url: '' },
-  { label: 'Song 21', type: 'spotify', url: '' },
+{
+  label: "13 - Seven Nation Army",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=0J2QdDbelmY"
+},
+{
+  label: "14 - Centuries",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=LBr7kECsjcQ"
+},
+{
+  label: "15 - Try Everything",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=c6rP-YP4c5I"
+},
 
   // ---------- ROW 8 ----------
   { label: 'Song 22', type: 'spotify', url: '' },
