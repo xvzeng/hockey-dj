@@ -91,12 +91,12 @@ window.HOCKEY_DJ_TRACKS = [
 
    
   // ---------- ROW 3 ----------
-  { label: '1 - The Hockey Song', type: 'spotify', 
-   url: 'https://open.spotify.com/track/2g8q4vNuoVpLJGK17kVcoR?si=f0ef4a57ea7f4dcc' },
-  { label: '2 - Freaks', type: 'spotify', 
-   url: 'https://open.spotify.com/track/62feRreeM9ea7i2VHVSKrg?si=709dcae4ac8f4c5c' },
-  { label: '3 - Get Ready', type: 'spotify', 
-   url: 'https://open.spotify.com/track/4tvOVmc2jorV20Z2hFDtDg?si=6eba90dea6814a77' },
+  { label: '1 - The Hockey Song', type: 'youtube', 
+   url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
+  { label: '2 - Animals', type: 'youtube', 
+   url: 'https://youtu.be/wPCL07CwBJA?si=0aJC3OMhQXAS0Rmk' },
+  { label: '3 - Levels', type: 'youtube', 
+   url: 'https://youtu.be/_ovdm2yX4MA?si=7myJQq_xlqaEDDyU' },
 
   // ---------- ROW 4 ----------
   { label: '1 - The Hockey Song', type: 'youtube', 
