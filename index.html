@@ -379,6 +379,34 @@
 }
 
 
+
+.music-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+  color: #D6BC72;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
+
+.music-section-title::before,
+.music-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: #AE9142;
+}
+
+.music-section-title a {
+  color: #D6BC72;
+  text-decoration: none;
+  margin-left: 4px;
+}
+
+
   </style>
 
   <!--
@@ -481,15 +509,14 @@
 
     <section>
 
-      <div class="section-title">
-
-        <span>MUSIC LIBRARY</span>
-
-        <span class="section-count">
- 
-        </span>
-
-      </div>
+<div class="music-section-title">
+  <span>
+    TEAM MUSIC BY [PARENT'S NAME]
+    <a href="https://xvzeng.github.io/hockey-dj/"
+       target="_blank"
+       rel="noopener noreferrer">↗</a>
+  </span>
+</div>
 
       <div id="grid" class="grid"></div>
 
