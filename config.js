@@ -91,7 +91,7 @@ window.HOCKEY_DJ_TRACKS = [
 
    
   // ---------- ROW 3 ----------
-  { label: 'Legend', type: 'spotify', url: 'https://open.spotify.com/track/3SWqGa1J0M7hSBUDM0KePD?si=2fb51864b6d64b50' },
+  { label: 'Legends Are Made', type: 'spotify', url: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0yqrhHrcWLMjBylHReDN5u?utm_source=generator&theme=0&si=cd69c381085f4782" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' },
   { label: 'Song 8', type: 'spotify', url: '' },
   { label: 'Song 9', type: 'spotify', url: '' },
 
