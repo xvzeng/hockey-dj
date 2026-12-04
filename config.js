@@ -158,6 +158,23 @@ window.HOCKEY_DJ_TRACKS = [
   { label: 'Song 22', type: 'spotify', url: '' },
   { label: 'Song 23', type: 'spotify', url: '' },
   { label: 'Song 24', type: 'spotify', url: '' },
+   
+{
+  label: "16 - Eye of the Tiger",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=btPJPFnesV4"
+},
+{
+  label: "17 - Jump ",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=ggJI9dKBk48"
+},
+{
+  label: "18 - Boom",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=lYHA_7vxrgc"
+},
+
 
   // ---------- ROW 9 ----------
   { label: 'Song 25', type: 'spotify', url: '' },
