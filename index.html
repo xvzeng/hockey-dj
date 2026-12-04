@@ -13,8 +13,9 @@
 
   <style>
     /* ============================================
-       TEAM MUSIC v1.4
+       TEAM MUSIC v1.5
        Notre Dame Navy & Gold Theme
+       White & Gold Music Buttons
        ============================================ */
 
     :root {
@@ -228,29 +229,43 @@
       gap: 9px;
     }
 
+    /* WHITE MUSIC BOX WITH GOLD BORDER */
+
     .tile {
       min-height: 70px;
       padding: 8px 5px;
 
-      border: 1px solid #3A4A60;
-      border-radius: 10px;
+      border: 2px solid #AE9142;
+      border-radius: 12px;
 
-      background: var(--tile);
-      color: white;
+      background: #FFFFFF;
+      color: #0C2340;
 
       font-size: 13px;
-      font-weight: 650;
+      font-weight: 700;
 
       overflow-wrap: anywhere;
+
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.15);
+
+      transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
     }
 
-    /* Selected song: Notre Dame Gold */
+    /* Selected song: Soft Gold */
 
     .tile.active {
-      background: var(--gold);
-      color: var(--bg);
+      background: #FFF1BF;
+      color: #0C2340;
 
-      border-color: #D6BC72;
+      border-color: #FFD700;
+
+      box-shadow:
+        0 0 0 1px #FFD700,
+        0 3px 10px rgba(255, 215, 0, 0.20);
     }
 
     /* Unconfigured music buttons */
@@ -299,6 +314,7 @@
         font-size: 23px;
       }
     }
+
   </style>
 
   <!--
@@ -311,7 +327,7 @@
     A public GitHub repository exposes its contents.
   -->
 
-  <script src="config.js?v=1.4"></script>
+  <script src="config.js?v=1.5"></script>
 
 </head>
 
@@ -327,7 +343,7 @@
 
       <h1>🏒 Team Music</h1>
 
-      <div class="version">v1.4</div>
+      <div class="version">v1.5</div>
 
     </header>
 
