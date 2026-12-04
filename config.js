@@ -93,22 +93,26 @@ window.HOCKEY_DJ_TRACKS = [
   // ---------- ROW 3 ----------
   { label: '1 - The Hockey Song', type: 'youtube', 
    url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
-  { label: '2 - Animals', type: 'youtube', 
-   url: 'https://music.youtube.com/watch?v=IPYTxAHeR_o&si=iDKFMbW1DCYgoCoN&drli=1' },
+  { label: '2 - Get Ready Audio', type: 'spotify', 
+   url: 'https://youtu.be/joUdzB_fg7s?si=xY81-erkBDk-oGnc' },
   { label: '3 - Levels', type: 'youtube', 
    url: 'https://youtu.be/_ovdm2yX4MA?si=7myJQq_xlqaEDDyU' },
 
   // ---------- ROW 4 ----------
   { label: '4 - Believer', type: 'youtube', 
-   url: 'https://music.youtube.com/watch?v=Kx7B-XvmFtE&si=APkVYvm1IPCL5wc9&drli=1' },
-  { label: 'Song 11', type: 'spotify', url: '' },
-  { label: 'Song 12', type: 'spotify', url: '' },
+   url: 'https://youtu.be/7wtfhZwyrcc?si=XwDg5kU7GOq5J7ir' },
+  { label: '5 - Crazy Train', type: 'youtube', 
+   url: 'https://youtu.be/7wtfhZwyrcc?si=ysDpgyRdWNHYk774' },
+  { label: '6 - xStep, type: 'youtube', 
+   url: 'https://youtu.be/PSvYfVGyQfw?si=mvWKSmnlAwNrt_bu' },
 
   // ---------- ROW 5 ----------
-  { label: '7 - Legends Are Made', type: 'spotify', 
-   url: 'https://open.spotify.com/track/0yqrhHrcWLMjBylHReDN5u?si=995ba08ed5cb4a11' },
-  { label: 'Song 14', type: 'spotify', url: '' },
-  { label: 'Song 15', type: 'spotify', url: '' },
+  { label: '7 - Legends Are Made', type: 'youtube', 
+   url: 'https://www.youtube.com/watch?v=EKVZrbitbd8' },
+  { label: '8 - Animals', type: 'youtube', 
+   url: 'https://youtu.be/LyHn4Gyl9pQ?si=436EZf8pkuPXqXOt' },
+  { label: '9 - Cycles', type: 'youtube', 
+   url: 'https://youtu.be/KDdvGZn6Gfs?si=95tiJoTWgxdd-vkD' },
 
   // ---------- ROW 6 ----------
   { label: 'Song 16', type: 'spotify', url: '' },
