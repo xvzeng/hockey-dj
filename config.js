@@ -82,10 +82,53 @@ window.HOCKEY_DJ_TRACKS = [
   // ---------- ROWS 3–10 ----------
   // Automatically generate the remaining 24 buttons.
 
-  ...Array.from({ length: 24 }, (_, index) => ({
-    label: `Song ${index + 7}`,
-    type: 'audio',
-    url: ''
-  }))
+  // ...Array.from({ length: 24 }, (_, index) => ({
+  //   label: `Song ${index + 7}`,
+  //   type: 'audio',
+  //   url: ''
+ //  }))
+
+   
+  // ---------- ROW 3 ----------
+  { label: 'Legend', type: 'spotify', url: 'https://open.spotify.com/track/3SWqGa1J0M7hSBUDM0KePD?si=2fb51864b6d64b50' },
+  { label: 'Song 8', type: 'spotify', url: '' },
+  { label: 'Song 9', type: 'spotify', url: '' },
+
+  // ---------- ROW 4 ----------
+  { label: 'Song 10', type: 'spotify', url: '' },
+  { label: 'Song 11', type: 'spotify', url: '' },
+  { label: 'Song 12', type: 'spotify', url: '' },
+
+  // ---------- ROW 5 ----------
+  { label: 'Song 13', type: 'spotify', url: '' },
+  { label: 'Song 14', type: 'spotify', url: '' },
+  { label: 'Song 15', type: 'spotify', url: '' },
+
+  // ---------- ROW 6 ----------
+  { label: 'Song 16', type: 'spotify', url: '' },
+  { label: 'Song 17', type: 'spotify', url: '' },
+  { label: 'Song 18', type: 'spotify', url: '' },
+
+  // ---------- ROW 7 ----------
+  { label: 'Song 19', type: 'spotify', url: '' },
+  { label: 'Song 20', type: 'spotify', url: '' },
+  { label: 'Song 21', type: 'spotify', url: '' },
+
+  // ---------- ROW 8 ----------
+  { label: 'Song 22', type: 'spotify', url: '' },
+  { label: 'Song 23', type: 'spotify', url: '' },
+  { label: 'Song 24', type: 'spotify', url: '' },
+
+  // ---------- ROW 9 ----------
+  { label: 'Song 25', type: 'spotify', url: '' },
+  { label: 'Song 26', type: 'spotify', url: '' },
+  { label: 'Song 27', type: 'spotify', url: '' },
+
+  // ---------- ROW 10 ----------
+  { label: 'Song 28', type: 'spotify', url: '' },
+  { label: 'Song 29', type: 'spotify', url: '' },
+  { label: 'Song 30', type: 'spotify', url: '' }
 
 ];
+
+
