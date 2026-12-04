@@ -582,7 +582,7 @@
       ];
 
       const defaultTracks = Array.from(
-        { length: 30 },
+       { length: Math.max(30, window.HOCKEY_DJ_TRACKS?.length || 0) },
         (_, index) => ({
           label:
             defaultNames[index] ||
