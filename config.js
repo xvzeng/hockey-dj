@@ -91,9 +91,12 @@ window.HOCKEY_DJ_TRACKS = [
 
    
   // ---------- ROW 3 ----------
-  { label: 'Legends Are Made', type: 'spotify', url: '<iframe data-testid="embed-iframe" style="border-radius:12px" src="https://open.spotify.com/embed/track/0yqrhHrcWLMjBylHReDN5u?utm_source=generator&theme=0&si=cd69c381085f4782" width="100%" height="352" frameBorder="0" allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>' },
-  { label: 'Song 8', type: 'spotify', url: '' },
-  { label: 'Song 9', type: 'spotify', url: '' },
+  { label: '1 - The Hockey Song', type: 'spotify', 
+   url: 'https://open.spotify.com/track/2g8q4vNuoVpLJGK17kVcoR?si=f0ef4a57ea7f4dcc' },
+  { label: '2 - Freaks', type: 'spotify', 
+   url: 'https://open.spotify.com/track/62feRreeM9ea7i2VHVSKrg?si=709dcae4ac8f4c5c' },
+  { label: '3 - Get Ready', type: 'spotify', 
+   url: 'https://open.spotify.com/track/4tvOVmc2jorV20Z2hFDtDg?si=6eba90dea6814a77' },
 
   // ---------- ROW 4 ----------
   { label: 'Song 10', type: 'spotify', url: '' },
@@ -101,7 +104,8 @@ window.HOCKEY_DJ_TRACKS = [
   { label: 'Song 12', type: 'spotify', url: '' },
 
   // ---------- ROW 5 ----------
-  { label: 'Song 13', type: 'spotify', url: '' },
+  { label: '7 - Legends Are Made', type: 'spotify', 
+   url: 'https://open.spotify.com/track/0yqrhHrcWLMjBylHReDN5u?si=995ba08ed5cb4a11' },
   { label: 'Song 14', type: 'spotify', url: '' },
   { label: 'Song 15', type: 'spotify', url: '' },
 
