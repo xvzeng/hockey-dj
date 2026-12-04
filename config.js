@@ -16,8 +16,8 @@ window.HOCKEY_DJ_GOAL = {
 
 // 02. MUSIC GRID — exactly 30 buttons, 3 columns × 10 rows.
 window.HOCKEY_DJ_TRACKS = [
-  { label: '🏒 Team Intro 1', type: 'audio', url: '' }, // Paste existing Intro 1 MP3 URL.
-  { label: '🏒 Team Intro 2', type: 'audio', url: '' }, // Paste existing Intro 2 MP3 URL.
+  { label: '🏒 Team Intro 1', type: 'audio', url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%201.mp3' }, // Paste existing Intro 1 MP3 URL.
+  { label: '🏒 Team Intro 2', type: 'audio', url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%202.mp3' }, // Paste existing Intro 2 MP3 URL.
   { label: '🎵 Warm Up', type: 'spotify', url: '' },
   { label: '⚡ Power Play', type: 'youtube', url: '' },
   { label: '🥅 Penalty', type: 'youtube', url: '' },
