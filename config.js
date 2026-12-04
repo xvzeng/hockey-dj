@@ -99,7 +99,8 @@ window.HOCKEY_DJ_TRACKS = [
    url: 'https://open.spotify.com/track/4tvOVmc2jorV20Z2hFDtDg?si=6eba90dea6814a77' },
 
   // ---------- ROW 4 ----------
-  { label: 'Song 10', type: 'spotify', url: '' },
+  { label: '1 - The Hockey Song', type: 'youtube', 
+   url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
   { label: 'Song 11', type: 'spotify', url: '' },
   { label: 'Song 12', type: 'spotify', url: '' },
 
