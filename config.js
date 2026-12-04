@@ -192,9 +192,23 @@ window.HOCKEY_DJ_TRACKS = [
 
 
   // ---------- ROW 10 ----------
-  { label: 'Song 28', type: 'spotify', url: '' },
-  { label: 'Song 29', type: 'spotify', url: '' },
-  { label: 'Song 30', type: 'spotify', url: '' }
+
+{
+  label: "22 - Can't Stop the Feeling",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=ru0K8uYEZWw"
+},
+{
+  label: "23 - Don't Stop Believin' ",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=1k8craCGpgs"
+},
+{
+  label: "24 - Split",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=1Lc3cwbLI_c"
+},
+
 
 ];
 
