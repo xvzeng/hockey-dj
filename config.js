@@ -105,7 +105,7 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=7wtfhZwyrcc' },
 
   { label: '5 - Crazy Train', type: 'youtube',
-    url: 'https://youtu.be/tMDFv5m18Pw?si=i_SPdPLLS5V1Ljhg' }, 
+    url: 'https://youtu.be/tMDFv5m18Pw?si=i_SPdPLLS5V1Ljhg'}, 
 
   { label: '6 - xStep', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=PSvYfVGyQfw' },
