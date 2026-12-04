@@ -42,13 +42,13 @@ window.HOCKEY_DJ_TRACKS = [
   {
     label: '🏒 Team Intro 1',
     type: 'audio',
-    url: ''
+    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%201.mp3'
   },
 
   {
     label: '🏒 Team Intro 2',
     type: 'audio',
-    url: ''
+    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%202.mp3'
   },
 
   {
