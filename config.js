@@ -182,7 +182,48 @@ window.HOCKEY_DJ_TRACKS = [
   { label: 'Bigfoot', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=9ytt1ELA82U' },
 
+ // ---------- ROW 12 -----------
+   
+{
+  label: "We Will Rock You - Queen",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=ipDEXJHEfTI",
+  featured: false
+},
+{
+  label: "Axel F - Crazy Frog",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=Y8d86tUxNf8",
+  featured: false
+},
+{
+  label: "White Clouds - DVBBS",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=PGkI2Yi4QUQ",
+  featured: false
+}
+ // ---------- ROW 13 -----------
 
+{
+  label: "Immortal - DVBBS",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=lT-Nxjo_X-o",
+  featured: false
+},
+{
+  label: "Breathe - Borgeous",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=iqbIT0Uyx0k",
+  featured: false
+},
+{
+  label: "Stampede - Dimitri Vegas & DVBBS",
+  type: "youtube",
+  url: "https://www.youtube.com/watch?v=Qt0aBhKoeFc",
+  featured: false
+}
+
+   
 
 ];
 
