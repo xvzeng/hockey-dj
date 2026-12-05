@@ -2,374 +2,483 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1">
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
 
-  <title>Team Music API Test - Pause & Resume</title>
+<title>Goal Announcement API Test</title>
 
-  <style>
-    body {
-      background: #0C2340;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 24px;
-    }
+<style>
+  :root {
+    --navy: #0C2340;
+    --panel: #152F50;
+    --gold: #AE9142;
+    --bright: #FFD700;
+    --muted: #C4D0DC;
+  }
 
-    h2 {
-      color: #D6BC72;
-    }
+  * {
+    box-sizing: border-box;
+  }
 
-    button {
-      display: block;
-      width: 100%;
-      max-width: 360px;
-      margin: 14px auto;
-      padding: 20px;
-      border: 2px solid #AE9142;
-      border-radius: 12px;
-      background: white;
-      color: #0C2340;
-      font-size: 18px;
-      font-weight: bold;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
+  body {
+    margin: 0;
+    padding: 16px;
+    background: var(--navy);
+    color: white;
+    font-family:
+      -apple-system,
+      BlinkMacSystemFont,
+      "Segoe UI",
+      sans-serif;
+  }
 
-    /* Playing song */
-    button.active {
-      background: #D6BC72;
-      color: #0C2340;
-      border-color: white;
-    }
+  main {
+    max-width: 620px;
+    margin: auto;
+  }
 
-    /* Paused song */
-    button.paused {
-      background: #FFF1BF;
-      color: #0C2340;
-      border: 2px dashed #AE9142;
-    }
+  h1 {
+    font-size: 23px;
+    margin-bottom: 5px;
+  }
 
-    #stopButton {
-      background: #0C2340;
-      color: #E53935;
-      border: 2px solid #AE9142;
-    }
+  .version {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 20px;
+  }
 
-    #status {
-      margin: 18px auto 8px;
-      color: #D6BC72;
-      min-height: 24px;
-      font-weight: bold;
-    }
+  .panel {
+    background: var(--panel);
+    padding: 16px;
+    border-radius: 14px;
+    margin-bottom: 15px;
+  }
 
-    #timeDisplay {
-      margin: 8px auto 18px;
-      color: #FFFFFF;
-      font-size: 14px;
-    }
+  .tabs {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-bottom: 16px;
+  }
 
-    #player {
-      max-width: 360px;
-      margin: 20px auto;
-    }
-  </style>
+  button {
+    font-family: inherit;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .tab {
+    padding: 12px 4px;
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 9px;
+    font-weight: 700;
+  }
+
+  .tab.selected {
+    background: var(--bright);
+    border-color: #FFE76A;
+  }
+
+  .numbers {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+  }
+
+  .number {
+    min-height: 65px;
+    background: white;
+    color: var(--navy);
+    border: 2px solid var(--gold);
+    border-radius: 11px;
+    font-size: 23px;
+    font-weight: 800;
+  }
+
+  .number.playing {
+    background: var(--bright);
+    border-color: #FFE76A;
+  }
+
+  .number.paused {
+    background: #FFF1BF;
+    border-color: var(--gold);
+  }
+
+  .stop {
+    width: 100%;
+    min-height: 60px;
+    margin-top: 15px;
+    background: #233B59;
+    color: #E53935;
+    border: 1px solid var(--gold);
+    border-radius: 12px;
+    font-size: 20px;
+    font-weight: 800;
+  }
+
+  .status {
+    font-size: 14px;
+    color: var(--muted);
+    min-height: 38px;
+    margin-bottom: 12px;
+  }
+
+  audio {
+    width: 100%;
+  }
+
+  .source {
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  a {
+    color: #D6BC72;
+  }
+</style>
 </head>
 
 <body>
+<main>
 
-  <h2>🏒 TEAM MUSIC API TEST</h2>
+  <h1>🎙️ GOAL ANNOUNCEMENT</h1>
 
-  <p>Tap once to play, again to pause, again to resume.</p>
+  <div class="version">
+    API TEST · Standalone
+  </div>
 
-  <button
-    class="song-button"
-    data-video-id="btPJPFnesV4"
-    onclick="playSong('btPJPFnesV4')">
-    Eye of the Tiger
-  </button>
+  <section class="panel">
 
-  <button
-    class="song-button"
-    data-video-id="ggJI9dKBk48"
-    onclick="playSong('ggJI9dKBk48')">
-    Jump
-  </button>
+    <div class="tabs">
+      <button class="tab selected"
+              data-kind="Goal">
+        🥅 Goal
+      </button>
 
-  <button id="stopButton" onclick="stopSong()">
-    ■ STOP
-  </button>
+      <button class="tab"
+              data-kind="Assist">
+        🏒 Assist
+      </button>
 
-  <p id="status">Loading YouTube Player...</p>
+      <button class="tab"
+              data-kind="Assist 2">
+        🏒 Assist 2
+      </button>
+    </div>
 
-  <div id="timeDisplay">0:00 / 0:00</div>
+    <div id="numbers" class="numbers"></div>
 
-  <div id="player"></div>
+    <button id="stop" class="stop">
+      ■ STOP
+    </button>
 
-  <script>
-    // =====================================
-    // PLAYER STATE
-    // =====================================
+  </section>
 
-    let player = null;
-    let ready = false;
-    let currentVideoId = null;
-    let isPaused = false;
+  <section class="panel">
 
-    const statusElement =
-      document.getElementById("status");
+    <div id="status"
+         class="status"
+         aria-live="polite">
+      Ready. Select a player number.
+    </div>
 
-    const timeDisplay =
-      document.getElementById("timeDisplay");
+    <audio id="audio" controls playsinline></audio>
 
-    // =====================================
-    // LOAD YOUTUBE IFRAME API
-    // =====================================
+  </section>
 
-    const tag = document.createElement("script");
+  <div class="source">
+    Audio recordings by
+    <a href="https://www.atmoscraft.com/cuhl3sabres/"
+       target="_blank"
+       rel="noopener noreferrer">
+      Atmoscraft ↗
+    </a>
+  </div>
 
-    tag.src =
-      "https://www.youtube.com/iframe_api";
+</main>
 
-    document.head.appendChild(tag);
+<script>
+(() => {
+  "use strict";
 
-    // =====================================
-    // INITIALIZE YOUTUBE PLAYER
-    // =====================================
+  // Original player numbers and filenames
+  // from the supplied announcement code.
 
-    function onYouTubeIframeAPIReady() {
+  const PLAYER_NUMBERS = [
+    4, 6, 13, 21, 24, 50,
+    66, 71, 73, 80, 91
+  ];
 
-      player = new YT.Player("player", {
+  const BASE_URL =
+    "https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/announcements/";
 
-        width: "100%",
-        height: "220",
+  const numbers =
+    document.getElementById("numbers");
 
-        videoId: "btPJPFnesV4",
+  const status =
+    document.getElementById("status");
 
-        playerVars: {
-          playsinline: 1,
-          controls: 1
-        },
+  const audio =
+    document.getElementById("audio");
 
-        events: {
+  const stopButton =
+    document.getElementById("stop");
 
-          onReady: function() {
-            ready = true;
+  const tabs =
+    document.querySelectorAll(".tab");
 
-            statusElement.textContent =
-              "Ready — tap a song!";
-          },
+  let selectedKind = "Goal";
+  let selectedNumber = null;
+  let selectedButton = null;
 
-          onStateChange: function(event) {
+  // Build the exact recording URL.
 
-            if (
-              event.data === YT.PlayerState.PLAYING
-            ) {
-              isPaused = false;
+  function getAudioUrl(number, kind) {
 
-              statusElement.textContent =
-                "▶ Playing!";
+    const padded =
+      String(number).padStart(2, "0");
 
-              updateButtons();
-            }
+    const filename =
+      padded + " " + kind + ".mp3.wav";
 
-            else if (
-              event.data === YT.PlayerState.PAUSED
-            ) {
-              isPaused = true;
+    return BASE_URL +
+      encodeURIComponent(filename);
+  }
 
-              statusElement.textContent =
-                "⏸ Paused — tap again to resume";
+  function setStatus(message) {
+    status.textContent = message;
+  }
 
-              updateButtons();
-            }
+  function clearButton() {
 
-            else if (
-              event.data === YT.PlayerState.ENDED
-            ) {
-              currentVideoId = null;
-              isPaused = false;
+    if (selectedButton) {
+      selectedButton.classList.remove(
+        "playing",
+        "paused"
+      );
+    }
 
-              updateButtons();
+    selectedButton = null;
+  }
 
-              statusElement.textContent =
-                "Song finished.";
-            }
-          },
+  // Stop and reset current recording.
 
-          onError: function(event) {
+  function stopAudio() {
 
-            currentVideoId = null;
-            isPaused = false;
+    audio.pause();
+    audio.removeAttribute("src");
+    audio.load();
 
-            updateButtons();
+    clearButton();
 
-            statusElement.textContent =
-              "YouTube error: " + event.data;
-          }
+    selectedNumber = null;
+  }
 
+  // Render player numbers.
+
+  function renderNumbers() {
+
+    numbers.replaceChildren();
+
+    PLAYER_NUMBERS.forEach(number => {
+
+      const button =
+        document.createElement("button");
+
+      button.type = "button";
+      button.className = "number";
+      button.textContent = number;
+
+      button.addEventListener(
+        "click",
+        () => playNumber(number, button)
+      );
+
+      numbers.appendChild(button);
+    });
+  }
+
+  // Play / pause / resume.
+
+  function playNumber(number, button) {
+
+    // Same number and same announcement:
+    // pause or resume at the same position.
+
+    if (
+      selectedNumber === number &&
+      selectedButton === button
+    ) {
+
+      if (audio.paused) {
+
+        const attempt = audio.play();
+
+        if (attempt) {
+          attempt.catch(() => {
+            setStatus(
+              "Unable to resume recording."
+            );
+          });
         }
+
+      } else {
+
+        audio.pause();
+      }
+
+      return;
+    }
+
+    // Different number:
+    // stop previous recording first.
+
+    stopAudio();
+
+    selectedNumber = number;
+    selectedButton = button;
+
+    const url =
+      getAudioUrl(number, selectedKind);
+
+    button.classList.add("playing");
+
+    audio.src = url;
+
+    setStatus(
+      "Loading " +
+      selectedKind +
+      " announcement for #" +
+      number + "..."
+    );
+
+    const attempt = audio.play();
+
+    if (attempt) {
+
+      attempt.catch(() => {
+
+        if (selectedNumber !== number) {
+          return;
+        }
+
+        button.classList.remove("playing");
+
+        setStatus(
+          "Unable to play. Check audio URL or tap Play."
+        );
       });
     }
+  }
 
-    // =====================================
-    // PLAY / PAUSE / RESUME SONG
-    // =====================================
+  // Switch Goal / Assist / Assist 2.
 
-    function playSong(videoId) {
+  tabs.forEach(tab => {
 
-      if (!ready) {
-        statusElement.textContent =
-          "Player not ready yet.";
-        return;
-      }
+    tab.addEventListener("click", () => {
 
-      // Same song: PAUSE or RESUME
-      if (currentVideoId === videoId) {
+      stopAudio();
 
-        const state = player.getPlayerState();
+      selectedKind = tab.dataset.kind;
 
-        if (state === YT.PlayerState.PLAYING ||
-            state === YT.PlayerState.BUFFERING) {
-
-          player.pauseVideo();
-
-          isPaused = true;
-
-          statusElement.textContent =
-            "⏸ Paused";
-
-        } else {
-
-          player.playVideo();
-
-          isPaused = false;
-
-          statusElement.textContent =
-            "▶ Resuming...";
-        }
-
-        updateButtons();
-        return;
-      }
-
-      // Different song: SWITCH
-      currentVideoId = videoId;
-      isPaused = false;
-
-      updateButtons();
-
-      player.loadVideoById(videoId);
-
-      statusElement.textContent =
-        "Loading song...";
-    }
-
-    // =====================================
-    // STOP SONG
-    // =====================================
-
-    function stopSong() {
-
-      if (ready && player) {
-        player.stopVideo();
-      }
-
-      currentVideoId = null;
-      isPaused = false;
-
-      updateButtons();
-
-      statusElement.textContent =
-        "■ Stopped.";
-
-      timeDisplay.textContent =
-        "0:00 / 0:00";
-    }
-
-    // =====================================
-    // UPDATE BUTTON COLORS
-    // =====================================
-
-    function updateButtons() {
-
-      const buttons =
-        document.querySelectorAll(
-          ".song-button"
+      tabs.forEach(item => {
+        item.classList.toggle(
+          "selected",
+          item === tab
         );
-
-      buttons.forEach(function(button) {
-
-        const videoId =
-          button.getAttribute("data-video-id");
-
-        const selected =
-          videoId === currentVideoId;
-
-        button.classList.toggle(
-          "active",
-          selected && !isPaused
-        );
-
-        button.classList.toggle(
-          "paused",
-          selected && isPaused
-        );
-
       });
+
+      setStatus(
+        selectedKind +
+        " selected. Tap a player number."
+      );
+    });
+  });
+
+  // Sync playback status.
+
+  audio.addEventListener("playing", () => {
+
+    if (selectedNumber === null) {
+      return;
     }
 
-    // =====================================
-    // DISPLAY PLAYBACK TIME
-    // =====================================
+    if (selectedButton) {
 
-    function formatTime(seconds) {
-
-      if (!Number.isFinite(seconds) ||
-          seconds < 0) {
-        return "0:00";
-      }
-
-      const total = Math.floor(seconds);
-
-      const minutes =
-        Math.floor(total / 60);
-
-      const remaining =
-        String(total % 60).padStart(2, "0");
-
-      return minutes + ":" + remaining;
+      selectedButton.classList.add("playing");
+      selectedButton.classList.remove("paused");
     }
 
-    // Update every 500 milliseconds
-    setInterval(function() {
+    setStatus(
+      "Playing " +
+      selectedKind +
+      " · #" +
+      selectedNumber
+    );
+  });
 
-      if (!ready || !player ||
-          !currentVideoId) {
-        return;
-      }
+  audio.addEventListener("pause", () => {
 
-      try {
+    if (
+      selectedNumber === null ||
+      audio.ended
+    ) {
+      return;
+    }
 
-        const current =
-          player.getCurrentTime();
+    if (selectedButton) {
 
-        const duration =
-          player.getDuration();
+      selectedButton.classList.remove("playing");
+      selectedButton.classList.add("paused");
+    }
 
-        timeDisplay.textContent =
-          formatTime(current) +
-          " / " +
-          formatTime(duration);
+    setStatus(
+      "Paused · #" + selectedNumber
+    );
+  });
 
-      } catch (error) {
-        // Ignore temporary API loading errors.
-      }
+  audio.addEventListener("ended", () => {
 
-    }, 500);
+    clearButton();
+    selectedNumber = null;
 
-  </script>
+    setStatus("Announcement finished.");
+  });
 
+  audio.addEventListener("error", () => {
+
+    if (selectedNumber === null) {
+      return;
+    }
+
+    clearButton();
+    selectedNumber = null;
+
+    setStatus(
+      "Recording failed to load. Check the audio link."
+    );
+  });
+
+  // STOP
+
+  stopButton.addEventListener("click", () => {
+
+    stopAudio();
+    setStatus("Stopped.");
+  });
+
+  // Initialize
+
+  renderNumbers();
+
+})();
+</script>
 </body>
 </html>
