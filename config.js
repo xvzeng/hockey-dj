@@ -323,9 +323,9 @@ window.HOCKEY_DJ_TRACKS = [
         featured: false
     },
     {
-        label: "🎄 Rockin' Around the Christmas Tree",
+        label: "🎄 O Christmas Tree ",
         type: "youtube",
-        url: "https://www.youtube.com/watch?v=TFsZy9t-qDc",
+        url: "https://www.youtube.com/watch?v=_AfKuB_K8MQ",
         featured: false
     },
 
