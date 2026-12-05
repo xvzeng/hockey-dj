@@ -232,7 +232,7 @@ window.HOCKEY_DJ_TRACKS = [
   {
     label: "Sandstorm",
     type: "youtube",
-    url: "https://www.youtube.com/watch?v=y6120QOlsfU",
+    url: "https://youtu.be/hQ5ufAE3d7w?si=llfTDHbs6ngKvhMy",
     featured: false
   },
   {
