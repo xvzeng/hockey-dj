@@ -65,6 +65,7 @@
   <script>
     let player = null;
     let ready = false;
+    let currentVideoId = null;
 
     // Load YouTube IFrame Player API
     const tag = document.createElement("script");
@@ -102,26 +103,44 @@
       });
     }
 
-    function playSong(videoId) {
-      if (!ready) {
-        document.getElementById("status").textContent =
-          "Player not ready yet.";
-        return;
-      }
+    
+function playSong(videoId) {
 
-      // Switch video without recreating iframe
-      player.loadVideoById(videoId);
+  if (!ready) {
+    document.getElementById("status").textContent =
+      "Player not ready yet.";
+    return;
+  }
 
-      document.getElementById("status").textContent =
-        "Requested playback...";
-    }
+  // 点击同一首歌曲：停止播放
+  if (currentVideoId === videoId) {
+    stopSong();
+    return;
+  }
 
-    function stopSong() {
-      if (ready) {
-        player.stopVideo();
-        document.getElementById("status").textContent =
-          "Stopped.";
-      }
+  // 点击不同歌曲：直接切换
+  currentVideoId = videoId;
+
+  player.loadVideoById(videoId);
+
+  document.getElementById("status").textContent =
+    "Requested playback...";
+}
+
+    
+function stopSong() {
+
+  if (ready) {
+    player.stopVideo();
+  }
+
+  // 清除当前歌曲记录
+  currentVideoId = null;
+
+  document.getElementById("status").textContent =
+    "Stopped.";
+}
+
     }
   </script>
 
