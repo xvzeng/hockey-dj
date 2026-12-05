@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1">
+  <title>Team Music API Test</title>
+
+  <style>
+    body {
+      background: #0C2340;
+      color: white;
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 24px;
+    }
+
+    button {
+      display: block;
+      width: 100%;
+      max-width: 360px;
+      margin: 14px auto;
+      padding: 20px;
+      border: 2px solid #AE9142;
+      border-radius: 12px;
+      background: white;
+      color: #0C2340;
+      font-size: 18px;
+      font-weight: bold;
+    }
+
+    #status {
+      margin: 18px auto;
+      color: #D6BC72;
+    }
+
+    #player {
+      max-width: 360px;
+      margin: 20px auto;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h2>🏒 TEAM MUSIC API TEST</h2>
+
+  <button onclick="playSong('btPJPFnesV4')">
+    Eye of the Tiger
+  </button>
+
+  <button onclick="playSong('ggJI9dKBk48')">
+    Jump
+  </button>
+
+  <button onclick="stopSong()">
+    STOP
+  </button>
+
+  <p id="status">Loading YouTube Player...</p>
+
+  <div id="player"></div>
+
+  <script>
+    let player = null;
+    let ready = false;
+
+    // Load YouTube IFrame Player API
+    const tag = document.createElement("script");
+    tag.src = "https://www.youtube.com/iframe_api";
+    document.head.appendChild(tag);
+
+    function onYouTubeIframeAPIReady() {
+      player = new YT.Player("player", {
+        width: "100%",
+        height: "220",
+        videoId: "btPJPFnesV4",
+        playerVars: {
+          playsinline: 1,
+          controls: 1
+        },
+        events: {
+          onReady: function() {
+            ready = true;
+            document.getElementById("status").textContent =
+              "Ready — tap a song!";
+          },
+
+          onStateChange: function(event) {
+            if (event.data === YT.PlayerState.PLAYING) {
+              document.getElementById("status").textContent =
+                "Playing!";
+            }
+          },
+
+          onError: function(event) {
+            document.getElementById("status").textContent =
+              "YouTube error: " + event.data;
+          }
+        }
+      });
+    }
+
+    function playSong(videoId) {
+      if (!ready) {
+        document.getElementById("status").textContent =
+          "Player not ready yet.";
+        return;
+      }
+
+      // Switch video without recreating iframe
+      player.loadVideoById(videoId);
+
+      document.getElementById("status").textContent =
+        "Requested playback...";
+    }
+
+    function stopSong() {
+      if (ready) {
+        player.stopVideo();
+        document.getElementById("status").textContent =
+          "Stopped.";
+      }
+    }
+  </script>
+
+</body>
+</html>
