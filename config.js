@@ -128,7 +128,7 @@ window.HOCKEY_DJ_TRACKS = [
 {
   label: 'Hall of Fame',
   type: 'youtube',
-  url: 'https://www.youtube.com/watch?v=mk48xRzuNvA'
+  url: 'https://www.youtube.com/watch?v=dtgoDXEOxTM'
 },
 
   { label: 'Back on Track', type: 'youtube',
