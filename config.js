@@ -142,7 +142,7 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=LBr7kECsjcQ' },
 
   { label: 'Try Everything', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=c6rP-YP4c5I' },
+    url: 'https://youtu.be/6z7f4IhF4Gg?si=JUTjNgKJWEOu7Nrp' },
 
   // ---------- ROW 8 ----------
   { label: 'Eye of the Tiger', type: 'youtube',
