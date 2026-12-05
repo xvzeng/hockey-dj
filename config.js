@@ -287,6 +287,26 @@ window.HOCKEY_DJ_TRACKS = [
     },
 
 
+    // ROW 17
+    {
+        label: "Crowd Chant",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=eoWtsVXPExs",
+        featured: false
+    },
+    {
+        label: "Blitzkrieg Bop",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=268C3N2dDYk",
+        featured: false
+    },
+    {
+        label: "Thunder",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=fKopy74weus",
+        featured: false
+    },
+
 
 ];
 
