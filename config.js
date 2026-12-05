@@ -185,19 +185,19 @@ window.HOCKEY_DJ_TRACKS = [
  // ---------- ROW 12 -----------
    
 {
-  label: "We Will Rock You - Queen",
+  label: "We Will Rock You",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=ipDEXJHEfTI",
   featured: false
 },
 {
-  label: "Axel F - Crazy Frog",
+  label: "Axel F",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=Y8d86tUxNf8",
   featured: false
 },
 {
-  label: "White Clouds - DVBBS",
+  label: "White Clouds",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=PGkI2Yi4QUQ",
   featured: false
@@ -205,25 +205,88 @@ window.HOCKEY_DJ_TRACKS = [
  // ---------- ROW 13 -----------
 
 {
-  label: "Immortal - DVBBS",
+  label: "Immortal",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=lT-Nxjo_X-o",
   featured: false
 },
 {
-  label: "Breathe - Borgeous",
+  label: "Breathe",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=iqbIT0Uyx0k",
   featured: false
 },
 {
-  label: "Stampede - Dimitri Vegas & DVBBS",
+  label: "Stampede",
   type: "youtube",
   url: "https://www.youtube.com/watch?v=Qt0aBhKoeFc",
   featured: false
-}
+},
+
+
+  // ---------- ROW 14 ----------
+
+  {
+    label: "Sandstorm",
+    type: "youtube",
+    url: "https://www.youtube.com/watch?v=y6120QOlsfU",
+    featured: false
+  },
+  {
+    label: "El Mariachi",
+    type: "youtube",
+    url: "https://www.youtube.com/watch?v=ocLD1FW0WKg",
+    featured: false
+  },
+  {
+    label: "Tremor",
+    type: "youtube",
+    url: "https://www.youtube.com/watch?v=STHQpOepMHw",
+    featured: false
+  },
 
    
+    // ROW 15
+    {
+        label: "Thunderstruck",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=v2AC41dglnM",
+        featured: false
+    },
+    {
+        label: "Song 2 - Blur",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=SSbBvKaM6sk",
+        featured: false
+    },
+    {
+        label: "Best Day of My Life",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=Y66j_BUCBMY",
+        featured: false
+    },
+
+    // ROW 16
+    {
+        label: "Sirius",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=OkC_oi0ksuw",
+        featured: false
+    },
+    {
+        label: "The Final Countdown",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=9jK-NcRmVcw",
+        featured: false
+    },
+    {
+        label: "Remember the Name - Instrumental",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=q-SPwTWQCuA",
+        featured: false
+    },
+
+
 
 ];
 
