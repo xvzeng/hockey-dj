@@ -216,7 +216,7 @@ window.HOCKEY_DJ_TRACKS = [
 {
   label: "Breathe",
   type: "youtube",
-  url: "https://www.youtube.com/watch?v=iqbIT0Uyx0k",
+  url: "https://youtu.be/LGG6OXR3W5I?si=0bV5OIJaA0q1MMlO",
   featured: false
 },
 {
