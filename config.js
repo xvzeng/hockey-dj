@@ -307,8 +307,30 @@ window.HOCKEY_DJ_TRACKS = [
     },
 
    
+    // ROW 18
+
+    {
+        label: "Yeah! - Usher (Instrumental)",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=ze5RdMIZlCc",
+        featured: false
+    },
+
+    {
+        label: "We Are the Champions",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=04854XqcfCY",
+        featured: false
+    },
+    {
+        label: "🎄 Rockin' Around the Christmas Tree",
+        type: "youtube",
+        url: "https://www.youtube.com/watch?v=TFsZy9t-qDc",
+        featured: false
+    },
+
     
-    // ROW 18 - CHRISTMAS MUSIC
+    // ROW 19 - CHRISTMAS MUSIC
     {
         label: "🔔 Jingle Bell Rock",
         type: "youtube",
@@ -328,7 +350,7 @@ window.HOCKEY_DJ_TRACKS = [
         featured: false
     },
 
-    // ROW 19 - CHRISTMAS MUSIC
+    // ROW 20 - CHRISTMAS MUSIC
     {
         label: "🎅 Santa Claus Is Coming to Town",
         type: "youtube",
@@ -348,7 +370,7 @@ window.HOCKEY_DJ_TRACKS = [
         featured: false
     },
 
-    // ROW 20 - CHRISTMAS MUSIC
+    // ROW 21 - CHRISTMAS MUSIC
     {
         label: "🔔 Jingle Bells",
         type: "youtube",
@@ -368,7 +390,7 @@ window.HOCKEY_DJ_TRACKS = [
         featured: false
     },
 
-    // ROW 21 - CHRISTMAS MUSIC
+    // ROW 22 - CHRISTMAS MUSIC
     {
         label: "🦌 Run Rudolph Run",
         type: "youtube",
