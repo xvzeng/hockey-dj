@@ -307,6 +307,88 @@ window.HOCKEY_DJ_TRACKS = [
         featured: false
     },
 
+   
+    // ROW 18 - CHRISTMAS MUSIC
+    {
+        label: "🔔 Jingle Bell Rock - Bobby Helms",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Bobby+Helms+Jingle+Bell+Rock+official+audio",
+        featured: false
+    },
+    {
+        label: "🎄 Rockin' Around the Christmas Tree - Brenda Lee",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Brenda+Lee+Rockin+Around+the+Christmas+Tree+official",
+        featured: false
+    },
+    {
+        label: "🎅 Feliz Navidad - José Feliciano",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Jose+Feliciano+Feliz+Navidad+official",
+        featured: false
+    },
+
+    // ROW 19 - CHRISTMAS MUSIC
+    {
+        label: "🎅 Santa Claus Is Coming to Town ",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Jackson+5+Santa+Claus+Is+Coming+to+Town",
+        featured: false
+    },
+    {
+        label: "🛷 Sleigh Ride ",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=The+Ronettes+Sleigh+Ride+official",
+        featured: false
+    },
+    {
+        label: "🎁 A Holly Jolly Christmas",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Burl+Ives+A+Holly+Jolly+Christmas",
+        featured: false
+    },
+
+    // ROW 20 - CHRISTMAS MUSIC
+    {
+        label: "🔔 Jingle Bells",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Frank+Sinatra+Jingle+Bells+official",
+        featured: false
+    },
+    {
+        label: "🦌 Rudolph the Red-Nosed Reindeer y",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Gene+Autry+Rudolph+the+Red+Nosed+Reindeer",
+        featured: false
+    },
+    {
+        label: "☃️ Frosty the Snowman ",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Jimmy+Durante+Frosty+the+Snowman",
+        featured: false
+    },
+
+    // ROW 21 - CHRISTMAS MUSIC
+    {
+        label: "🦌 Run Rudolph Run ",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Chuck+Berry+Run+Rudolph+Run+official",
+        featured: false
+    },
+    {
+        label: "🌟 It's the Most Wonderful Time of the Year ",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Andy+Williams+Its+the+Most+Wonderful+Time+of+the+Year",
+        featured: false
+    },
+    {
+        label: "🎀 All I Want for Christmas Is You ",
+        type: "youtube",
+        url: "https://www.youtube.com/results?search_query=Mariah+Carey+All+I+Want+for+Christmas+Is+You+official",
+        featured: false
+    },
+
+
 
 ];
 
