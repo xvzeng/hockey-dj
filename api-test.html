@@ -6,7 +6,7 @@
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
 
-  <title>Team Music API Test</title>
+  <title>Team Music API Test - Pause & Resume</title>
 
   <style>
     body {
@@ -34,24 +34,40 @@
       font-size: 18px;
       font-weight: bold;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
-    /* Currently selected song */
+    /* Playing song */
     button.active {
       background: #D6BC72;
       color: #0C2340;
       border-color: white;
     }
 
+    /* Paused song */
+    button.paused {
+      background: #FFF1BF;
+      color: #0C2340;
+      border: 2px dashed #AE9142;
+    }
+
     #stopButton {
       background: #0C2340;
-      color: white;
+      color: #E53935;
+      border: 2px solid #AE9142;
     }
 
     #status {
-      margin: 18px auto;
+      margin: 18px auto 8px;
       color: #D6BC72;
       min-height: 24px;
+      font-weight: bold;
+    }
+
+    #timeDisplay {
+      margin: 8px auto 18px;
+      color: #FFFFFF;
+      font-size: 14px;
     }
 
     #player {
@@ -64,6 +80,8 @@
 <body>
 
   <h2>🏒 TEAM MUSIC API TEST</h2>
+
+  <p>Tap once to play, again to pause, again to resume.</p>
 
   <button
     class="song-button"
@@ -80,10 +98,12 @@
   </button>
 
   <button id="stopButton" onclick="stopSong()">
-    STOP
+    ■ STOP
   </button>
 
   <p id="status">Loading YouTube Player...</p>
+
+  <div id="timeDisplay">0:00 / 0:00</div>
 
   <div id="player"></div>
 
@@ -95,9 +115,13 @@
     let player = null;
     let ready = false;
     let currentVideoId = null;
+    let isPaused = false;
 
     const statusElement =
       document.getElementById("status");
+
+    const timeDisplay =
+      document.getElementById("timeDisplay");
 
     // =====================================
     // LOAD YOUTUBE IFRAME API
@@ -142,14 +166,31 @@
             if (
               event.data === YT.PlayerState.PLAYING
             ) {
+              isPaused = false;
+
               statusElement.textContent =
-                "Playing!";
+                "▶ Playing!";
+
+              updateButtons();
             }
 
-            if (
+            else if (
+              event.data === YT.PlayerState.PAUSED
+            ) {
+              isPaused = true;
+
+              statusElement.textContent =
+                "⏸ Paused — tap again to resume";
+
+              updateButtons();
+            }
+
+            else if (
               event.data === YT.PlayerState.ENDED
             ) {
               currentVideoId = null;
+              isPaused = false;
+
               updateButtons();
 
               statusElement.textContent =
@@ -160,6 +201,8 @@
           onError: function(event) {
 
             currentVideoId = null;
+            isPaused = false;
+
             updateButtons();
 
             statusElement.textContent =
@@ -171,7 +214,7 @@
     }
 
     // =====================================
-    // PLAY / TOGGLE SONG
+    // PLAY / PAUSE / RESUME SONG
     // =====================================
 
     function playSong(videoId) {
@@ -182,21 +225,45 @@
         return;
       }
 
-      // Second click on same song = STOP
+      // Same song: PAUSE or RESUME
       if (currentVideoId === videoId) {
-        stopSong();
+
+        const state = player.getPlayerState();
+
+        if (state === YT.PlayerState.PLAYING ||
+            state === YT.PlayerState.BUFFERING) {
+
+          player.pauseVideo();
+
+          isPaused = true;
+
+          statusElement.textContent =
+            "⏸ Paused";
+
+        } else {
+
+          player.playVideo();
+
+          isPaused = false;
+
+          statusElement.textContent =
+            "▶ Resuming...";
+        }
+
+        updateButtons();
         return;
       }
 
-      // Different song = SWITCH
+      // Different song: SWITCH
       currentVideoId = videoId;
+      isPaused = false;
 
       updateButtons();
 
       player.loadVideoById(videoId);
 
       statusElement.textContent =
-        "Requested playback...";
+        "Loading song...";
     }
 
     // =====================================
@@ -210,11 +277,15 @@
       }
 
       currentVideoId = null;
+      isPaused = false;
 
       updateButtons();
 
       statusElement.textContent =
-        "Stopped.";
+        "■ Stopped.";
+
+      timeDisplay.textContent =
+        "0:00 / 0:00";
     }
 
     // =====================================
@@ -233,14 +304,70 @@
         const videoId =
           button.getAttribute("data-video-id");
 
-        if (videoId === currentVideoId) {
-          button.classList.add("active");
-        } else {
-          button.classList.remove("active");
-        }
+        const selected =
+          videoId === currentVideoId;
+
+        button.classList.toggle(
+          "active",
+          selected && !isPaused
+        );
+
+        button.classList.toggle(
+          "paused",
+          selected && isPaused
+        );
 
       });
     }
+
+    // =====================================
+    // DISPLAY PLAYBACK TIME
+    // =====================================
+
+    function formatTime(seconds) {
+
+      if (!Number.isFinite(seconds) ||
+          seconds < 0) {
+        return "0:00";
+      }
+
+      const total = Math.floor(seconds);
+
+      const minutes =
+        Math.floor(total / 60);
+
+      const remaining =
+        String(total % 60).padStart(2, "0");
+
+      return minutes + ":" + remaining;
+    }
+
+    // Update every 500 milliseconds
+    setInterval(function() {
+
+      if (!ready || !player ||
+          !currentVideoId) {
+        return;
+      }
+
+      try {
+
+        const current =
+          player.getCurrentTime();
+
+        const duration =
+          player.getDuration();
+
+        timeDisplay.textContent =
+          formatTime(current) +
+          " / " +
+          formatTime(duration);
+
+      } catch (error) {
+        // Ignore temporary API loading errors.
+      }
+
+    }, 500);
 
   </script>
 
