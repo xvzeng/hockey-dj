@@ -2,410 +2,417 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0C2340">
-
-<title>⚔️ Sabre CHUL3 Team Music</title>
-
-<style>
-/* ==========================================
-   TEAM MUSIC v1.7
-   Notre Dame Navy & Gold
-   YouTube IFrame Player API
-   ========================================== */
-
-:root {
-  --bg: #0C2340;
-  --panel: #152F50;
-  --tile: #233B59;
-  --text: #FFFFFF;
-  --muted: #C4D0DC;
-  --gold: #AE9142;
-  --bright-gold: #FFD700;
-  --green: #00843D;
-  --stop-red: #E53935;
-}
-
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--text);
-  font-family:
-    -apple-system, BlinkMacSystemFont,
-    "Segoe UI", sans-serif;
-}
-
-.wrap {
-  max-width: 620px;
-  margin: 0 auto;
-  padding: 14px 14px 50px;
-}
-
-/* HEADER */
-
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 12px;
-}
-
-h1 {
-  margin: 0;
-  font-size: 26px;
-  font-weight: 800;
-  letter-spacing: 0.2px;
-}
-
-.version {
-  font-size: 11px;
-  color: var(--muted);
-}
-
-/* ==========================================
-   GOAL / STOP / GOAL ANNOUNCEMENT
-   ========================================== */
-
-.top {
-  position: sticky;
-  top: 0;
-  z-index: 20;
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  gap: 10px;
-  padding: 10px 0;
-  background: var(--bg);
-}
-
-button {
-  font-family: inherit;
-  cursor: pointer;
-  touch-action: manipulation;
-}
-
-.big-button {
-  min-height: 78px;
-  border-radius: 13px;
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.goal {
-  background: var(--bright-gold);
-  color: var(--bg);
-  border: 2px solid #FFE76A;
-  box-shadow:
-    0 3px 12px rgba(255, 215, 0, 0.25);
-}
-
-/* STOP: bright red text and solid square */
-
-.stop {
-  background: var(--tile);
-  color: var(--stop-red);
-  border: 1px solid var(--gold);
-}
-
-.stop-square {
-  display: inline-block;
-  width: 15px;
-  height: 15px;
-  margin-right: 5px;
-  background: var(--stop-red);
-  border-radius: 1px;
-  vertical-align: 1px;
-}
-
-/* Full-width, slim announcement link */
-
-.goal-announcement-link {
-  grid-column: 1 / -1;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 7px;
-
-  width: 100%;
-  min-height: 30px;
-  padding: 5px 8px;
-
-  background: #FFFFFF;
-  color: #80631D;
-  border: 1px solid var(--gold);
-  border-radius: 8px;
-
-  font-size: 12px;
-  font-weight: 700;
-  line-height: 16px;
-  text-decoration: none;
-  text-align: center;
-  touch-action: manipulation;
-}
-
-.goal-announcement-link:active {
-  background: #FFF1BF;
-  transform: scale(0.99);
-}
-
-.big-button:active,
-.tile:active {
-  transform: scale(0.97);
-}
-
-.big-button:focus-visible,
-.tile:focus-visible,
-.goal-announcement-link:focus-visible {
-  outline: 3px solid var(--green);
-  outline-offset: 2px;
-}
-
-/* PLAYER */
-
-.player {
-  background: var(--panel);
-  border-radius: 13px;
-  padding: 13px;
-  margin-bottom: 16px;
-}
-
-.player-label {
-  color: #C9B783;
-  font-size: 11px;
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
-.player-title {
-  font-size: 19px;
-  font-weight: 700;
-  margin: 8px 0;
-  overflow-wrap: anywhere;
-}
-
-.status {
-  font-size: 12px;
-  color: var(--muted);
-  margin-bottom: 10px;
-}
-
-.player-slot audio {
-  width: 100%;
-  display: block;
-}
-
-.player-slot iframe {
-  display: block;
-  width: 100%;
-  border: none;
-  border-radius: 10px;
-}
-
-.spotify-frame {
-  height: 152px;
-}
-
-/* Persistent YouTube API Player */
-
-#youtube-host {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  background: #000;
-  border-radius: 10px;
-  overflow: hidden;
-}
-
-#youtube-host iframe {
-  width: 100%;
-  height: 100%;
-  border: 0;
-}
-
-.hidden {
-  display: none !important;
-}
-
-/* MUSIC LIBRARY */
-
-.grid {
-  display: grid;
-  grid-template-columns:
-    repeat(3, minmax(0, 1fr));
-  gap: 9px;
-}
-
-/* White buttons with gold borders */
-
-.tile {
-  min-height: 70px;
-  padding: 8px 5px;
-  border: 2px solid #AE9142;
-  border-radius: 12px;
-  background: #FFFFFF;
-  color: #0C2340;
-  font-size: 13px;
-  font-weight: 700;
-  overflow-wrap: anywhere;
-  box-shadow:
-    0 2px 6px rgba(0, 0, 0, 0.15);
-  transition:
-    background 0.15s ease,
-    border-color 0.15s ease,
-    transform 0.1s ease;
-}
-
-/* Active song */
-
-.tile.active {
-  background: #FFF1BF;
-  color: #0C2340;
-  border-color: #FFD700;
-  box-shadow:
-    0 0 0 1px #FFD700,
-    0 3px 10px rgba(255, 215, 0, 0.20);
-}
-
-/* First 6 gold buttons */
-
-.grid .tile:nth-child(-n+6) {
-  background: #AE9142;
-  color: #0C2340;
-  border: 2px solid #D6BC72;
-  font-weight: 800;
-}
-
-.grid .tile:nth-child(-n+6).active {
-  background: #FFD700;
-  color: #0C2340;
-  border-color: #FFE76A;
-}
-
-/* Unconfigured buttons */
-
-.tile.empty {
-  opacity: 0.55;
-}
-
-/* Configuration warning */
-
-.warning {
-  padding: 12px;
-  margin-bottom: 12px;
-  background: #684B13;
-  color: white;
-  border-radius: 9px;
-  font-size: 13px;
-}
-
-/* Footer */
-
-.footer {
-  margin-top: 22px;
-  color: var(--muted);
-  font-size: 11px;
-  text-align: center;
-}
-
-@media (max-width: 360px) {
-  .tile {
-    font-size: 12px;
-  }
-
-  h1 {
-    font-size: 23px;
-  }
-
-  .big-button {
-    font-size: 20px;
-  }
-}
-
-/* Animated equalizer */
-
-.tile.active {
-  position: relative;
-  padding-bottom: 27px;
-}
-
-.tile.active::after {
-  content: "";
-  position: absolute;
-  bottom: 6px;
-  left: 50%;
-  width: 31px;
-  height: 19px;
-  transform: translateX(-50%);
-
-  background: repeating-linear-gradient(
-    to right,
-    #AE9142 0px,
-    #AE9142 4px,
-    transparent 4px,
-    transparent 7px
-  );
-
-  animation:
-    equalizerBounce 0.65s ease-in-out
-    infinite alternate;
-}
-
-@keyframes equalizerBounce {
-  from {
-    height: 5px;
-  }
-
-  to {
-    height: 19px;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tile.active::after {
-    animation: none;
-  }
-}
-
-/* Hockey Music Library heading */
-
-.music-section-title {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  margin: 16px 0 12px;
-  color: #D6BC72;
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: 0.5px;
-  text-align: center;
-}
-
-.music-section-title::before,
-.music-section-title::after {
-  content: "";
-  flex: 1;
-  height: 1px;
-  background: #AE9142;
-}
-
-.music-section-title a {
-  color: #D6BC72;
-  text-decoration: none;
-  margin-left: 4px;
-}
-
-.grid > .music-section-title {
-  grid-column: 1 / -1;
-}
-</style>
-
-<!-- Existing public music configuration -->
-<script src="config.js?v=1.5"></script>
-
+  <meta charset="UTF-8">
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+  <meta name="theme-color" content="#0C2340">
+
+  <title>⚔️ Team Music</title>
+
+  <style>
+    /* ==========================================
+       TEAM MUSIC v1.8
+       Notre Dame Navy & Gold
+       YouTube / MP3 Pause & Resume
+       ========================================== */
+
+    :root {
+      --bg: #0C2340;
+      --panel: #152F50;
+      --tile: #233B59;
+      --text: #FFFFFF;
+      --muted: #C4D0DC;
+      --gold: #AE9142;
+      --bright-gold: #FFD700;
+      --green: #00843D;
+      --stop-red: #E53935;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family:
+        -apple-system,
+        BlinkMacSystemFont,
+        "Segoe UI",
+        sans-serif;
+    }
+
+    .wrap {
+      max-width: 620px;
+      margin: 0 auto;
+      padding: 14px 14px 50px;
+    }
+
+    /* HEADER */
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .version {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* ==========================================
+       GOAL / STOP / ANNOUNCEMENT
+       ========================================== */
+
+    .top {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: grid;
+      grid-template-columns:
+        minmax(0, 1fr) minmax(0, 1fr);
+      gap: 10px;
+      padding: 10px 0;
+      background: var(--bg);
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    .big-button {
+      min-height: 78px;
+      border-radius: 13px;
+      font-size: 23px;
+      font-weight: 800;
+    }
+
+    .goal {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border: 2px solid #FFE76A;
+      box-shadow:
+        0 3px 12px rgba(255, 215, 0, 0.25);
+    }
+
+    .goal.paused {
+      background: #FFE88A;
+      box-shadow: none;
+    }
+
+    .stop {
+      background: var(--tile);
+      color: var(--stop-red);
+      border: 1px solid var(--gold);
+    }
+
+    .stop-square {
+      display: inline-block;
+      width: 15px;
+      height: 15px;
+      margin-right: 5px;
+      background: var(--stop-red);
+      border-radius: 1px;
+      vertical-align: 1px;
+    }
+
+    .goal-announcement-link {
+      grid-column: 1 / -1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      width: 100%;
+      min-height: 30px;
+      padding: 5px 8px;
+      background: #FFFFFF;
+      color: #80631D;
+      border: 1px solid var(--gold);
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 16px;
+      text-decoration: none;
+      text-align: center;
+      touch-action: manipulation;
+    }
+
+    .goal-announcement-link:active {
+      background: #FFF1BF;
+      transform: scale(0.99);
+    }
+
+    .big-button:active,
+    .tile:active {
+      transform: scale(0.97);
+    }
+
+    .big-button:focus-visible,
+    .tile:focus-visible,
+    .goal-announcement-link:focus-visible {
+      outline: 3px solid var(--green);
+      outline-offset: 2px;
+    }
+
+    /* PLAYER */
+
+    .player {
+      background: var(--panel);
+      border-radius: 13px;
+      padding: 13px;
+      margin-bottom: 16px;
+    }
+
+    .player-label {
+      color: #C9B783;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+    }
+
+    .player-title {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 8px 0;
+      overflow-wrap: anywhere;
+    }
+
+    .status {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .player-slot audio {
+      width: 100%;
+      display: block;
+    }
+
+    .player-slot iframe {
+      display: block;
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+    }
+
+    .spotify-frame {
+      height: 152px;
+    }
+
+    /* Persistent YouTube player */
+
+    #youtube-host {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    #youtube-host iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* ==========================================
+       MUSIC LIBRARY
+       ========================================== */
+
+    .grid {
+      display: grid;
+      grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+      gap: 9px;
+    }
+
+    .tile {
+      min-height: 70px;
+      padding: 8px 5px;
+      border: 2px solid var(--gold);
+      border-radius: 12px;
+      background: #FFFFFF;
+      color: var(--bg);
+      font-size: 13px;
+      font-weight: 700;
+      overflow-wrap: anywhere;
+      box-shadow:
+        0 2px 6px rgba(0, 0, 0, 0.15);
+      transition:
+        background 0.15s ease,
+        border-color 0.15s ease,
+        transform 0.1s ease;
+    }
+
+    /* Currently playing */
+
+    .tile.active {
+      position: relative;
+      padding-bottom: 27px;
+      background: #FFF1BF;
+      color: var(--bg);
+      border-color: var(--bright-gold);
+      box-shadow:
+        0 0 0 1px var(--bright-gold),
+        0 3px 10px rgba(255, 215, 0, 0.20);
+    }
+
+    /* First six gold buttons */
+
+    .grid .tile:nth-child(-n+6) {
+      background: var(--gold);
+      color: var(--bg);
+      border: 2px solid #D6BC72;
+      font-weight: 800;
+    }
+
+    .grid .tile:nth-child(-n+6).active {
+      background: var(--bright-gold);
+      color: var(--bg);
+      border-color: #FFE76A;
+    }
+
+    /* ==========================================
+       v1.8 - PAUSE VISUAL STATE
+       ========================================== */
+
+    .tile.active.paused,
+    .grid .tile:nth-child(-n+6).active.paused {
+      background: #FFF1BF;
+      border-color: var(--gold);
+      box-shadow: none;
+    }
+
+    /* Animated equalizer */
+
+    .tile.active::after {
+      content: "";
+      position: absolute;
+      bottom: 6px;
+      left: 50%;
+      width: 31px;
+      height: 19px;
+      transform: translateX(-50%);
+      background: repeating-linear-gradient(
+        to right,
+        #AE9142 0px,
+        #AE9142 4px,
+        transparent 4px,
+        transparent 7px
+      );
+      animation:
+        equalizerBounce 0.65s ease-in-out
+        infinite alternate;
+    }
+
+    /* Freeze equalizer when paused */
+
+    .tile.active.paused::after {
+      animation-play-state: paused;
+      opacity: 0.45;
+    }
+
+    @keyframes equalizerBounce {
+      from {
+        height: 5px;
+      }
+
+      to {
+        height: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile.active::after {
+        animation: none;
+      }
+    }
+
+    .tile.empty {
+      opacity: 0.55;
+    }
+
+    .warning {
+      padding: 12px;
+      margin-bottom: 12px;
+      background: #684B13;
+      color: white;
+      border-radius: 9px;
+      font-size: 13px;
+    }
+
+    .footer {
+      margin-top: 22px;
+      color: var(--muted);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .music-section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin: 16px 0 12px;
+      color: #D6BC72;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      text-align: center;
+    }
+
+    .music-section-title::before,
+    .music-section-title::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--gold);
+    }
+
+    .music-section-title a {
+      color: #D6BC72;
+      text-decoration: none;
+      margin-left: 4px;
+    }
+
+    .grid > .music-section-title {
+      grid-column: 1 / -1;
+    }
+
+    @media (max-width: 360px) {
+      .tile {
+        font-size: 12px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .big-button {
+        font-size: 20px;
+      }
+    }
+  </style>
+
+  <!-- Existing music configuration -->
+  <script src="config.js?v=1.5"></script>
 </head>
 
 <body>
@@ -416,7 +423,7 @@ button {
 
   <header class="header">
     <h1>⚔️ Sabre CHUL3 Team Music</h1>
-    <div class="version">v1.7</div>
+    <div class="version">v1.8</div>
   </header>
 
   <!-- GOAL / STOP / ANNOUNCEMENT -->
@@ -434,12 +441,12 @@ button {
       id="stop-button"
       class="big-button stop"
       type="button">
-      <span class="stop-square"
-            aria-hidden="true"></span>
+      <span
+        class="stop-square"
+        aria-hidden="true"></span>
       STOP
     </button>
 
-    <!-- Opens the original announcement page -->
     <a
       href="https://www.atmoscraft.com/cuhl3sabres/"
       target="_blank"
@@ -467,7 +474,8 @@ button {
 
     <div
       id="player-status"
-      class="status">
+      class="status"
+      aria-live="polite">
       Loading YouTube Player...
     </div>
 
@@ -475,12 +483,12 @@ button {
       id="player-slot"
       class="player-slot">
 
-      <!-- Keep YouTube player alive -->
+      <!-- Persistent YouTube player -->
       <div id="youtube-host">
         <div id="youtube-player"></div>
       </div>
 
-      <!-- MP3 and Spotify use this area -->
+      <!-- MP3 and Spotify -->
       <div id="other-player"></div>
 
     </div>
@@ -560,6 +568,7 @@ button {
   let activeButton = null;
   let activeType = null;
   let currentVideoId = null;
+  let isPaused = false;
 
   let youtubePlayer = null;
   let youtubeReady = false;
@@ -589,7 +598,7 @@ button {
   }
 
   // Minimum 30 buttons.
-  // Additional configured tracks are preserved.
+  // Preserve every configured track.
 
   const defaultTracks = Array.from(
     {
@@ -621,10 +630,8 @@ button {
       return {
         label:
           configured.label || fallback.label,
-
         type:
           configured.type || fallback.type,
-
         url:
           configured.url || ""
       };
@@ -646,9 +653,7 @@ button {
 
     try {
       const parsed = new URL(url);
-
-      const host =
-        parsed.hostname.toLowerCase();
+      const host = parsed.hostname.toLowerCase();
 
       if (
         host !== "open.spotify.com" &&
@@ -688,9 +693,7 @@ button {
 
     try {
       const parsed = new URL(url);
-
-      const host =
-        parsed.hostname.toLowerCase();
+      const host = parsed.hostname.toLowerCase();
 
       let videoId = null;
 
@@ -700,9 +703,7 @@ button {
       ) {
 
         videoId =
-          parsed.pathname
-            .split("/")
-            .filter(Boolean)[0];
+          parsed.pathname.split("/").filter(Boolean)[0];
 
       } else if (
         host === "youtube.com" ||
@@ -718,13 +719,10 @@ button {
         } else {
 
           const parts =
-            parsed.pathname
-              .split("/")
-              .filter(Boolean);
+            parsed.pathname.split("/").filter(Boolean);
 
           if (
-            ["shorts", "embed", "live"]
-              .includes(parts[0])
+            ["shorts", "embed", "live"].includes(parts[0])
           ) {
             videoId = parts[1];
           }
@@ -743,11 +741,39 @@ button {
   }
 
   // ==========================================
-  // 6. YOUTUBE IFRAME PLAYER API
+  // 6. BUTTON VISUAL STATE
   // ==========================================
 
-  // Initialize the player once.
-  // Do not recreate the iframe for each song.
+  function clearSelection() {
+
+    if (activeButton) {
+
+      activeButton.classList.remove(
+        "active",
+        "paused"
+      );
+
+      activeButton = null;
+    }
+  }
+
+  function updatePauseVisual() {
+
+    if (!activeButton) {
+      return;
+    }
+
+    activeButton.classList.toggle(
+      "paused",
+      isPaused
+    );
+  }
+
+  // ==========================================
+  // 7. YOUTUBE IFRAME PLAYER API
+  // ==========================================
+
+  // Initialize YouTube player only once.
 
   window.onYouTubeIframeAPIReady = function() {
 
@@ -787,13 +813,33 @@ button {
               return;
             }
 
+            // PLAYING
+
             if (
               event.data ===
               YT.PlayerState.PLAYING
             ) {
 
+              isPaused = false;
+              updatePauseVisual();
+
               playerStatus.textContent =
                 "Playing!";
+
+            // PAUSED
+
+            } else if (
+              event.data ===
+              YT.PlayerState.PAUSED
+            ) {
+
+              isPaused = true;
+              updatePauseVisual();
+
+              playerStatus.textContent =
+                "Paused";
+
+            // ENDED
 
             } else if (
               event.data ===
@@ -804,6 +850,7 @@ button {
 
               activeType = null;
               currentVideoId = null;
+              isPaused = false;
 
               playerStatus.textContent =
                 "Song finished.";
@@ -820,6 +867,7 @@ button {
 
             activeType = null;
             currentVideoId = null;
+            isPaused = false;
 
             playerStatus.textContent =
               "YouTube error: " + event.data;
@@ -840,6 +888,7 @@ button {
   apiScript.onerror = function() {
 
     if (!activeType) {
+
       playerStatus.textContent =
         "YouTube API could not load. Check connection.";
     }
@@ -848,35 +897,33 @@ button {
   document.head.appendChild(apiScript);
 
   // ==========================================
-  // 7. CLEAR ACTIVE BUTTON
-  // ==========================================
-
-  function clearSelection() {
-
-    if (activeButton) {
-
-      activeButton.classList.remove(
-        "active"
-      );
-
-      activeButton = null;
-    }
-  }
-
-  // ==========================================
   // 8. STOP ALL PLAYBACK
   // ==========================================
 
   function stopPlayback() {
 
-    // Stop YouTube via API.
-    // IMPORTANT: do not delete the iframe.
+    // Reset selection first.
+    // This prevents old pause events from
+    // changing the new player status.
+
+    const oldAudio = currentAudio;
+
+    currentAudio = null;
+    activeType = null;
+    currentVideoId = null;
+    isPaused = false;
+
+    clearSelection();
+
+    // Stop YouTube but preserve iframe.
 
     if (youtubeReady && youtubePlayer) {
 
       try {
         youtubePlayer.stopVideo();
+
       } catch (error) {
+
         console.warn(
           "YouTube stop failed",
           error
@@ -884,31 +931,22 @@ button {
       }
     }
 
-    // Stop MP3
+    // Stop MP3 / GOAL.
 
-    if (currentAudio) {
+    if (oldAudio) {
 
-      currentAudio.pause();
-
-      currentAudio.removeAttribute("src");
-
-      currentAudio.load();
-
-      currentAudio = null;
+      oldAudio.pause();
+      oldAudio.removeAttribute("src");
+      oldAudio.load();
     }
 
-    // Remove Spotify / audio elements
+    // Remove MP3 / Spotify elements.
 
     otherPlayer.replaceChildren();
 
-    // Hide YouTube but keep it initialized
+    // Hide persistent YouTube player.
 
     youtubeHost.classList.add("hidden");
-
-    clearSelection();
-
-    activeType = null;
-    currentVideoId = null;
 
     playerTitle.textContent =
       "Ready to play";
@@ -918,18 +956,132 @@ button {
   }
 
   // ==========================================
-  // 9. PLAY TRACK
+  // 9. PAUSE / RESUME
+  // ==========================================
+
+  function togglePauseResume() {
+
+    // ----------------------------------------
+    // A. YOUTUBE
+    // ----------------------------------------
+
+    if (
+      activeType === "youtube" &&
+      youtubeReady &&
+      youtubePlayer
+    ) {
+
+      const state =
+        youtubePlayer.getPlayerState();
+
+      if (
+        state === YT.PlayerState.PLAYING ||
+        state === YT.PlayerState.BUFFERING
+      ) {
+
+        youtubePlayer.pauseVideo();
+
+        isPaused = true;
+
+        playerStatus.textContent =
+          "Paused";
+
+      } else {
+
+        youtubePlayer.playVideo();
+
+        isPaused = false;
+
+        playerStatus.textContent =
+          "Resuming...";
+      }
+
+      updatePauseVisual();
+      return;
+    }
+
+    // ----------------------------------------
+    // B. MP3 / GOAL AUDIO
+    // ----------------------------------------
+
+    if (
+      (activeType === "audio" ||
+       activeType === "mp3") &&
+      currentAudio
+    ) {
+
+      const audio = currentAudio;
+
+      if (audio.paused) {
+
+        const attempt = audio.play();
+
+        isPaused = false;
+        updatePauseVisual();
+
+        playerStatus.textContent =
+          "Resuming...";
+
+        if (
+          attempt &&
+          typeof attempt.catch === "function"
+        ) {
+
+          attempt.catch(function() {
+
+            if (currentAudio !== audio) {
+              return;
+            }
+
+            isPaused = true;
+            updatePauseVisual();
+
+            playerStatus.textContent =
+              "Unable to resume audio.";
+          });
+        }
+
+      } else {
+
+        audio.pause();
+
+        isPaused = true;
+        updatePauseVisual();
+
+        playerStatus.textContent =
+          "Paused";
+      }
+
+      return;
+    }
+
+    // ----------------------------------------
+    // C. SPOTIFY
+    // ----------------------------------------
+
+    if (activeType === "spotify") {
+
+      playerStatus.textContent =
+        "Use Spotify player controls to pause or resume.";
+
+      return;
+    }
+  }
+
+  // ==========================================
+  // 10. PLAY TRACK
   // ==========================================
 
   function playTrack(track, button = null) {
 
-    // Same button clicked twice = STOP
+    // Same button = pause or resume.
 
     if (
       button &&
       activeButton === button
     ) {
-      stopPlayback();
+
+      togglePauseResume();
       return;
     }
 
@@ -976,38 +1128,33 @@ button {
       }
     }
 
-    // Stop previous song
+    // Stop previous song.
 
     stopPlayback();
 
     playerTitle.textContent = label;
-
     activeType = type;
+    isPaused = false;
 
     if (button) {
 
       button.classList.add("active");
-
       activeButton = button;
     }
 
     // ----------------------------------------
-    // A. YOUTUBE API
+    // A. YOUTUBE
     // ----------------------------------------
 
     if (type === "youtube") {
 
       currentVideoId = videoId;
 
-      // Show persistent player
-
       youtubeHost.classList.remove(
         "hidden"
       );
 
-      youtubePlayer.loadVideoById(
-        videoId
-      );
+      youtubePlayer.loadVideoById(videoId);
 
       playerStatus.textContent =
         "Requested playback...";
@@ -1016,7 +1163,7 @@ button {
     }
 
     // ----------------------------------------
-    // B. MP3 / AUDIO
+    // B. MP3 / AUDIO / GOAL
     // ----------------------------------------
 
     if (
@@ -1034,21 +1181,52 @@ button {
       otherPlayer.appendChild(audio);
 
       currentAudio = audio;
+      isPaused = false;
 
       playerStatus.textContent =
         "Loading audio...";
+
+      // PLAYING / RESUMED
 
       audio.addEventListener(
         "playing",
         function() {
 
-          if (currentAudio === audio) {
-
-            playerStatus.textContent =
-              "Playing";
+          if (currentAudio !== audio) {
+            return;
           }
+
+          isPaused = false;
+          updatePauseVisual();
+
+          playerStatus.textContent =
+            "Playing";
         }
       );
+
+      // PAUSED
+
+      audio.addEventListener(
+        "pause",
+        function() {
+
+          if (currentAudio !== audio) {
+            return;
+          }
+
+          if (audio.ended) {
+            return;
+          }
+
+          isPaused = true;
+          updatePauseVisual();
+
+          playerStatus.textContent =
+            "Paused";
+        }
+      );
+
+      // FINISHED
 
       audio.addEventListener(
         "ended",
@@ -1058,28 +1236,41 @@ button {
             return;
           }
 
-          playerStatus.textContent =
-            "Playback finished.";
+          isPaused = false;
 
           clearSelection();
 
           activeType = null;
+          currentAudio = null;
+
+          playerStatus.textContent =
+            "Playback finished.";
         }
       );
+
+      // ERROR
 
       audio.addEventListener(
         "error",
         function() {
 
-          if (currentAudio === audio) {
-
-            playerStatus.textContent =
-              "Unable to load this audio file.";
+          if (currentAudio !== audio) {
+            return;
           }
+
+          isPaused = false;
+
+          clearSelection();
+
+          activeType = null;
+          currentAudio = null;
+
+          playerStatus.textContent =
+            "Unable to load this audio file.";
         }
       );
 
-      // Play immediately after button tap
+      // Play immediately after button tap.
 
       const attempt = audio.play();
 
@@ -1090,11 +1281,15 @@ button {
 
         attempt.catch(function() {
 
-          if (currentAudio === audio) {
-
-            playerStatus.textContent =
-              "Tap Play in the audio player.";
+          if (currentAudio !== audio) {
+            return;
           }
+
+          isPaused = true;
+          updatePauseVisual();
+
+          playerStatus.textContent =
+            "Tap Play in the audio player.";
         });
       }
 
@@ -1111,6 +1306,9 @@ button {
         getSpotifyEmbedUrl(url);
 
       if (!embedUrl) {
+
+        clearSelection();
+        activeType = null;
 
         playerStatus.textContent =
           "Invalid Spotify track link.";
@@ -1178,15 +1376,24 @@ button {
           "Invalid website URL.";
       }
 
+      // External website has no
+      // controllable playback state.
+
+      clearSelection();
+      activeType = null;
+
       return;
     }
+
+    clearSelection();
+    activeType = null;
 
     playerStatus.textContent =
       "Unsupported track type: " + type;
   }
 
   // ==========================================
-  // 10. RENDER MUSIC BUTTONS
+  // 11. RENDER MUSIC BUTTONS
   // ==========================================
 
   function renderButtons() {
@@ -1196,7 +1403,7 @@ button {
     tracks.forEach(
       function(track, index) {
 
-        // Insert heading after first 6 songs
+        // Insert heading after first 6 songs.
 
         if (index === 6) {
 
@@ -1216,7 +1423,6 @@ button {
           document.createElement("button");
 
         button.type = "button";
-
         button.className = "tile";
 
         button.textContent =
@@ -1241,7 +1447,7 @@ button {
   }
 
   // ==========================================
-  // 11. GOAL / STOP BUTTONS
+  // 12. GOAL / STOP BUTTONS
   // ==========================================
 
   goalButton.addEventListener(
@@ -1263,12 +1469,11 @@ button {
     }
   );
 
-  // Goal Announcement is a normal HTML link.
-  // It opens a new tab and does not
-  // interrupt playback on this page.
+  // Goal Announcement opens in a new tab.
+  // It does not interrupt this player.
 
   // ==========================================
-  // 12. INITIALIZE MUSIC LIBRARY
+  // 13. INITIALIZE
   // ==========================================
 
   renderButtons();
