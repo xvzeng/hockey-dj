@@ -201,7 +201,7 @@ window.HOCKEY_DJ_TRACKS = [
   type: "youtube",
   url: "https://www.youtube.com/watch?v=PGkI2Yi4QUQ",
   featured: false
-}
+},
  // ---------- ROW 13 -----------
 
 {
