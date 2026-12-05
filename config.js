@@ -251,9 +251,9 @@ window.HOCKEY_DJ_TRACKS = [
    
     // ROW 15
     {
-        label: "Thunderstruck",
+        label: "Thunderstruck - Instrumental",
         type: "youtube",
-        url: "https://www.youtube.com/watch?v=v2AC41dglnM",
+        url: "https://youtu.be/mi0gw3iG1rE?si=imMjlOtop7MbopOW",
         featured: false
     },
     {
