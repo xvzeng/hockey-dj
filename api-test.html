@@ -6,15 +6,26 @@
 <meta name="viewport"
       content="width=device-width, initial-scale=1">
 
-<title>Goal Announcement API Test</title>
+<title>Team Music | Goal Announcement API Test</title>
 
 <style>
+  /* ==========================================
+     TEAM MUSIC - GOAL ANNOUNCEMENT
+     API TEST v3.1
+
+     Independent audio playback
+     Three announcement boxes
+     iPhone Safari friendly
+     ========================================== */
+
   :root {
     --navy: #0C2340;
     --panel: #152F50;
     --gold: #AE9142;
-    --bright: #FFD700;
-    --muted: #C4D0DC;
+    --bright-gold: #FFD700;
+    --white: #FFFFFF;
+    --muted: #B9C7D8;
+    --red: #E53935;
   }
 
   * {
@@ -25,182 +36,332 @@
     margin: 0;
     padding: 16px;
     background: var(--navy);
-    color: white;
+    color: var(--white);
     font-family:
       -apple-system,
       BlinkMacSystemFont,
       "Segoe UI",
+      Arial,
       sans-serif;
   }
 
   main {
-    max-width: 620px;
-    margin: auto;
+    width: 100%;
+    max-width: 650px;
+    margin: 0 auto;
+  }
+
+  header {
+    text-align: center;
+    padding: 14px 0 22px;
   }
 
   h1 {
-    font-size: 23px;
-    margin-bottom: 5px;
+    margin: 0 0 8px;
+    font-size: 24px;
+    letter-spacing: 0.4px;
   }
 
   .version {
     color: var(--muted);
     font-size: 12px;
-    margin-bottom: 20px;
   }
 
-  .panel {
+  /* Announcement boxes */
+
+  .announcement-box {
     background: var(--panel);
+    border: 2px solid var(--gold);
+    border-radius: 15px;
     padding: 16px;
-    border-radius: 14px;
-    margin-bottom: 15px;
-  }
-
-  .tabs {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
     margin-bottom: 16px;
   }
 
-  button {
-    font-family: inherit;
-    cursor: pointer;
-    touch-action: manipulation;
+  .box-title {
+    margin: 0 0 15px;
+    color: var(--bright-gold);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: 0.5px;
   }
 
-  .tab {
-    padding: 12px 4px;
-    background: white;
-    color: var(--navy);
-    border: 2px solid var(--gold);
-    border-radius: 9px;
-    font-weight: 700;
-  }
+  /* Player number grid */
 
-  .tab.selected {
-    background: var(--bright);
-    border-color: #FFE76A;
-  }
-
-  .numbers {
+  .number-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 10px;
   }
 
-  .number {
+  .number-button {
+    position: relative;
+    width: 100%;
     min-height: 65px;
-    background: white;
-    color: var(--navy);
     border: 2px solid var(--gold);
-    border-radius: 11px;
+    border-radius: 10px;
+    background: var(--white);
+    color: var(--navy);
     font-size: 23px;
     font-weight: 800;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+    transition:
+      background 0.12s ease,
+      border-color 0.12s ease;
   }
 
-  .number.playing {
-    background: var(--bright);
+  .number-button.playing {
+    background: var(--bright-gold);
     border-color: #FFE76A;
   }
 
-  .number.paused {
+  .number-button.paused {
     background: #FFF1BF;
     border-color: var(--gold);
   }
 
-  .stop {
-    width: 100%;
-    min-height: 60px;
-    margin-top: 15px;
-    background: #233B59;
-    color: #E53935;
-    border: 1px solid var(--gold);
-    border-radius: 12px;
-    font-size: 20px;
-    font-weight: 800;
+  /* Animated music bars */
+
+  .number-button.playing::after {
+    content: "♫";
+    position: absolute;
+    top: 3px;
+    right: 7px;
+    color: var(--navy);
+    font-size: 13px;
+    animation: musicPulse 0.65s infinite alternate;
   }
 
-  .status {
-    font-size: 14px;
-    color: var(--muted);
-    min-height: 38px;
-    margin-bottom: 12px;
+  @keyframes musicPulse {
+    from {
+      transform: translateY(2px);
+      opacity: 0.5;
+    }
+
+    to {
+      transform: translateY(-2px);
+      opacity: 1;
+    }
   }
 
-  audio {
-    width: 100%;
-  }
-
-  .source {
-    margin-top: 20px;
+  .number-button.paused::after {
+    content: "Ⅱ";
+    position: absolute;
+    top: 4px;
+    right: 8px;
     font-size: 12px;
-    color: var(--muted);
-    text-align: center;
   }
 
-  a {
+  /* STOP ALL */
+
+  .stop-button {
+    display: block;
+    width: 100%;
+    min-height: 65px;
+    margin: 20px 0 16px;
+    border: 2px solid var(--gold);
+    border-radius: 13px;
+    background: #233B59;
+    color: var(--red);
+    font-size: 22px;
+    font-weight: 900;
+    cursor: pointer;
+    touch-action: manipulation;
+  }
+
+  .stop-button:active {
+    background: #304F72;
+  }
+
+  /* Status */
+
+  .status-panel {
+    background: var(--panel);
+    border-radius: 12px;
+    padding: 14px;
+    margin-bottom: 18px;
+  }
+
+  .status-label {
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+  }
+
+  #status {
+    font-size: 14px;
+    line-height: 1.5;
+    min-height: 22px;
+  }
+
+  #error {
+    display: none;
+    margin-top: 8px;
+    color: #FFB4AB;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+  }
+
+  /* Creator attribution */
+
+  footer {
+    padding: 10px 0 25px;
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+  }
+
+  footer a {
     color: #D6BC72;
+    text-decoration: underline;
+  }
+
+  @media (max-width: 360px) {
+    .number-grid {
+      gap: 7px;
+    }
+
+    .number-button {
+      min-height: 58px;
+      font-size: 21px;
+    }
+
+    .announcement-box {
+      padding: 12px;
+    }
   }
 </style>
 </head>
 
 <body>
+
 <main>
 
-  <h1>🎙️ GOAL ANNOUNCEMENT</h1>
+  <!-- ======================================
+       HEADER
+       ====================================== -->
 
-  <div class="version">
-    API TEST · Standalone
-  </div>
-
-  <section class="panel">
-
-    <div class="tabs">
-      <button class="tab selected"
-              data-kind="Goal">
-        🥅 Goal
-      </button>
-
-      <button class="tab"
-              data-kind="Assist">
-        🏒 Assist
-      </button>
-
-      <button class="tab"
-              data-kind="Assist 2">
-        🏒 Assist 2
-      </button>
+  <header>
+    <h1>🎙️ GOAL ANNOUNCEMENT</h1>
+    <div class="version">
+      TEAM MUSIC · API TEST v3.1
     </div>
+  </header>
 
-    <div id="numbers" class="numbers"></div>
+  <!-- ======================================
+       BOX 1: GOAL
+       ====================================== -->
 
-    <button id="stop" class="stop">
-      ■ STOP
-    </button>
+  <section class="announcement-box">
+
+    <h2 class="box-title">
+      🥅 GOAL
+    </h2>
+
+    <div
+      id="goal-grid"
+      class="number-grid">
+    </div>
 
   </section>
 
-  <section class="panel">
+  <!-- ======================================
+       BOX 2: ASSIST 1
+       ====================================== -->
 
-    <div id="status"
-         class="status"
-         aria-live="polite">
-      Ready. Select a player number.
+  <section class="announcement-box">
+
+    <h2 class="box-title">
+      🏒 ASSIST 1
+    </h2>
+
+    <div
+      id="assist1-grid"
+      class="number-grid">
     </div>
-
-    <audio id="audio" controls playsinline></audio>
 
   </section>
 
-  <div class="source">
-    Audio recordings by
-    <a href="https://www.atmoscraft.com/cuhl3sabres/"
-       target="_blank"
-       rel="noopener noreferrer">
+  <!-- ======================================
+       BOX 3: ASSIST 2
+       ====================================== -->
+
+  <section class="announcement-box">
+
+    <h2 class="box-title">
+      🏒 ASSIST 2
+    </h2>
+
+    <div
+      id="assist2-grid"
+      class="number-grid">
+    </div>
+
+  </section>
+
+  <!-- ======================================
+       STOP ALL
+       ====================================== -->
+
+  <button
+    id="stop-all"
+    class="stop-button"
+    type="button">
+
+    ■ STOP ALL
+
+  </button>
+
+  <!-- ======================================
+       STATUS
+       ====================================== -->
+
+  <section class="status-panel">
+
+    <div class="status-label">
+      ANNOUNCEMENT STATUS
+    </div>
+
+    <div
+      id="status"
+      role="status"
+      aria-live="polite">
+      Ready. Tap a player number.
+    </div>
+
+    <div
+      id="error"
+      role="alert">
+    </div>
+
+  </section>
+
+  <!-- ======================================
+       CREATOR ATTRIBUTION
+       ====================================== -->
+
+  <footer>
+
+    Announcement recordings by
+
+    <a
+      href="https://www.atmoscraft.com/cuhl3sabres/"
+      target="_blank"
+      rel="noopener noreferrer">
+
       Atmoscraft ↗
+
     </a>
-  </div>
+
+    <div>
+      Independent Team Music playback test
+    </div>
+
+  </footer>
 
 </main>
 
@@ -208,277 +369,478 @@
 (() => {
   "use strict";
 
-  // Original player numbers and filenames
-  // from the supplied announcement code.
+  /* ==========================================
+     CONFIGURATION
+     ========================================== */
+
+  // Player numbers found in the original
+  // announcement page.
 
   const PLAYER_NUMBERS = [
     4, 6, 13, 21, 24, 50,
     66, 71, 73, 80, 91
   ];
 
-  const BASE_URL =
+  // Original audio hosting path.
+
+  const AUDIO_BASE =
     "https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/announcements/";
 
-  const numbers =
-    document.getElementById("numbers");
+  // IMPORTANT:
+  // Assist 1 uses the original filename "Assist".
+  // Assist 2 uses the original filename "Assist 2".
 
-  const status =
+  const GROUPS = [
+    {
+      id: "goal",
+      label: "GOAL",
+      filenameKind: "Goal",
+      container: "goal-grid"
+    },
+    {
+      id: "assist1",
+      label: "ASSIST 1",
+      filenameKind: "Assist",
+      container: "assist1-grid"
+    },
+    {
+      id: "assist2",
+      label: "ASSIST 2",
+      filenameKind: "Assist 2",
+      container: "assist2-grid"
+    }
+  ];
+
+  /* ==========================================
+     ELEMENTS
+     ========================================== */
+
+  const statusElement =
     document.getElementById("status");
 
-  const audio =
-    document.getElementById("audio");
+  const errorElement =
+    document.getElementById("error");
 
-  const stopButton =
-    document.getElementById("stop");
+  const stopAllButton =
+    document.getElementById("stop-all");
 
-  const tabs =
-    document.querySelectorAll(".tab");
+  /* ==========================================
+     PLAYBACK STATE
+     ========================================== */
 
-  let selectedKind = "Goal";
-  let selectedNumber = null;
-  let selectedButton = null;
+  // Each button owns an independent audio object.
+  //
+  // This allows:
+  // Goal #4 + Assist 1 #6 + Assist 2 #13
+  // to play at the same time.
+  //
+  // Multiple numbers within one group
+  // can also overlap.
 
-  // Build the exact recording URL.
+  const tracks = new Map();
 
-  function getAudioUrl(number, kind) {
+  /* ==========================================
+     AUDIO URL
+     ========================================== */
 
-    const padded =
+  function buildAudioUrl(number, filenameKind) {
+
+    const paddedNumber =
       String(number).padStart(2, "0");
 
     const filename =
-      padded + " " + kind + ".mp3.wav";
+      paddedNumber +
+      " " +
+      filenameKind +
+      ".mp3.wav";
 
-    return BASE_URL +
+    return AUDIO_BASE +
       encodeURIComponent(filename);
   }
 
+  /* ==========================================
+     STATUS HELPERS
+     ========================================== */
+
   function setStatus(message) {
-    status.textContent = message;
+    statusElement.textContent = message;
   }
 
-  function clearButton() {
+  function showError(message) {
 
-    if (selectedButton) {
-      selectedButton.classList.remove(
-        "playing",
-        "paused"
+    errorElement.textContent = message;
+    errorElement.style.display = "block";
+  }
+
+  function clearError() {
+
+    errorElement.textContent = "";
+    errorElement.style.display = "none";
+  }
+
+  function getPlayingTracks() {
+
+    return Array.from(tracks.values())
+      .filter(track => {
+        return !track.audio.paused &&
+               !track.audio.ended;
+      });
+  }
+
+  function updateStatus() {
+
+    const active = getPlayingTracks();
+
+    if (active.length === 0) {
+
+      const pausedCount =
+        Array.from(tracks.values())
+          .filter(track => {
+            return track.audio.paused &&
+                   track.audio.currentTime > 0 &&
+                   !track.audio.ended;
+          }).length;
+
+      setStatus(
+        pausedCount > 0
+          ? pausedCount + " recording(s) paused."
+          : "Ready. Tap a player number."
       );
-    }
-
-    selectedButton = null;
-  }
-
-  // Stop and reset current recording.
-
-  function stopAudio() {
-
-    audio.pause();
-    audio.removeAttribute("src");
-    audio.load();
-
-    clearButton();
-
-    selectedNumber = null;
-  }
-
-  // Render player numbers.
-
-  function renderNumbers() {
-
-    numbers.replaceChildren();
-
-    PLAYER_NUMBERS.forEach(number => {
-
-      const button =
-        document.createElement("button");
-
-      button.type = "button";
-      button.className = "number";
-      button.textContent = number;
-
-      button.addEventListener(
-        "click",
-        () => playNumber(number, button)
-      );
-
-      numbers.appendChild(button);
-    });
-  }
-
-  // Play / pause / resume.
-
-  function playNumber(number, button) {
-
-    // Same number and same announcement:
-    // pause or resume at the same position.
-
-    if (
-      selectedNumber === number &&
-      selectedButton === button
-    ) {
-
-      if (audio.paused) {
-
-        const attempt = audio.play();
-
-        if (attempt) {
-          attempt.catch(() => {
-            setStatus(
-              "Unable to resume recording."
-            );
-          });
-        }
-
-      } else {
-
-        audio.pause();
-      }
 
       return;
     }
 
-    // Different number:
-    // stop previous recording first.
-
-    stopAudio();
-
-    selectedNumber = number;
-    selectedButton = button;
-
-    const url =
-      getAudioUrl(number, selectedKind);
-
-    button.classList.add("playing");
-
-    audio.src = url;
+    const names = active.map(track => {
+      return track.group.label +
+             " #" +
+             track.number;
+    });
 
     setStatus(
-      "Loading " +
-      selectedKind +
-      " announcement for #" +
-      number + "..."
+      "Playing: " + names.join(" + ")
+    );
+  }
+
+  /* ==========================================
+     BUTTON VISUAL STATE
+     ========================================== */
+
+  function updateButton(track) {
+
+    const audio = track.audio;
+    const button = track.button;
+
+    const playing =
+      !audio.paused && !audio.ended;
+
+    const paused =
+      audio.paused &&
+      audio.currentTime > 0 &&
+      !audio.ended;
+
+    button.classList.toggle(
+      "playing",
+      playing
     );
 
-    const attempt = audio.play();
+    button.classList.toggle(
+      "paused",
+      paused
+    );
 
-    if (attempt) {
+    button.setAttribute(
+      "aria-pressed",
+      String(playing)
+    );
+  }
 
-      attempt.catch(() => {
+  /* ==========================================
+     STOP ONE RECORDING
+     ========================================== */
 
-        if (selectedNumber !== number) {
+  function stopTrack(track) {
+
+    const audio = track.audio;
+
+    audio.pause();
+
+    try {
+      audio.currentTime = 0;
+    } catch (error) {
+      // Some browsers cannot seek before loading.
+    }
+
+    updateButton(track);
+  }
+
+  /* ==========================================
+     PLAY / PAUSE / RESUME
+     ========================================== */
+
+  function toggleTrack(track) {
+
+    clearError();
+
+    const audio = track.audio;
+
+    // If currently playing, pause this recording.
+    // Other recordings continue playing.
+
+    if (!audio.paused) {
+
+      audio.pause();
+
+      updateButton(track);
+      updateStatus();
+
+      return;
+    }
+
+    // If finished, restart from beginning.
+
+    if (audio.ended) {
+
+      try {
+        audio.currentTime = 0;
+      } catch (error) {}
+    }
+
+    // Request playback immediately from
+    // the user tap for iPhone Safari.
+
+    let playPromise;
+
+    try {
+
+      if (navigator.audioSession) {
+        navigator.audioSession.type = "playback";
+      }
+
+      playPromise = audio.play();
+
+    } catch (error) {
+
+      showError(
+        "Unable to start " +
+        track.group.label +
+        " #" +
+        track.number
+      );
+
+      return;
+    }
+
+    // Catch remote audio failures.
+
+    if (
+      playPromise &&
+      typeof playPromise.catch === "function"
+    ) {
+
+      playPromise.catch(error => {
+
+        // Ignore a play request interrupted by
+        // a later pause or STOP operation.
+
+        if (
+          error &&
+          error.name === "AbortError"
+        ) {
           return;
         }
 
-        button.classList.remove("playing");
+        updateButton(track);
 
-        setStatus(
-          "Unable to play. Check audio URL or tap Play."
+        showError(
+          "Could not play " +
+          track.group.label +
+          " #" +
+          track.number +
+          ". Check the audio file."
         );
+
+        updateStatus();
       });
     }
+
+    updateButton(track);
+    updateStatus();
   }
 
-  // Switch Goal / Assist / Assist 2.
+  /* ==========================================
+     CREATE AUDIO TRACK
+     ========================================== */
 
-  tabs.forEach(tab => {
+  function createTrack(group, number) {
 
-    tab.addEventListener("click", () => {
+    const key =
+      group.id + "-" + number;
 
-      stopAudio();
+    // Independent HTMLAudioElement.
 
-      selectedKind = tab.dataset.kind;
+    const audio = new Audio();
 
-      tabs.forEach(item => {
-        item.classList.toggle(
-          "selected",
-          item === tab
+    audio.preload = "none";
+
+    audio.setAttribute(
+      "playsinline",
+      ""
+    );
+
+    // No crossOrigin attribute is required
+    // for ordinary HTML audio playback.
+
+    audio.src = buildAudioUrl(
+      number,
+      group.filenameKind
+    );
+
+    // Player number button.
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+    button.className = "number-button";
+    button.textContent = number;
+
+    button.setAttribute(
+      "aria-label",
+      group.label +
+      " announcement for player " +
+      number
+    );
+
+    button.setAttribute(
+      "aria-pressed",
+      "false"
+    );
+
+    const track = {
+      key,
+      group,
+      number,
+      audio,
+      button
+    };
+
+    tracks.set(key, track);
+
+    /* Audio events */
+
+    audio.addEventListener(
+      "playing",
+      () => {
+
+        updateButton(track);
+        updateStatus();
+      }
+    );
+
+    audio.addEventListener(
+      "pause",
+      () => {
+
+        updateButton(track);
+        updateStatus();
+      }
+    );
+
+    audio.addEventListener(
+      "ended",
+      () => {
+
+        updateButton(track);
+        updateStatus();
+      }
+    );
+
+    audio.addEventListener(
+      "error",
+      () => {
+
+        updateButton(track);
+
+        showError(
+          "Failed to load " +
+          group.label +
+          " #" +
+          number +
+          "."
         );
+
+        updateStatus();
+      }
+    );
+
+    /* Button interaction */
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        toggleTrack(track);
+      }
+    );
+
+    return button;
+  }
+
+  /* ==========================================
+     BUILD THREE ANNOUNCEMENT BOXES
+     ========================================== */
+
+  function buildInterface() {
+
+    GROUPS.forEach(group => {
+
+      const container =
+        document.getElementById(
+          group.container
+        );
+
+      PLAYER_NUMBERS.forEach(number => {
+
+        const button =
+          createTrack(group, number);
+
+        container.appendChild(button);
       });
-
-      setStatus(
-        selectedKind +
-        " selected. Tap a player number."
-      );
     });
-  });
+  }
 
-  // Sync playback status.
+  /* ==========================================
+     STOP ALL RECORDINGS
+     ========================================== */
 
-  audio.addEventListener("playing", () => {
+  function stopAll() {
 
-    if (selectedNumber === null) {
-      return;
-    }
+    tracks.forEach(track => {
+      stopTrack(track);
+    });
 
-    if (selectedButton) {
+    clearError();
 
-      selectedButton.classList.add("playing");
-      selectedButton.classList.remove("paused");
-    }
+    setStatus("All announcements stopped.");
+  }
 
-    setStatus(
-      "Playing " +
-      selectedKind +
-      " · #" +
-      selectedNumber
-    );
-  });
+  stopAllButton.addEventListener(
+    "click",
+    stopAll
+  );
 
-  audio.addEventListener("pause", () => {
+  /* ==========================================
+     INITIALIZE
+     ========================================== */
 
-    if (
-      selectedNumber === null ||
-      audio.ended
-    ) {
-      return;
-    }
+  buildInterface();
 
-    if (selectedButton) {
-
-      selectedButton.classList.remove("playing");
-      selectedButton.classList.add("paused");
-    }
-
-    setStatus(
-      "Paused · #" + selectedNumber
-    );
-  });
-
-  audio.addEventListener("ended", () => {
-
-    clearButton();
-    selectedNumber = null;
-
-    setStatus("Announcement finished.");
-  });
-
-  audio.addEventListener("error", () => {
-
-    if (selectedNumber === null) {
-      return;
-    }
-
-    clearButton();
-    selectedNumber = null;
-
-    setStatus(
-      "Recording failed to load. Check the audio link."
-    );
-  });
-
-  // STOP
-
-  stopButton.addEventListener("click", () => {
-
-    stopAudio();
-    setStatus("Stopped.");
-  });
-
-  // Initialize
-
-  renderNumbers();
+  setStatus(
+    "Ready. Tap any player number."
+  );
 
 })();
 </script>
+
 </body>
 </html>
