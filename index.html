@@ -7,11 +7,11 @@
       content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0C2340">
 
-<title>Team Music</title>
+<title>Sabre CHUL3 Team Music</title>
 
 <style>
 /* ==========================================
-   TEAM MUSIC v1.6
+   TEAM MUSIC v1.7
    Notre Dame Navy & Gold
    YouTube IFrame Player API
    ========================================== */
@@ -25,6 +25,7 @@
   --gold: #AE9142;
   --bright-gold: #FFD700;
   --green: #00843D;
+  --stop-red: #E53935;
 }
 
 * {
@@ -36,10 +37,8 @@ body {
   background: var(--bg);
   color: var(--text);
   font-family:
-    -apple-system,
-    BlinkMacSystemFont,
-    "Segoe UI",
-    sans-serif;
+    -apple-system, BlinkMacSystemFont,
+    "Segoe UI", sans-serif;
 }
 
 .wrap {
@@ -69,14 +68,16 @@ h1 {
   color: var(--muted);
 }
 
-/* GOAL / STOP */
+/* ==========================================
+   GOAL / STOP / GOAL ANNOUNCEMENT
+   ========================================== */
 
 .top {
   position: sticky;
   top: 0;
   z-index: 20;
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
   gap: 10px;
   padding: 10px 0;
   background: var(--bg);
@@ -103,10 +104,53 @@ button {
     0 3px 12px rgba(255, 215, 0, 0.25);
 }
 
+/* STOP: bright red text and solid square */
+
 .stop {
   background: var(--tile);
-  color: white;
+  color: var(--stop-red);
   border: 1px solid var(--gold);
+}
+
+.stop-square {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  background: var(--stop-red);
+  border-radius: 1px;
+  vertical-align: 1px;
+}
+
+/* Full-width, slim announcement link */
+
+.goal-announcement-link {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+
+  width: 100%;
+  min-height: 30px;
+  padding: 5px 8px;
+
+  background: #FFFFFF;
+  color: #80631D;
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 16px;
+  text-decoration: none;
+  text-align: center;
+  touch-action: manipulation;
+}
+
+.goal-announcement-link:active {
+  background: #FFF1BF;
+  transform: scale(0.99);
 }
 
 .big-button:active,
@@ -115,7 +159,8 @@ button {
 }
 
 .big-button:focus-visible,
-.tile:focus-visible {
+.tile:focus-visible,
+.goal-announcement-link:focus-visible {
   outline: 3px solid var(--green);
   outline-offset: 2px;
 }
@@ -199,21 +244,15 @@ button {
 .tile {
   min-height: 70px;
   padding: 8px 5px;
-
   border: 2px solid #AE9142;
   border-radius: 12px;
-
   background: #FFFFFF;
   color: #0C2340;
-
   font-size: 13px;
   font-weight: 700;
-
   overflow-wrap: anywhere;
-
   box-shadow:
     0 2px 6px rgba(0, 0, 0, 0.15);
-
   transition:
     background 0.15s ease,
     border-color 0.15s ease,
@@ -226,7 +265,6 @@ button {
   background: #FFF1BF;
   color: #0C2340;
   border-color: #FFD700;
-
   box-shadow:
     0 0 0 1px #FFD700,
     0 3px 10px rgba(255, 215, 0, 0.20);
@@ -281,6 +319,10 @@ button {
   h1 {
     font-size: 23px;
   }
+
+  .big-button {
+    font-size: 20px;
+  }
 }
 
 /* Animated equalizer */
@@ -297,7 +339,6 @@ button {
   left: 50%;
   width: 31px;
   height: 19px;
-
   transform: translateX(-50%);
 
   background: repeating-linear-gradient(
@@ -336,7 +377,6 @@ button {
   align-items: center;
   gap: 10px;
   margin: 16px 0 12px;
-
   color: #D6BC72;
   font-size: 12px;
   font-weight: 800;
@@ -376,10 +416,10 @@ button {
 
   <header class="header">
     <h1>⚔️ team song</h1>
-    <div class="version">v1.6</div>
+    <div class="version">v1.7</div>
   </header>
 
-  <!-- GOAL / STOP -->
+  <!-- GOAL / STOP / ANNOUNCEMENT -->
 
   <section class="top">
 
@@ -394,8 +434,20 @@ button {
       id="stop-button"
       class="big-button stop"
       type="button">
-      ■ STOP
+      <span class="stop-square"
+            aria-hidden="true"></span>
+      STOP
     </button>
+
+    <!-- Opens the original announcement page -->
+    <a
+      href="https://www.atmoscraft.com/cuhl3sabres/"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="goal-announcement-link"
+      aria-label="Open Goal Announcement in a new tab">
+      🎙️ GOAL ANNOUNCEMENT ↗
+    </a>
 
   </section>
 
@@ -452,7 +504,7 @@ button {
       <span>
         Team Music by Nick
         <a
-          href="https://www.atmoscraft.com/"
+          href="https://www.atmoscraft.com/cuhl3sabres/"
           target="_blank"
           rel="noopener noreferrer">↗</a>
       </span>
@@ -953,9 +1005,6 @@ button {
         "hidden"
       );
 
-      // Use the same API call that worked
-      // in api-test.html.
-
       youtubePlayer.loadVideoById(
         videoId
       );
@@ -1213,6 +1262,10 @@ button {
       stopPlayback();
     }
   );
+
+  // Goal Announcement is a normal HTML link.
+  // It opens a new tab and does not
+  // interrupt playback on this page.
 
   // ==========================================
   // 12. INITIALIZE MUSIC LIBRARY
