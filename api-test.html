@@ -5,6 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport"
         content="width=device-width, initial-scale=1">
+
   <title>Team Music API Test</title>
 
   <style>
@@ -14,6 +15,10 @@
       font-family: Arial, sans-serif;
       text-align: center;
       padding: 24px;
+    }
+
+    h2 {
+      color: #D6BC72;
     }
 
     button {
@@ -28,11 +33,25 @@
       color: #0C2340;
       font-size: 18px;
       font-weight: bold;
+      cursor: pointer;
+    }
+
+    /* Currently selected song */
+    button.active {
+      background: #D6BC72;
+      color: #0C2340;
+      border-color: white;
+    }
+
+    #stopButton {
+      background: #0C2340;
+      color: white;
     }
 
     #status {
       margin: 18px auto;
       color: #D6BC72;
+      min-height: 24px;
     }
 
     #player {
@@ -46,15 +65,21 @@
 
   <h2>🏒 TEAM MUSIC API TEST</h2>
 
-  <button onclick="playSong('btPJPFnesV4')">
+  <button
+    class="song-button"
+    data-video-id="btPJPFnesV4"
+    onclick="playSong('btPJPFnesV4')">
     Eye of the Tiger
   </button>
 
-  <button onclick="playSong('ggJI9dKBk48')">
+  <button
+    class="song-button"
+    data-video-id="ggJI9dKBk48"
+    onclick="playSong('ggJI9dKBk48')">
     Jump
   </button>
 
-  <button onclick="stopSong()">
+  <button id="stopButton" onclick="stopSong()">
     STOP
   </button>
 
@@ -63,85 +88,160 @@
   <div id="player"></div>
 
   <script>
+    // =====================================
+    // PLAYER STATE
+    // =====================================
+
     let player = null;
     let ready = false;
     let currentVideoId = null;
 
-    // Load YouTube IFrame Player API
+    const statusElement =
+      document.getElementById("status");
+
+    // =====================================
+    // LOAD YOUTUBE IFRAME API
+    // =====================================
+
     const tag = document.createElement("script");
-    tag.src = "https://www.youtube.com/iframe_api";
+
+    tag.src =
+      "https://www.youtube.com/iframe_api";
+
     document.head.appendChild(tag);
 
+    // =====================================
+    // INITIALIZE YOUTUBE PLAYER
+    // =====================================
+
     function onYouTubeIframeAPIReady() {
+
       player = new YT.Player("player", {
+
         width: "100%",
         height: "220",
+
         videoId: "btPJPFnesV4",
+
         playerVars: {
           playsinline: 1,
           controls: 1
         },
+
         events: {
+
           onReady: function() {
             ready = true;
-            document.getElementById("status").textContent =
+
+            statusElement.textContent =
               "Ready — tap a song!";
           },
 
           onStateChange: function(event) {
-            if (event.data === YT.PlayerState.PLAYING) {
-              document.getElementById("status").textContent =
+
+            if (
+              event.data === YT.PlayerState.PLAYING
+            ) {
+              statusElement.textContent =
                 "Playing!";
+            }
+
+            if (
+              event.data === YT.PlayerState.ENDED
+            ) {
+              currentVideoId = null;
+              updateButtons();
+
+              statusElement.textContent =
+                "Song finished.";
             }
           },
 
           onError: function(event) {
-            document.getElementById("status").textContent =
+
+            currentVideoId = null;
+            updateButtons();
+
+            statusElement.textContent =
               "YouTube error: " + event.data;
           }
+
         }
       });
     }
 
-    
-function playSong(videoId) {
+    // =====================================
+    // PLAY / TOGGLE SONG
+    // =====================================
 
-  if (!ready) {
-    document.getElementById("status").textContent =
-      "Player not ready yet.";
-    return;
-  }
+    function playSong(videoId) {
 
-  // 点击同一首歌曲：停止播放
-  if (currentVideoId === videoId) {
-    stopSong();
-    return;
-  }
+      if (!ready) {
+        statusElement.textContent =
+          "Player not ready yet.";
+        return;
+      }
 
-  // 点击不同歌曲：直接切换
-  currentVideoId = videoId;
+      // Second click on same song = STOP
+      if (currentVideoId === videoId) {
+        stopSong();
+        return;
+      }
 
-  player.loadVideoById(videoId);
+      // Different song = SWITCH
+      currentVideoId = videoId;
 
-  document.getElementById("status").textContent =
-    "Requested playback...";
-}
+      updateButtons();
 
-    
-function stopSong() {
+      player.loadVideoById(videoId);
 
-  if (ready) {
-    player.stopVideo();
-  }
-
-  // 清除当前歌曲记录
-  currentVideoId = null;
-
-  document.getElementById("status").textContent =
-    "Stopped.";
-}
-
+      statusElement.textContent =
+        "Requested playback...";
     }
+
+    // =====================================
+    // STOP SONG
+    // =====================================
+
+    function stopSong() {
+
+      if (ready && player) {
+        player.stopVideo();
+      }
+
+      currentVideoId = null;
+
+      updateButtons();
+
+      statusElement.textContent =
+        "Stopped.";
+    }
+
+    // =====================================
+    // UPDATE BUTTON COLORS
+    // =====================================
+
+    function updateButtons() {
+
+      const buttons =
+        document.querySelectorAll(
+          ".song-button"
+        );
+
+      buttons.forEach(function(button) {
+
+        const videoId =
+          button.getAttribute("data-video-id");
+
+        if (videoId === currentVideoId) {
+          button.classList.add("active");
+        } else {
+          button.classList.remove("active");
+        }
+
+      });
+    }
+
   </script>
 
 </body>
