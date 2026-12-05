@@ -2,274 +2,237 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-
-  <meta name="viewport"
-        content="width=device-width, initial-scale=1, viewport-fit=cover">
-
-  <meta name="theme-color" content="#0C2340">
-
-  <title>Team Music</title>
-
-  <style>
-    /* ============================================
-       TEAM MUSIC v1.5
-       Notre Dame Navy & Gold Theme
-       White & Gold Music Buttons
-       ============================================ */
-
-    :root {
-      --bg: #0C2340;
-      --panel: #152F50;
-      --tile: #233B59;
-
-      --text: #FFFFFF;
-      --muted: #C4D0DC;
-
-      --gold: #AE9142;
-      --bright-gold: #FFD700;
-      --green: #00843D;
-    }
-
-    * {
-      box-sizing: border-box;
-    }
-
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-    }
-
-    .wrap {
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 14px 14px 50px;
-    }
-
-    /* ============================================
-       HEADER
-       ============================================ */
-
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
-
-    h1 {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
-
-    .version {
-      font-size: 11px;
-      color: var(--muted);
-    }
-
-    /* ============================================
-       GOAL / STOP
-       ============================================ */
-
-    .top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-
-      padding: 10px 0;
-      background: var(--bg);
-    }
-
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .big-button {
-      min-height: 78px;
-      border-radius: 13px;
-
-      font-size: 23px;
-      font-weight: 800;
-    }
-
-    /* Bright yellow-gold GOAL button */
-
-    .goal {
-      background: var(--bright-gold);
-      color: var(--bg);
-
-      border: 2px solid #FFE76A;
-
-      box-shadow:
-        0 3px 12px rgba(255, 215, 0, 0.25);
-    }
-
-    /* Navy STOP button */
-
-    .stop {
-      background: var(--tile);
-      color: white;
-
-      border: 1px solid var(--gold);
-    }
-
-    .big-button:active,
-    .tile:active {
-      transform: scale(0.97);
-    }
-
-    .big-button:focus-visible,
-    .tile:focus-visible {
-      outline: 3px solid var(--green);
-      outline-offset: 2px;
-    }
-
-    /* ============================================
-       PLAYER
-       Located ABOVE the music library
-       ============================================ */
-
-    .player {
-      background: var(--panel);
-      border-radius: 13px;
-
-      padding: 13px;
-      margin-bottom: 16px;
-    }
-
-    .player-label {
-      color: #C9B783;
-
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
-
-    .player-title {
-      font-size: 19px;
-      font-weight: 700;
-
-      margin: 8px 0;
-
-      overflow-wrap: anywhere;
-    }
-
-    .status {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
-
-    .player-slot:empty {
-      display: none;
-    }
-
-    .player-slot audio {
-      width: 100%;
-      display: block;
-    }
-
-    .player-slot iframe {
-      display: block;
-      width: 100%;
-
-      border: none;
-      border-radius: 10px;
-    }
-
-    .spotify-frame {
-      height: 152px;
-    }
-
-    .youtube-frame {
-      aspect-ratio: 16 / 9;
-      height: auto;
-      background: #000;
-    }
-
-    /* ============================================
-       MUSIC LIBRARY
-       ============================================ */
-
-    .section-title {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-
-      margin: 16px 0 10px;
-
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .section-count {
-      font-size: 12px;
-      font-weight: 400;
-      color: #C9B783;
-    }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 9px;
-    }
-
-    /* WHITE MUSIC BOX WITH GOLD BORDER */
-
-    .tile {
-      min-height: 70px;
-      padding: 8px 5px;
-
-      border: 2px solid #AE9142;
-      border-radius: 12px;
-
-      background: #FFFFFF;
-      color: #0C2340;
-
-      font-size: 13px;
-      font-weight: 700;
-
-      overflow-wrap: anywhere;
-
-      box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.15);
-
-      transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        transform 0.1s ease;
-    }
-
-    /* Selected song: Soft Gold */
-
-    .tile.active {
-      background: #FFF1BF;
-      color: #0C2340;
-
-      border-color: #FFD700;
-
-      box-shadow:
-        0 0 0 1px #FFD700,
-        0 3px 10px rgba(255, 215, 0, 0.20);
-    }
-
-
-/* FIRST 6 BUTTONS - NOTRE DAME GOLD */
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2340">
+
+<title>Team Music</title>
+
+<style>
+/* ==========================================
+   TEAM MUSIC v1.6
+   Notre Dame Navy & Gold
+   YouTube IFrame Player API
+   ========================================== */
+
+:root {
+  --bg: #0C2340;
+  --panel: #152F50;
+  --tile: #233B59;
+  --text: #FFFFFF;
+  --muted: #C4D0DC;
+  --gold: #AE9142;
+  --bright-gold: #FFD700;
+  --green: #00843D;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
+
+.wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px 14px 50px;
+}
+
+/* HEADER */
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+
+.version {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+/* GOAL / STOP */
+
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  padding: 10px 0;
+  background: var(--bg);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.big-button {
+  min-height: 78px;
+  border-radius: 13px;
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.goal {
+  background: var(--bright-gold);
+  color: var(--bg);
+  border: 2px solid #FFE76A;
+  box-shadow:
+    0 3px 12px rgba(255, 215, 0, 0.25);
+}
+
+.stop {
+  background: var(--tile);
+  color: white;
+  border: 1px solid var(--gold);
+}
+
+.big-button:active,
+.tile:active {
+  transform: scale(0.97);
+}
+
+.big-button:focus-visible,
+.tile:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
+
+/* PLAYER */
+
+.player {
+  background: var(--panel);
+  border-radius: 13px;
+  padding: 13px;
+  margin-bottom: 16px;
+}
+
+.player-label {
+  color: #C9B783;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.player-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
+
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.player-slot audio {
+  width: 100%;
+  display: block;
+}
+
+.player-slot iframe {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+}
+
+.spotify-frame {
+  height: 152px;
+}
+
+/* Persistent YouTube API Player */
+
+#youtube-host {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+#youtube-host iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* MUSIC LIBRARY */
+
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
+
+/* White buttons with gold borders */
+
+.tile {
+  min-height: 70px;
+  padding: 8px 5px;
+
+  border: 2px solid #AE9142;
+  border-radius: 12px;
+
+  background: #FFFFFF;
+  color: #0C2340;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  overflow-wrap: anywhere;
+
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.15);
+
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
+
+/* Active song */
+
+.tile.active {
+  background: #FFF1BF;
+  color: #0C2340;
+  border-color: #FFD700;
+
+  box-shadow:
+    0 0 0 1px #FFD700,
+    0 3px 10px rgba(255, 215, 0, 0.20);
+}
+
+/* First 6 gold buttons */
 
 .grid .tile:nth-child(-n+6) {
   background: #AE9142;
@@ -278,68 +241,50 @@
   font-weight: 800;
 }
 
-/* First 6 buttons when selected */
-
 .grid .tile:nth-child(-n+6).active {
   background: #FFD700;
   color: #0C2340;
   border-color: #FFE76A;
 }
 
+/* Unconfigured buttons */
 
-    
-    /* Unconfigured music buttons */
+.tile.empty {
+  opacity: 0.55;
+}
 
-    .tile.empty {
-      opacity: 0.55;
-    }
+/* Configuration warning */
 
-    /* ============================================
-       CONFIG WARNING
-       ============================================ */
+.warning {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #684B13;
+  color: white;
+  border-radius: 9px;
+  font-size: 13px;
+}
 
-    .warning {
-      padding: 12px;
-      margin-bottom: 12px;
+/* Footer */
 
-      background: #684B13;
-      color: white;
+.footer {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
 
-      border-radius: 9px;
-      font-size: 13px;
-    }
+@media (max-width: 360px) {
+  .tile {
+    font-size: 12px;
+  }
 
-    .hidden {
-      display: none;
-    }
+  h1 {
+    font-size: 23px;
+  }
+}
 
-    /* ============================================
-       FOOTER
-       ============================================ */
+/* Animated equalizer */
 
-    .footer {
-      margin-top: 22px;
-
-      color: var(--muted);
-      font-size: 11px;
-      text-align: center;
-    }
-
-    @media (max-width: 360px) {
-      .tile {
-        font-size: 12px;
-      }
-
-      h1 {
-        font-size: 23px;
-      }
-    }
-
-
-
-
-    
-/* Animated equalizer for playing songs */
 .tile.active {
   position: relative;
   padding-bottom: 27px;
@@ -352,7 +297,9 @@
   left: 50%;
   width: 31px;
   height: 19px;
+
   transform: translateX(-50%);
+
   background: repeating-linear-gradient(
     to right,
     #AE9142 0px,
@@ -360,13 +307,17 @@
     transparent 4px,
     transparent 7px
   );
-  animation: equalizerBounce 0.65s ease-in-out infinite alternate;
+
+  animation:
+    equalizerBounce 0.65s ease-in-out
+    infinite alternate;
 }
 
 @keyframes equalizerBounce {
   from {
     height: 5px;
   }
+
   to {
     height: 19px;
   }
@@ -378,13 +329,14 @@
   }
 }
 
-
+/* Hockey Music Library heading */
 
 .music-section-title {
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 16px 0 12px;
+
   color: #D6BC72;
   font-size: 12px;
   font-weight: 800;
@@ -406,725 +358,870 @@
   margin-left: 4px;
 }
 
-
-    .grid > .music-section-title {
+.grid > .music-section-title {
   grid-column: 1 / -1;
 }
+</style>
 
-  </style>
-
-  <!--
-    Existing music configuration.
-
-    This file contains your 30 song settings,
-    Spotify links, YouTube links and MP3 URLs.
-
-    Do not put private credentials in config.js.
-    A public GitHub repository exposes its contents.
-  -->
-
-  <script src="config.js?v=1.5"></script>
+<!-- Existing public music configuration -->
+<script src="config.js?v=1.5"></script>
 
 </head>
 
 <body>
 
-  <main class="wrap">
+<main class="wrap">
 
-    <!-- ========================================
-         HEADER
-         ======================================== -->
+  <!-- HEADER -->
 
-    <header class="header">
+  <header class="header">
+    <h1>⚔️ team song</h1>
+    <div class="version">v1.6</div>
+  </header>
 
-      <h1>⚔️ Sabre CHUL3</h1>
+  <!-- GOAL / STOP -->
 
-      <div class="version">v1.5</div>
+  <section class="top">
 
-    </header>
+    <button
+      id="goal-button"
+      class="big-button goal"
+      type="button">
+      🚨 GOAL!
+    </button>
 
-    <!-- ========================================
-         GOAL / STOP
-         ======================================== -->
+    <button
+      id="stop-button"
+      class="big-button stop"
+      type="button">
+      ■ STOP
+    </button>
 
-    <section class="top">
+  </section>
 
-      <button
-        id="goal-button"
-        class="big-button goal"
-        type="button">
-        🚨 GOAL!
-      </button>
+  <!-- PLAYER -->
 
-      <button
-        id="stop-button"
-        class="big-button stop"
-        type="button">
-        ■ STOP
-      </button>
+  <section class="player">
 
-    </section>
-
-    <!-- ========================================
-         PLAYER
-         ======================================== -->
-
-    <section class="player">
-
-      <div class="player-label">
-        NOW SELECTED
-      </div>
-
-      <div
-        id="player-title"
-        class="player-title">
-        Ready to play
-      </div>
-
-      <div
-        id="player-status"
-        class="status">
-        Select a song below.
-      </div>
-
-      <div
-        id="player-slot"
-        class="player-slot">
-      </div>
-
-    </section>
-
-    <!-- ========================================
-         CONFIG WARNING
-         ======================================== -->
+    <div class="player-label">
+      NOW SELECTED
+    </div>
 
     <div
-      id="config-warning"
-      class="warning hidden">
+      id="player-title"
+      class="player-title">
+      Ready to play
+    </div>
 
-      Music configuration could not be loaded.
-      Check config.js.
+    <div
+      id="player-status"
+      class="status">
+      Loading YouTube Player...
+    </div>
+
+    <div
+      id="player-slot"
+      class="player-slot">
+
+      <!-- Keep YouTube player alive -->
+      <div id="youtube-host">
+        <div id="youtube-player"></div>
+      </div>
+
+      <!-- MP3 and Spotify use this area -->
+      <div id="other-player"></div>
 
     </div>
 
-    <!-- ========================================
-         MUSIC LIBRARY
-         ======================================== -->
+  </section>
 
-    <section>
+  <!-- CONFIG WARNING -->
 
-<div class="music-section-title">
-  <span>
-    Team Music by Nick
-    <a href="https://www.atmoscraft.com/cuhl3sabres/"
-       target="_new"
-       rel="noopener noreferrer">↗</a>
-  </span>
-</div>
+  <div
+    id="config-warning"
+    class="warning hidden">
+    Music configuration could not be loaded.
+    Check config.js.
+  </div>
 
-      <div id="grid" class="grid"></div>
+  <!-- MUSIC LIBRARY -->
 
-    </section>
+  <section>
 
-    <footer class="footer">
-      Team Music · Rink-side music control
-    </footer>
+    <div class="music-section-title">
+      <span>
+        Team Music by Nick
+        <a
+          href="https://www.atmoscraft.com/"
+          target="_blank"
+          rel="noopener noreferrer">↗</a>
+      </span>
+    </div>
 
-  </main>
+    <div id="grid" class="grid"></div>
 
-  <!-- ==========================================
-       PLAYBACK LOGIC
-       ========================================== -->
+  </section>
 
-  <script>
-    (() => {
-      "use strict";
+  <footer class="footer">
+    Team Music · Rink-side music control
+  </footer>
 
-      // ==========================================
-      // 1. DOM ELEMENTS
-      // ==========================================
+</main>
 
-      const grid =
-        document.getElementById("grid");
+<script>
+(() => {
+  "use strict";
 
-      const playerTitle =
-        document.getElementById("player-title");
+  // ==========================================
+  // 1. DOM ELEMENTS
+  // ==========================================
 
-      const playerStatus =
-        document.getElementById("player-status");
+  const grid =
+    document.getElementById("grid");
 
-      const playerSlot =
-        document.getElementById("player-slot");
+  const playerTitle =
+    document.getElementById("player-title");
 
-      const goalButton =
-        document.getElementById("goal-button");
+  const playerStatus =
+    document.getElementById("player-status");
 
-      const stopButton =
-        document.getElementById("stop-button");
+  const youtubeHost =
+    document.getElementById("youtube-host");
 
-      const warning =
-        document.getElementById("config-warning");
+  const otherPlayer =
+    document.getElementById("other-player");
 
-      let currentAudio = null;
-      let activeButton = null;
+  const goalButton =
+    document.getElementById("goal-button");
 
-      // ==========================================
-      // 2. DEFAULT 30 BUTTONS
-      // ==========================================
+  const stopButton =
+    document.getElementById("stop-button");
 
-      const defaultNames = [
-        "🏒 Team Intro 1",
-        "🏒 Team Intro 2",
-        "🎵 Warm Up",
-        "⚡ Power Play",
-        "🥅 Penalty",
-        "🏆 Victory"
-      ];
+  const warning =
+    document.getElementById("config-warning");
 
-      const defaultTracks = Array.from(
-       { length: Math.max(30, window.HOCKEY_DJ_TRACKS?.length || 0) },
-        (_, index) => ({
-          label:
-            defaultNames[index] ||
-            `Song ${index + 1}`,
+  // ==========================================
+  // 2. PLAYER STATE
+  // ==========================================
 
-          type: "audio",
-          url: ""
-        })
-      );
+  let currentAudio = null;
+  let activeButton = null;
+  let activeType = null;
+  let currentVideoId = null;
 
-      // Read tracks from config.js.
+  let youtubePlayer = null;
+  let youtubeReady = false;
 
-      const configuredTracks =
-        window.HOCKEY_DJ_TRACKS;
+  // ==========================================
+  // 3. MUSIC CONFIGURATION
+  // ==========================================
 
-      const configValid =
-        Array.isArray(configuredTracks) &&
-        configuredTracks.length > 0;
+  const defaultNames = [
+    "🏒 Team Intro 1",
+    "🏒 Team Intro 2",
+    "🎵 Warm Up",
+    "⚡ Power Play",
+    "🥅 Penalty",
+    "🏆 Victory"
+  ];
 
-      if (!configValid) {
-        warning.classList.remove("hidden");
+  const configuredTracks =
+    window.HOCKEY_DJ_TRACKS;
+
+  const configValid =
+    Array.isArray(configuredTracks) &&
+    configuredTracks.length > 0;
+
+  if (!configValid) {
+    warning.classList.remove("hidden");
+  }
+
+  // Minimum 30 buttons.
+  // Additional configured tracks are preserved.
+
+  const defaultTracks = Array.from(
+    {
+      length: Math.max(
+        30,
+        configValid ? configuredTracks.length : 0
+      )
+    },
+    (_, index) => ({
+      label:
+        defaultNames[index] ||
+        `Song ${index + 1}`,
+      type: "audio",
+      url: ""
+    })
+  );
+
+  const tracks = defaultTracks.map(
+    (fallback, index) => {
+
+      const configured = configValid
+        ? configuredTracks[index]
+        : null;
+
+      if (!configured) {
+        return fallback;
       }
 
-      // Always render exactly 30 buttons.
+      return {
+        label:
+          configured.label || fallback.label,
 
-      const tracks = defaultTracks.map(
-        (fallback, index) => {
+        type:
+          configured.type || fallback.type,
 
-          const configured = configValid
-            ? configuredTracks[index]
-            : null;
+        url:
+          configured.url || ""
+      };
+    }
+  );
 
-          if (!configured) {
-            return fallback;
-          }
+  const goalTrack =
+    window.HOCKEY_DJ_GOAL || {
+      label: "🚨 GOAL!",
+      type: "audio",
+      url: ""
+    };
 
-          return {
-            label:
-              configured.label ||
-              fallback.label,
+  // ==========================================
+  // 4. SPOTIFY LINK PARSER
+  // ==========================================
 
-            type:
-              configured.type ||
-              fallback.type,
+  function getSpotifyEmbedUrl(url) {
 
-            url:
-              configured.url || ""
-          };
-        }
-      );
+    try {
+      const parsed = new URL(url);
 
-      // GOAL is independent from the 30 buttons.
+      const host =
+        parsed.hostname.toLowerCase();
 
-      const goalTrack =
-        window.HOCKEY_DJ_GOAL || {
-          label: "🚨 GOAL!",
-          type: "audio",
-          url: ""
-        };
-
-      // ==========================================
-      // 3. STOP PLAYBACK
-      // ==========================================
-
-      function stopPlayback() {
-
-        // Stop MP3 playback.
-
-        if (currentAudio) {
-
-          currentAudio.pause();
-
-          currentAudio.removeAttribute("src");
-
-          currentAudio.load();
-
-          currentAudio = null;
-        }
-
-        // Remove Spotify / YouTube iframe.
-        // This stops embedded playback.
-
-        playerSlot.replaceChildren();
-
-        // Clear selected button.
-
-        if (activeButton) {
-          activeButton.classList.remove("active");
-          activeButton = null;
-        }
-
-        playerTitle.textContent =
-          "Ready to play";
-
-        playerStatus.textContent =
-          "Playback stopped.";
+      if (
+        host !== "open.spotify.com" &&
+        host !== "play.spotify.com"
+      ) {
+        return null;
       }
 
-      // ==========================================
-      // 4. SPOTIFY LINK PARSER
-      // ==========================================
+      const parts =
+        parsed.pathname.split("/").filter(Boolean);
 
-      function getSpotifyEmbedUrl(url) {
+      const index = parts.indexOf("track");
 
-        try {
+      if (
+        index < 0 ||
+        !parts[index + 1] ||
+        !/^[A-Za-z0-9]+$/.test(parts[index + 1])
+      ) {
+        return null;
+      }
 
-          const parsed = new URL(url);
+      return (
+        "https://open.spotify.com/embed/track/" +
+        parts[index + 1]
+      );
 
-          const host =
-            parsed.hostname.toLowerCase();
+    } catch {
+      return null;
+    }
+  }
 
-          if (
-            host !== "open.spotify.com" &&
-            host !== "play.spotify.com"
-          ) {
-            return null;
-          }
+  // ==========================================
+  // 5. YOUTUBE LINK PARSER
+  // ==========================================
+
+  function getYouTubeId(url) {
+
+    try {
+      const parsed = new URL(url);
+
+      const host =
+        parsed.hostname.toLowerCase();
+
+      let videoId = null;
+
+      if (
+        host === "youtu.be" ||
+        host === "www.youtu.be"
+      ) {
+
+        videoId =
+          parsed.pathname
+            .split("/")
+            .filter(Boolean)[0];
+
+      } else if (
+        host === "youtube.com" ||
+        host === "www.youtube.com" ||
+        host === "m.youtube.com"
+      ) {
+
+        if (parsed.pathname === "/watch") {
+
+          videoId =
+            parsed.searchParams.get("v");
+
+        } else {
 
           const parts =
             parsed.pathname
               .split("/")
               .filter(Boolean);
 
-          const index =
-            parts.indexOf("track");
-
           if (
-            index < 0 ||
-            !parts[index + 1]
+            ["shorts", "embed", "live"]
+              .includes(parts[0])
           ) {
-            return null;
+            videoId = parts[1];
           }
-
-          const trackId =
-            parts[index + 1];
-
-          if (
-            !/^[A-Za-z0-9]+$/.test(trackId)
-          ) {
-            return null;
-          }
-
-          return (
-            "https://open.spotify.com/embed/track/" +
-            trackId
-          );
-
-        } catch {
-          return null;
         }
       }
 
-      // ==========================================
-      // 5. YOUTUBE LINK PARSER
-      // ==========================================
+      return /^[A-Za-z0-9_-]{11}$/.test(
+        videoId || ""
+      )
+        ? videoId
+        : null;
 
-      function getYouTubeId(url) {
+    } catch {
+      return null;
+    }
+  }
 
-        try {
+  // ==========================================
+  // 6. YOUTUBE IFRAME PLAYER API
+  // ==========================================
 
-          const parsed = new URL(url);
+  // Initialize the player once.
+  // Do not recreate the iframe for each song.
 
-          const host =
-            parsed.hostname.toLowerCase();
+  window.onYouTubeIframeAPIReady = function() {
 
-          let videoId = null;
+    youtubePlayer = new YT.Player(
+      "youtube-player",
+      {
+        width: "100%",
+        height: "100%",
 
-          if (
-            host === "youtu.be" ||
-            host === "www.youtu.be"
-          ) {
+        videoId: "btPJPFnesV4",
 
-            videoId =
-              parsed.pathname
-                .split("/")
-                .filter(Boolean)[0];
+        playerVars: {
+          playsinline: 1,
+          controls: 1
+        },
 
-          } else if (
-            host === "youtube.com" ||
-            host === "www.youtube.com" ||
-            host === "m.youtube.com"
-          ) {
+        events: {
+
+          onReady: function() {
+
+            youtubeReady = true;
+
+            if (!activeType) {
+
+              youtubeHost.classList.add(
+                "hidden"
+              );
+
+              playerStatus.textContent =
+                "Ready — tap a song!";
+            }
+          },
+
+          onStateChange: function(event) {
+
+            if (activeType !== "youtube") {
+              return;
+            }
 
             if (
-              parsed.pathname === "/watch"
+              event.data ===
+              YT.PlayerState.PLAYING
             ) {
 
-              videoId =
-                parsed.searchParams.get("v");
+              playerStatus.textContent =
+                "Playing!";
 
-            } else {
+            } else if (
+              event.data ===
+              YT.PlayerState.ENDED
+            ) {
 
-              const parts =
-                parsed.pathname
-                  .split("/")
-                  .filter(Boolean);
+              clearSelection();
 
-              if (
-                parts[0] === "shorts" ||
-                parts[0] === "embed" ||
-                parts[0] === "live"
-              ) {
-                videoId = parts[1];
-              }
+              activeType = null;
+              currentVideoId = null;
+
+              playerStatus.textContent =
+                "Song finished.";
             }
+          },
+
+          onError: function(event) {
+
+            if (activeType !== "youtube") {
+              return;
+            }
+
+            clearSelection();
+
+            activeType = null;
+            currentVideoId = null;
+
+            playerStatus.textContent =
+              "YouTube error: " + event.data;
           }
-
-          return (
-            /^[A-Za-z0-9_-]{11}$/.test(
-              videoId || ""
-            )
-          )
-            ? videoId
-            : null;
-
-        } catch {
-          return null;
         }
       }
+    );
+  };
 
-      // ==========================================
-      // 6. PLAY TRACK
-      // ==========================================
+  // Load YouTube API
+
+  const apiScript =
+    document.createElement("script");
+
+  apiScript.src =
+    "https://www.youtube.com/iframe_api";
+
+  apiScript.onerror = function() {
+
+    if (!activeType) {
+      playerStatus.textContent =
+        "YouTube API could not load. Check connection.";
+    }
+  };
+
+  document.head.appendChild(apiScript);
+
+  // ==========================================
+  // 7. CLEAR ACTIVE BUTTON
+  // ==========================================
+
+  function clearSelection() {
+
+    if (activeButton) {
+
+      activeButton.classList.remove(
+        "active"
+      );
+
+      activeButton = null;
+    }
+  }
+
+  // ==========================================
+  // 8. STOP ALL PLAYBACK
+  // ==========================================
+
+  function stopPlayback() {
+
+    // Stop YouTube via API.
+    // IMPORTANT: do not delete the iframe.
+
+    if (youtubeReady && youtubePlayer) {
+
+      try {
+        youtubePlayer.stopVideo();
+      } catch (error) {
+        console.warn(
+          "YouTube stop failed",
+          error
+        );
+      }
+    }
+
+    // Stop MP3
+
+    if (currentAudio) {
+
+      currentAudio.pause();
+
+      currentAudio.removeAttribute("src");
+
+      currentAudio.load();
+
+      currentAudio = null;
+    }
+
+    // Remove Spotify / audio elements
+
+    otherPlayer.replaceChildren();
+
+    // Hide YouTube but keep it initialized
+
+    youtubeHost.classList.add("hidden");
+
+    clearSelection();
+
+    activeType = null;
+    currentVideoId = null;
+
+    playerTitle.textContent =
+      "Ready to play";
+
+    playerStatus.textContent =
+      "Playback stopped.";
+  }
+
+  // ==========================================
+  // 9. PLAY TRACK
+  // ==========================================
 
   function playTrack(track, button = null) {
-  // 再次点击正在播放的歌曲，就停止
-    if (button && activeButton === button) {
+
+    // Same button clicked twice = STOP
+
+    if (
+      button &&
+      activeButton === button
+    ) {
       stopPlayback();
       return;
     }
 
-  // 点击其他歌曲，先停止上一首
-    stopPlayback();
+    const label =
+      track.label || "Untitled";
 
-        const label =
-          track.label || "Untitled";
+    const type =
+      (track.type || "audio").toLowerCase();
 
-        const type =
-          (track.type || "audio")
-            .toLowerCase();
+    const url =
+      (track.url || "").trim();
 
-        const url =
-          (track.url || "").trim();
+    if (!url) {
 
-        playerTitle.textContent = label;
+      playerStatus.textContent =
+        "No music URL configured for this button.";
 
-        if (!url) {
+      return;
+    }
 
-          playerStatus.textContent =
-            "No music URL configured for this button.";
+    // Validate YouTube before stopping
+    // the currently playing song.
 
-          return;
-        }
+    let videoId = null;
 
-        // Highlight selected music button.
+    if (type === "youtube") {
 
-        if (button) {
+      videoId = getYouTubeId(url);
 
-          button.classList.add("active");
-
-          activeButton = button;
-        }
-
-        // ----------------------------------------
-        // A. MP3 / AUDIO
-        // ----------------------------------------
-
-        if (
-          type === "audio" ||
-          type === "mp3"
-        ) {
-
-          const audio =
-            document.createElement("audio");
-
-          audio.controls = true;
-          audio.preload = "auto";
-          audio.src = url;
-
-          playerSlot.appendChild(audio);
-
-          currentAudio = audio;
-
-          playerStatus.textContent =
-            "Loading audio...";
-
-          audio.addEventListener(
-            "playing",
-            () => {
-
-              playerStatus.textContent =
-                "Playing";
-            }
-          );
-
-          audio.addEventListener(
-            "ended",
-            () => {
-
-              playerStatus.textContent =
-                "Playback finished.";
-            }
-          );
-
-          audio.addEventListener(
-            "error",
-            () => {
-
-              playerStatus.textContent =
-                "Unable to load this audio file.";
-            }
-          );
-
-          // Attempt playback immediately after tap.
-
-          const attempt = audio.play();
-
-          if (
-            attempt &&
-            typeof attempt.catch === "function"
-          ) {
-
-            attempt.catch(() => {
-
-              playerStatus.textContent =
-                "Tap Play in the audio player.";
-            });
-          }
-
-          return;
-        }
-
-        // ----------------------------------------
-        // B. SPOTIFY
-        // ----------------------------------------
-
-        if (type === "spotify") {
-
-          const embedUrl =
-            getSpotifyEmbedUrl(url);
-
-          if (!embedUrl) {
-
-            playerStatus.textContent =
-              "Invalid Spotify track link.";
-
-            return;
-          }
-
-          const iframe =
-            document.createElement("iframe");
-
-          iframe.className =
-            "spotify-frame";
-
-          iframe.src = embedUrl;
-
-          iframe.title =
-            label + " — Spotify";
-
-          iframe.allow =
-            "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
-
-          iframe.loading = "eager";
-
-          playerSlot.appendChild(iframe);
-
-          playerStatus.textContent =
-            "Tap Play in the Spotify player.";
-
-          return;
-        }
-
-        // ----------------------------------------
-        // C. YOUTUBE
-        // ----------------------------------------
-
-        if (type === "youtube") {
-
-          const videoId =
-            getYouTubeId(url);
-
-          if (!videoId) {
-
-            playerStatus.textContent =
-              "Invalid YouTube video link.";
-
-            return;
-          }
-
-          const iframe =
-            document.createElement("iframe");
-
-          iframe.className =
-            "youtube-frame";
-
-          // Autoplay may be blocked by iPhone Safari.
-
-          iframe.src =
-            "https://www.youtube.com/embed/" +
-              videoId +
-            "?autoplay=1&playsinline=1&mute=0";
-
-          iframe.title =
-            label + " — YouTube";
-
-          iframe.allow =
-            "autoplay; encrypted-media; picture-in-picture; fullscreen";
-
-          iframe.allowFullscreen = true;
-
-          iframe.loading = "eager";
-
-          playerSlot.appendChild(iframe);
-
-          playerStatus.textContent =
-            "If playback does not start, tap Play in the video.";
-
-          return;
-        }
-
-        // ----------------------------------------
-        // D. EXTERNAL WEBSITE
-        // ----------------------------------------
-
-        if (type === "website") {
-
-          try {
-
-            const parsed = new URL(url);
-
-            if (
-              parsed.protocol === "https:" ||
-              parsed.protocol === "http:"
-            ) {
-
-              window.open(
-                parsed.href,
-                "_blank",
-                "noopener,noreferrer"
-              );
-
-              playerStatus.textContent =
-                "External website opened.";
-
-            } else {
-
-              playerStatus.textContent =
-                "Unsupported website URL.";
-            }
-
-          } catch {
-
-            playerStatus.textContent =
-              "Invalid website URL.";
-          }
-
-          return;
-        }
+      if (!videoId) {
 
         playerStatus.textContent =
-          "Unsupported track type: " + type;
+          "Invalid YouTube video link.";
+
+        return;
       }
 
-      // ==========================================
-      // 7. RENDER MUSIC BUTTONS
-      // ==========================================
+      if (!youtubeReady) {
 
-      function renderButtons() {
+        playerStatus.textContent =
+          "YouTube Player is still loading. Try again.";
 
-        grid.replaceChildren();
+        return;
+      }
+    }
 
-        
-        tracks.forEach(
-          (track, index) => {
+    // Stop previous song
 
-              if (index === 6) {
-    const heading = document.createElement("div");
-    heading.className = "music-section-title";
-    heading.textContent = "HOCKEY MUSIC LIBRARY";
-    grid.appendChild(heading);
+    stopPlayback();
+
+    playerTitle.textContent = label;
+
+    activeType = type;
+
+    if (button) {
+
+      button.classList.add("active");
+
+      activeButton = button;
+    }
+
+    // ----------------------------------------
+    // A. YOUTUBE API
+    // ----------------------------------------
+
+    if (type === "youtube") {
+
+      currentVideoId = videoId;
+
+      // Show persistent player
+
+      youtubeHost.classList.remove(
+        "hidden"
+      );
+
+      // Use the same API call that worked
+      // in api-test.html.
+
+      youtubePlayer.loadVideoById(
+        videoId
+      );
+
+      playerStatus.textContent =
+        "Requested playback...";
+
+      return;
+    }
+
+    // ----------------------------------------
+    // B. MP3 / AUDIO
+    // ----------------------------------------
+
+    if (
+      type === "audio" ||
+      type === "mp3"
+    ) {
+
+      const audio =
+        document.createElement("audio");
+
+      audio.controls = true;
+      audio.preload = "auto";
+      audio.src = url;
+
+      otherPlayer.appendChild(audio);
+
+      currentAudio = audio;
+
+      playerStatus.textContent =
+        "Loading audio...";
+
+      audio.addEventListener(
+        "playing",
+        function() {
+
+          if (currentAudio === audio) {
+
+            playerStatus.textContent =
+              "Playing";
+          }
+        }
+      );
+
+      audio.addEventListener(
+        "ended",
+        function() {
+
+          if (currentAudio !== audio) {
+            return;
+          }
+
+          playerStatus.textContent =
+            "Playback finished.";
+
+          clearSelection();
+
+          activeType = null;
+        }
+      );
+
+      audio.addEventListener(
+        "error",
+        function() {
+
+          if (currentAudio === audio) {
+
+            playerStatus.textContent =
+              "Unable to load this audio file.";
+          }
+        }
+      );
+
+      // Play immediately after button tap
+
+      const attempt = audio.play();
+
+      if (
+        attempt &&
+        typeof attempt.catch === "function"
+      ) {
+
+        attempt.catch(function() {
+
+          if (currentAudio === audio) {
+
+            playerStatus.textContent =
+              "Tap Play in the audio player.";
+          }
+        });
+      }
+
+      return;
+    }
+
+    // ----------------------------------------
+    // C. SPOTIFY
+    // ----------------------------------------
+
+    if (type === "spotify") {
+
+      const embedUrl =
+        getSpotifyEmbedUrl(url);
+
+      if (!embedUrl) {
+
+        playerStatus.textContent =
+          "Invalid Spotify track link.";
+
+        return;
+      }
+
+      const iframe =
+        document.createElement("iframe");
+
+      iframe.className =
+        "spotify-frame";
+
+      iframe.src = embedUrl;
+
+      iframe.title =
+        label + " — Spotify";
+
+      iframe.allow =
+        "autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture";
+
+      iframe.loading = "eager";
+
+      otherPlayer.appendChild(iframe);
+
+      playerStatus.textContent =
+        "Tap Play in the Spotify player.";
+
+      return;
+    }
+
+    // ----------------------------------------
+    // D. EXTERNAL WEBSITE
+    // ----------------------------------------
+
+    if (type === "website") {
+
+      try {
+
+        const parsed = new URL(url);
+
+        if (
+          parsed.protocol === "https:" ||
+          parsed.protocol === "http:"
+        ) {
+
+          window.open(
+            parsed.href,
+            "_blank",
+            "noopener,noreferrer"
+          );
+
+          playerStatus.textContent =
+            "External website opened.";
+
+        } else {
+
+          playerStatus.textContent =
+            "Unsupported website URL.";
+        }
+
+      } catch {
+
+        playerStatus.textContent =
+          "Invalid website URL.";
+      }
+
+      return;
+    }
+
+    playerStatus.textContent =
+      "Unsupported track type: " + type;
   }
 
-            const button =
-              document.createElement("button");
+  // ==========================================
+  // 10. RENDER MUSIC BUTTONS
+  // ==========================================
 
-            button.type = "button";
+  function renderButtons() {
 
-            button.className = "tile";
+    grid.replaceChildren();
 
-            button.textContent =
-              track.label ||
-              `Song ${index + 1}`;
+    tracks.forEach(
+      function(track, index) {
 
-            if (!track.url) {
-              button.classList.add("empty");
-            }
+        // Insert heading after first 6 songs
 
-            button.addEventListener(
-              "click",
-              () => {
+        if (index === 6) {
 
-                playTrack(track, button);
-              }
-            );
+          const heading =
+            document.createElement("div");
 
-            grid.appendChild(button);
+          heading.className =
+            "music-section-title";
+
+          heading.textContent =
+            "HOCKEY MUSIC LIBRARY";
+
+          grid.appendChild(heading);
+        }
+
+        const button =
+          document.createElement("button");
+
+        button.type = "button";
+
+        button.className = "tile";
+
+        button.textContent =
+          track.label ||
+          `Song ${index + 1}`;
+
+        if (!track.url) {
+          button.classList.add("empty");
+        }
+
+        button.addEventListener(
+          "click",
+          function() {
+
+            playTrack(track, button);
           }
         );
+
+        grid.appendChild(button);
       }
+    );
+  }
 
-      // ==========================================
-      // 8. PRIMARY CONTROLS
-      // ==========================================
+  // ==========================================
+  // 11. GOAL / STOP BUTTONS
+  // ==========================================
 
-      goalButton.addEventListener(
-        "click",
-        () => {
+  goalButton.addEventListener(
+    "click",
+    function() {
 
-          playTrack(
-            goalTrack,
-            goalButton
-          );
-        }
+      playTrack(
+        goalTrack,
+        goalButton
       );
+    }
+  );
 
-      stopButton.addEventListener(
-        "click",
-        () => {
+  stopButton.addEventListener(
+    "click",
+    function() {
 
-          stopPlayback();
-        }
-      );
+      stopPlayback();
+    }
+  );
 
-      // ==========================================
-      // 9. INITIALIZE
-      // ==========================================
+  // ==========================================
+  // 12. INITIALIZE MUSIC LIBRARY
+  // ==========================================
 
-      renderButtons();
+  renderButtons();
 
-    })();
-  </script>
+})();
+</script>
 
 </body>
 </html>
