@@ -103,7 +103,7 @@ window.HOCKEY_DJ_TRACKS = [
 
   // ---------- ROW 4 ----------
   { label: 'Believer', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=7wtfhZwyrcc' },
+    url: 'https://youtu.be/IhP3J0j9JmY?si=KYlu65r8JLwXxHTm' },
 
   { label: 'Crazy Train', type: 'youtube',
     url: 'https://youtu.be/tMDFv5m18Pw?si=i_SPdPLLS5V1Ljhg' },
