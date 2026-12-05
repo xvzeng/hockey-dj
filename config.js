@@ -210,7 +210,7 @@ window.HOCKEY_DJ_TRACKS = [
 {
   label: "Immortal",
   type: "youtube",
-  url: "https://www.youtube.com/watch?v=lT-Nxjo_X-o",
+  url: "https://youtu.be/2R06ch5QYYA?si=U4o4h1CRD_-Fb95F",
   featured: false
 },
 {
