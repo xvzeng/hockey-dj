@@ -125,8 +125,11 @@ window.HOCKEY_DJ_TRACKS = [
   { label: 'Viva La Vida', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=dvgZkm1xWPE' },
 
-  { label: 'Party Till We Die', type: 'youtube',
-    url: 'https://youtu.be/qRJejXo8AFs?si=2KcUrjxX3xxVjWEK' },
+{
+  label: 'Hall of Fame',
+  type: 'youtube',
+  url: 'https://www.youtube.com/watch?v=mk48xRzuNvA'
+},
 
   { label: 'Back on Track', type: 'youtube',
     url: 'https://youtu.be/N9vDTYZpqXM?si=LPJNyjxYrEAjg7CC' },
