@@ -244,7 +244,7 @@ window.HOCKEY_DJ_TRACKS = [
   {
     label: "Tremor",
     type: "youtube",
-    url: "https://www.youtube.com/watch?v=STHQpOepMHw",
+    url: "https://youtu.be/tRwJ-Yx2u6A?si=AHsTt_fNCbae-EMY",
     featured: false
   },
 
