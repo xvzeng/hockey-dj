@@ -2,417 +2,547 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta
-    name="viewport"
-    content="width=device-width, initial-scale=1, viewport-fit=cover"
-  >
-  <meta name="theme-color" content="#0C2340">
+<meta charset="UTF-8">
+<meta name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0C2340">
 
-  <title>⚔️ Team Music</title>
+<title>⚔️ Team Music</title>
 
-  <style>
-    /* ==========================================
-       TEAM MUSIC v1.8
-       Notre Dame Navy & Gold
-       YouTube / MP3 Pause & Resume
-       ========================================== */
+<style>
+/* ==========================================
+   TEAM MUSIC v1.9
+   Notre Dame Navy & Gold
 
-    :root {
-      --bg: #0C2340;
-      --panel: #152F50;
-      --tile: #233B59;
-      --text: #FFFFFF;
-      --muted: #C4D0DC;
-      --gold: #AE9142;
-      --bright-gold: #FFD700;
-      --green: #00843D;
-      --stop-red: #E53935;
-    }
+   Main Music:
+   YouTube / MP3 / Spotify / Website
 
-    * {
-      box-sizing: border-box;
-    }
+   Goal Announcement:
+   Goal / Assist 1 / Assist 2
 
-    body {
-      margin: 0;
-      background: var(--bg);
-      color: var(--text);
-      font-family:
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        sans-serif;
-    }
+   Main music and announcements can overlap.
+   STOP stops everything.
+   ========================================== */
 
-    .wrap {
-      max-width: 620px;
-      margin: 0 auto;
-      padding: 14px 14px 50px;
-    }
+:root {
+  --bg: #0C2340;
+  --panel: #152F50;
+  --tile: #233B59;
+  --text: #FFFFFF;
+  --muted: #C4D0DC;
+  --gold: #AE9142;
+  --bright-gold: #FFD700;
+  --green: #00843D;
+  --stop-red: #E53935;
+}
 
-    /* HEADER */
+* {
+  box-sizing: border-box;
+}
 
-    .header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 12px;
-    }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family:
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
+}
 
-    h1 {
-      margin: 0;
-      font-size: 26px;
-      font-weight: 800;
-      letter-spacing: 0.2px;
-    }
+.wrap {
+  max-width: 620px;
+  margin: 0 auto;
+  padding: 14px 14px 50px;
+}
 
-    .version {
-      font-size: 11px;
-      color: var(--muted);
-    }
+/* HEADER */
 
-    /* ==========================================
-       GOAL / STOP / ANNOUNCEMENT
-       ========================================== */
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+}
 
-    .top {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      display: grid;
-      grid-template-columns:
-        minmax(0, 1fr) minmax(0, 1fr);
-      gap: 10px;
-      padding: 10px 0;
-      background: var(--bg);
-    }
+h1 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
 
-    button {
-      font-family: inherit;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
+.version {
+  font-size: 11px;
+  color: var(--muted);
+}
 
-    .big-button {
-      min-height: 78px;
-      border-radius: 13px;
-      font-size: 23px;
-      font-weight: 800;
-    }
+/* ==========================================
+   GOAL / STOP
+   ========================================== */
 
-    .goal {
-      background: var(--bright-gold);
-      color: var(--bg);
-      border: 2px solid #FFE76A;
-      box-shadow:
-        0 3px 12px rgba(255, 215, 0, 0.25);
-    }
+.top {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr) minmax(0, 1fr);
+  gap: 10px;
+  padding: 10px 0;
+  background: var(--bg);
+}
 
-    .goal.paused {
-      background: #FFE88A;
-      box-shadow: none;
-    }
+button {
+  font-family: inherit;
+  cursor: pointer;
+  touch-action: manipulation;
+}
 
-    .stop {
-      background: var(--tile);
-      color: var(--stop-red);
-      border: 1px solid var(--gold);
-    }
+.big-button {
+  min-height: 78px;
+  border-radius: 13px;
+  font-size: 23px;
+  font-weight: 800;
+}
 
-    .stop-square {
-      display: inline-block;
-      width: 15px;
-      height: 15px;
-      margin-right: 5px;
-      background: var(--stop-red);
-      border-radius: 1px;
-      vertical-align: 1px;
-    }
+.goal {
+  background: var(--bright-gold);
+  color: var(--bg);
+  border: 2px solid #FFE76A;
+  box-shadow:
+    0 3px 12px rgba(255, 215, 0, 0.25);
+}
 
-    .goal-announcement-link {
-      grid-column: 1 / -1;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      width: 100%;
-      min-height: 30px;
-      padding: 5px 8px;
-      background: #FFFFFF;
-      color: #80631D;
-      border: 1px solid var(--gold);
-      border-radius: 8px;
-      font-size: 12px;
-      font-weight: 700;
-      line-height: 16px;
-      text-decoration: none;
-      text-align: center;
-      touch-action: manipulation;
-    }
+.goal.paused {
+  background: #FFE88A;
+  box-shadow: none;
+}
 
-    .goal-announcement-link:active {
-      background: #FFF1BF;
-      transform: scale(0.99);
-    }
+.stop {
+  background: var(--tile);
+  color: var(--stop-red);
+  border: 1px solid var(--gold);
+}
 
-    .big-button:active,
-    .tile:active {
-      transform: scale(0.97);
-    }
+.stop-square {
+  display: inline-block;
+  width: 15px;
+  height: 15px;
+  margin-right: 5px;
+  background: var(--stop-red);
+  border-radius: 1px;
+  vertical-align: 1px;
+}
 
-    .big-button:focus-visible,
-    .tile:focus-visible,
-    .goal-announcement-link:focus-visible {
-      outline: 3px solid var(--green);
-      outline-offset: 2px;
-    }
+.big-button:active,
+.tile:active,
+.number-button:active {
+  transform: scale(0.97);
+}
 
-    /* PLAYER */
+button:focus-visible,
+a:focus-visible {
+  outline: 3px solid var(--green);
+  outline-offset: 2px;
+}
 
-    .player {
-      background: var(--panel);
-      border-radius: 13px;
-      padding: 13px;
-      margin-bottom: 16px;
-    }
+/* ==========================================
+   MAIN PLAYER
+   ========================================== */
 
-    .player-label {
-      color: #C9B783;
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 1px;
-    }
+.player {
+  background: var(--panel);
+  border-radius: 13px;
+  padding: 13px;
+  margin-bottom: 16px;
+}
 
-    .player-title {
-      font-size: 19px;
-      font-weight: 700;
-      margin: 8px 0;
-      overflow-wrap: anywhere;
-    }
+.player-label {
+  color: #C9B783;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
 
-    .status {
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 10px;
-    }
+.player-title {
+  font-size: 19px;
+  font-weight: 700;
+  margin: 8px 0;
+  overflow-wrap: anywhere;
+}
 
-    .player-slot audio {
-      width: 100%;
-      display: block;
-    }
+.status {
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
 
-    .player-slot iframe {
-      display: block;
-      width: 100%;
-      border: none;
-      border-radius: 10px;
-    }
+.player-slot audio {
+  width: 100%;
+  display: block;
+}
 
-    .spotify-frame {
-      height: 152px;
-    }
+.player-slot iframe {
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 10px;
+}
 
-    /* Persistent YouTube player */
+.spotify-frame {
+  height: 152px;
+}
 
-    #youtube-host {
-      width: 100%;
-      aspect-ratio: 16 / 9;
-      background: #000;
-      border-radius: 10px;
-      overflow: hidden;
-    }
+/* Persistent YouTube player */
 
-    #youtube-host iframe {
-      width: 100%;
-      height: 100%;
-      border: 0;
-    }
+#youtube-host {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border-radius: 10px;
+  overflow: hidden;
+}
 
-    .hidden {
-      display: none !important;
-    }
+#youtube-host iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
 
-    /* ==========================================
-       MUSIC LIBRARY
-       ========================================== */
+.hidden {
+  display: none !important;
+}
 
-    .grid {
-      display: grid;
-      grid-template-columns:
-        repeat(3, minmax(0, 1fr));
-      gap: 9px;
-    }
+/* ==========================================
+   MUSIC LIBRARY
+   ========================================== */
 
-    .tile {
-      min-height: 70px;
-      padding: 8px 5px;
-      border: 2px solid var(--gold);
-      border-radius: 12px;
-      background: #FFFFFF;
-      color: var(--bg);
-      font-size: 13px;
-      font-weight: 700;
-      overflow-wrap: anywhere;
-      box-shadow:
-        0 2px 6px rgba(0, 0, 0, 0.15);
-      transition:
-        background 0.15s ease,
-        border-color 0.15s ease,
-        transform 0.1s ease;
-    }
+.grid {
+  display: grid;
+  grid-template-columns:
+    repeat(3, minmax(0, 1fr));
+  gap: 9px;
+}
 
-    /* Currently playing */
+.tile {
+  min-height: 70px;
+  padding: 8px 5px;
+  border: 2px solid var(--gold);
+  border-radius: 12px;
+  background: #FFFFFF;
+  color: var(--bg);
+  font-size: 13px;
+  font-weight: 700;
+  overflow-wrap: anywhere;
+  box-shadow:
+    0 2px 6px rgba(0, 0, 0, 0.15);
+  transition:
+    background 0.15s ease,
+    border-color 0.15s ease,
+    transform 0.1s ease;
+}
 
-    .tile.active {
-      position: relative;
-      padding-bottom: 27px;
-      background: #FFF1BF;
-      color: var(--bg);
-      border-color: var(--bright-gold);
-      box-shadow:
-        0 0 0 1px var(--bright-gold),
-        0 3px 10px rgba(255, 215, 0, 0.20);
-    }
+/* Currently selected song */
 
-    /* First six gold buttons */
+.tile.active {
+  position: relative;
+  padding-bottom: 27px;
+  background: #FFF1BF;
+  color: var(--bg);
+  border-color: var(--bright-gold);
+  box-shadow:
+    0 0 0 1px var(--bright-gold),
+    0 3px 10px rgba(255, 215, 0, 0.20);
+}
 
-    .grid .tile:nth-child(-n+6) {
-      background: var(--gold);
-      color: var(--bg);
-      border: 2px solid #D6BC72;
-      font-weight: 800;
-    }
+/* First six gold buttons */
 
-    .grid .tile:nth-child(-n+6).active {
-      background: var(--bright-gold);
-      color: var(--bg);
-      border-color: #FFE76A;
-    }
+.grid .tile:nth-child(-n+6) {
+  background: var(--gold);
+  color: var(--bg);
+  border: 2px solid #D6BC72;
+  font-weight: 800;
+}
 
-    /* ==========================================
-       v1.8 - PAUSE VISUAL STATE
-       ========================================== */
+.grid .tile:nth-child(-n+6).active {
+  background: var(--bright-gold);
+  color: var(--bg);
+  border-color: #FFE76A;
+}
 
-    .tile.active.paused,
-    .grid .tile:nth-child(-n+6).active.paused {
-      background: #FFF1BF;
-      border-color: var(--gold);
-      box-shadow: none;
-    }
+/* Pause visual state */
 
-    /* Animated equalizer */
+.tile.active.paused,
+.grid .tile:nth-child(-n+6).active.paused {
+  background: #FFF1BF;
+  border-color: var(--gold);
+  box-shadow: none;
+}
 
-    .tile.active::after {
-      content: "";
-      position: absolute;
-      bottom: 6px;
-      left: 50%;
-      width: 31px;
-      height: 19px;
-      transform: translateX(-50%);
-      background: repeating-linear-gradient(
-        to right,
-        #AE9142 0px,
-        #AE9142 4px,
-        transparent 4px,
-        transparent 7px
-      );
-      animation:
-        equalizerBounce 0.65s ease-in-out
-        infinite alternate;
-    }
+/* Animated equalizer */
 
-    /* Freeze equalizer when paused */
+.tile.active::after {
+  content: "";
+  position: absolute;
+  bottom: 6px;
+  left: 50%;
+  width: 31px;
+  height: 19px;
+  transform: translateX(-50%);
+  background: repeating-linear-gradient(
+    to right,
+    #AE9142 0px,
+    #AE9142 4px,
+    transparent 4px,
+    transparent 7px
+  );
+  animation:
+    equalizerBounce 0.65s ease-in-out
+    infinite alternate;
+}
 
-    .tile.active.paused::after {
-      animation-play-state: paused;
-      opacity: 0.45;
-    }
+.tile.active.paused::after {
+  animation-play-state: paused;
+  opacity: 0.45;
+}
 
-    @keyframes equalizerBounce {
-      from {
-        height: 5px;
-      }
+@keyframes equalizerBounce {
+  from {
+    height: 5px;
+  }
+  to {
+    height: 19px;
+  }
+}
 
-      to {
-        height: 19px;
-      }
-    }
+.tile.empty {
+  opacity: 0.55;
+}
 
-    @media (prefers-reduced-motion: reduce) {
-      .tile.active::after {
-        animation: none;
-      }
-    }
+.warning {
+  padding: 12px;
+  margin-bottom: 12px;
+  background: #684B13;
+  color: white;
+  border-radius: 9px;
+  font-size: 13px;
+}
 
-    .tile.empty {
-      opacity: 0.55;
-    }
+/* Section headings */
 
-    .warning {
-      padding: 12px;
-      margin-bottom: 12px;
-      background: #684B13;
-      color: white;
-      border-radius: 9px;
-      font-size: 13px;
-    }
+.music-section-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 16px 0 12px;
+  color: #D6BC72;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  text-align: center;
+}
 
-    .footer {
-      margin-top: 22px;
-      color: var(--muted);
-      font-size: 11px;
-      text-align: center;
-    }
+.music-section-title::before,
+.music-section-title::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--gold);
+}
 
-    .music-section-title {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin: 16px 0 12px;
-      color: #D6BC72;
-      font-size: 12px;
-      font-weight: 800;
-      letter-spacing: 0.5px;
-      text-align: center;
-    }
+.music-section-title a {
+  color: #D6BC72;
+  text-decoration: none;
+  margin-left: 4px;
+}
 
-    .music-section-title::before,
-    .music-section-title::after {
-      content: "";
-      flex: 1;
-      height: 1px;
-      background: var(--gold);
-    }
+.grid > .music-section-title {
+  grid-column: 1 / -1;
+}
 
-    .music-section-title a {
-      color: #D6BC72;
-      text-decoration: none;
-      margin-left: 4px;
-    }
+/* ==========================================
+   NEW v1.9: GOAL ANNOUNCEMENT
+   ========================================== */
 
-    .grid > .music-section-title {
-      grid-column: 1 / -1;
-    }
+.announcement-section {
+  margin-top: 30px;
+}
 
-    @media (max-width: 360px) {
-      .tile {
-        font-size: 12px;
-      }
+/* Three independent announcement boxes */
 
-      h1 {
-        font-size: 23px;
-      }
+.announcement-box {
+  background: var(--panel);
+  border: 2px solid var(--gold);
+  border-radius: 15px;
+  padding: 15px;
+  margin-bottom: 15px;
+}
 
-      .big-button {
-        font-size: 20px;
-      }
-    }
-  </style>
+.announcement-title {
+  margin: 0 0 14px;
+  color: var(--bright-gold);
+  font-size: 19px;
+  font-weight: 800;
+}
 
-  <!-- Existing music configuration -->
-  <script src="config.js?v=1.5"></script>
+/* Four player numbers per row */
+
+.number-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+}
+
+.number-button {
+  position: relative;
+  width: 100%;
+  min-height: 64px;
+  border: 2px solid var(--gold);
+  border-radius: 10px;
+  background: #FFFFFF;
+  color: var(--bg);
+  font-size: 23px;
+  font-weight: 800;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.number-button.playing {
+  background: var(--bright-gold);
+  border-color: #FFE76A;
+}
+
+.number-button.paused {
+  background: #FFF1BF;
+  border-color: var(--gold);
+}
+
+/* Playing indicator */
+
+.number-button.playing::after {
+  content: "♫";
+  position: absolute;
+  top: 3px;
+  right: 7px;
+  font-size: 13px;
+  animation:
+    announcementPulse 0.65s
+    infinite alternate;
+}
+
+.number-button.paused::after {
+  content: "Ⅱ";
+  position: absolute;
+  top: 4px;
+  right: 8px;
+  font-size: 12px;
+}
+
+@keyframes announcementPulse {
+  from {
+    transform: translateY(2px);
+    opacity: 0.5;
+  }
+  to {
+    transform: translateY(-2px);
+    opacity: 1;
+  }
+}
+
+/* Announcement status */
+
+.announcement-status {
+  padding: 12px;
+  margin-top: 14px;
+  background: var(--panel);
+  border-radius: 10px;
+}
+
+.announcement-status-label {
+  color: #C9B783;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+#announcement-status-text {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+#announcement-error {
+  display: none;
+  margin-top: 8px;
+  color: #FFB4AB;
+  font-size: 12px;
+  overflow-wrap: anywhere;
+}
+
+/* Creator attribution */
+
+.creator-link {
+  margin-top: 15px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.creator-link a {
+  color: #D6BC72;
+  text-decoration: underline;
+}
+
+/* Footer */
+
+.footer {
+  margin-top: 22px;
+  color: var(--muted);
+  font-size: 11px;
+  text-align: center;
+}
+
+@media (max-width: 360px) {
+  .tile {
+    font-size: 12px;
+  }
+
+  h1 {
+    font-size: 23px;
+  }
+
+  .big-button {
+    font-size: 20px;
+  }
+
+  .announcement-box {
+    padding: 12px;
+  }
+
+  .number-grid {
+    gap: 7px;
+  }
+
+  .number-button {
+    min-height: 58px;
+    font-size: 21px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tile.active::after,
+  .number-button.playing::after {
+    animation: none;
+  }
+}
+</style>
+
+<!-- Existing music configuration: unchanged -->
+<script src="config.js?v=1.5"></script>
+
 </head>
 
 <body>
@@ -422,11 +552,11 @@
   <!-- HEADER -->
 
   <header class="header">
-    <h1>⚔️ Sabre CHUL3 Team Music</h1>
-    <div class="version">v1.8</div>
+    <h1>⚔️Sabre CHUL3 Team Music</h1>
+    <div class="version">v1.9</div>
   </header>
 
-  <!-- GOAL / STOP / ANNOUNCEMENT -->
+  <!-- MAIN GOAL / STOP -->
 
   <section class="top">
 
@@ -441,24 +571,17 @@
       id="stop-button"
       class="big-button stop"
       type="button">
+
       <span
         class="stop-square"
         aria-hidden="true"></span>
+
       STOP
     </button>
 
-    <a
-      href="https://www.atmoscraft.com/cuhl3sabres/"
-      target="_blank"
-      rel="noopener noreferrer"
-      class="goal-announcement-link"
-      aria-label="Open Goal Announcement in a new tab">
-      🎙️ GOAL ANNOUNCEMENT ↗
-    </a>
-
   </section>
 
-  <!-- PLAYER -->
+  <!-- MAIN PLAYER -->
 
   <section class="player">
 
@@ -484,11 +607,13 @@
       class="player-slot">
 
       <!-- Persistent YouTube player -->
+
       <div id="youtube-host">
         <div id="youtube-player"></div>
       </div>
 
       <!-- MP3 and Spotify -->
+
       <div id="other-player"></div>
 
     </div>
@@ -500,8 +625,10 @@
   <div
     id="config-warning"
     class="warning hidden">
+
     Music configuration could not be loaded.
     Check config.js.
+
   </div>
 
   <!-- MUSIC LIBRARY -->
@@ -509,18 +636,114 @@
   <section>
 
     <div class="music-section-title">
-      <span>
-        Team Music by Nick
-        <a
-          href="https://www.atmoscraft.com/cuhl3sabres/"
-          target="_blank"
-          rel="noopener noreferrer">↗</a>
-      </span>
+      <span>Team Music by Nick</span>
     </div>
 
     <div id="grid" class="grid"></div>
 
   </section>
+
+  <!-- ======================================
+       NEW v1.9
+       GOAL ANNOUNCEMENT
+       BELOW THE ENTIRE MUSIC LIBRARY
+       ====================================== -->
+
+  <section
+    id="goal-announcement"
+    class="announcement-section">
+
+    <div class="music-section-title">
+      <span>GOAL ANNOUNCEMENT</span>
+    </div>
+
+    <!-- BOX 1: GOAL -->
+
+    <section class="announcement-box">
+
+      <h2 class="announcement-title">
+        🥅 GOAL
+      </h2>
+
+      <div
+        id="announcement-goal"
+        class="number-grid">
+      </div>
+
+    </section>
+
+    <!-- BOX 2: ASSIST 1 -->
+
+    <section class="announcement-box">
+
+      <h2 class="announcement-title">
+        🏒 ASSIST 1
+      </h2>
+
+      <div
+        id="announcement-assist1"
+        class="number-grid">
+      </div>
+
+    </section>
+
+    <!-- BOX 3: ASSIST 2 -->
+
+    <section class="announcement-box">
+
+      <h2 class="announcement-title">
+        🏒 ASSIST 2
+      </h2>
+
+      <div
+        id="announcement-assist2"
+        class="number-grid">
+      </div>
+
+    </section>
+
+    <!-- ANNOUNCEMENT STATUS -->
+
+    <div class="announcement-status">
+
+      <div class="announcement-status-label">
+        ANNOUNCEMENT STATUS
+      </div>
+
+      <div
+        id="announcement-status-text"
+        role="status"
+        aria-live="polite">
+        Ready. Tap a player number.
+      </div>
+
+      <div
+        id="announcement-error"
+        role="alert">
+      </div>
+
+    </div>
+
+    <!-- ORIGINAL CREATOR -->
+
+    <div class="creator-link">
+
+      Announcement recordings by
+
+      <a
+        href="https://www.atmoscraft.com/cuhl3sabres/"
+        target="_blank"
+        rel="noopener noreferrer">
+
+        Atmoscraft ↗
+
+      </a>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
 
   <footer class="footer">
     Team Music · Rink-side music control
@@ -532,9 +755,9 @@
 (() => {
   "use strict";
 
-  // ==========================================
-  // 1. DOM ELEMENTS
-  // ==========================================
+  /* ==========================================
+     1. DOM ELEMENTS
+     ========================================== */
 
   const grid =
     document.getElementById("grid");
@@ -560,9 +783,9 @@
   const warning =
     document.getElementById("config-warning");
 
-  // ==========================================
-  // 2. PLAYER STATE
-  // ==========================================
+  /* ==========================================
+     2. MAIN PLAYER STATE
+     ========================================== */
 
   let currentAudio = null;
   let activeButton = null;
@@ -573,9 +796,9 @@
   let youtubePlayer = null;
   let youtubeReady = false;
 
-  // ==========================================
-  // 3. MUSIC CONFIGURATION
-  // ==========================================
+  /* ==========================================
+     3. MUSIC CONFIGURATION
+     ========================================== */
 
   const defaultNames = [
     "🏒 Team Intro 1",
@@ -645,13 +868,14 @@
       url: ""
     };
 
-  // ==========================================
-  // 4. SPOTIFY LINK PARSER
-  // ==========================================
+  /* ==========================================
+     4. SPOTIFY LINK PARSER
+     ========================================== */
 
   function getSpotifyEmbedUrl(url) {
 
     try {
+
       const parsed = new URL(url);
       const host = parsed.hostname.toLowerCase();
 
@@ -685,13 +909,14 @@
     }
   }
 
-  // ==========================================
-  // 5. YOUTUBE LINK PARSER
-  // ==========================================
+  /* ==========================================
+     5. YOUTUBE LINK PARSER
+     ========================================== */
 
   function getYouTubeId(url) {
 
     try {
+
       const parsed = new URL(url);
       const host = parsed.hostname.toLowerCase();
 
@@ -740,9 +965,9 @@
     }
   }
 
-  // ==========================================
-  // 6. BUTTON VISUAL STATE
-  // ==========================================
+  /* ==========================================
+     6. MAIN BUTTON VISUAL STATE
+     ========================================== */
 
   function clearSelection() {
 
@@ -769,11 +994,9 @@
     );
   }
 
-  // ==========================================
-  // 7. YOUTUBE IFRAME PLAYER API
-  // ==========================================
-
-  // Initialize YouTube player only once.
+  /* ==========================================
+     7. YOUTUBE IFRAME PLAYER API
+     ========================================== */
 
   window.onYouTubeIframeAPIReady = function() {
 
@@ -798,9 +1021,7 @@
 
             if (!activeType) {
 
-              youtubeHost.classList.add(
-                "hidden"
-              );
+              youtubeHost.classList.add("hidden");
 
               playerStatus.textContent =
                 "Ready — tap a song!";
@@ -813,8 +1034,6 @@
               return;
             }
 
-            // PLAYING
-
             if (
               event.data ===
               YT.PlayerState.PLAYING
@@ -826,8 +1045,6 @@
               playerStatus.textContent =
                 "Playing!";
 
-            // PAUSED
-
             } else if (
               event.data ===
               YT.PlayerState.PAUSED
@@ -838,8 +1055,6 @@
 
               playerStatus.textContent =
                 "Paused";
-
-            // ENDED
 
             } else if (
               event.data ===
@@ -877,7 +1092,7 @@
     );
   };
 
-  // Load YouTube API
+  // Load YouTube API.
 
   const apiScript =
     document.createElement("script");
@@ -896,15 +1111,20 @@
 
   document.head.appendChild(apiScript);
 
-  // ==========================================
-  // 8. STOP ALL PLAYBACK
-  // ==========================================
+  /* ==========================================
+     8. STOP MAIN MUSIC ONLY
+
+     IMPORTANT v1.9:
+     Switching songs must NOT stop announcements.
+
+     This function controls only:
+     - YouTube
+     - MP3
+     - Main GOAL music
+     - Spotify
+     ========================================== */
 
   function stopPlayback() {
-
-    // Reset selection first.
-    // This prevents old pause events from
-    // changing the new player status.
 
     const oldAudio = currentAudio;
 
@@ -920,6 +1140,7 @@
     if (youtubeReady && youtubePlayer) {
 
       try {
+
         youtubePlayer.stopVideo();
 
       } catch (error) {
@@ -944,7 +1165,7 @@
 
     otherPlayer.replaceChildren();
 
-    // Hide persistent YouTube player.
+    // Hide YouTube player.
 
     youtubeHost.classList.add("hidden");
 
@@ -955,15 +1176,13 @@
       "Playback stopped.";
   }
 
-  // ==========================================
-  // 9. PAUSE / RESUME
-  // ==========================================
+  /* ==========================================
+     9. MAIN PAUSE / RESUME
+     ========================================== */
 
   function togglePauseResume() {
 
-    // ----------------------------------------
     // A. YOUTUBE
-    // ----------------------------------------
 
     if (
       activeType === "youtube" &&
@@ -1000,9 +1219,7 @@
       return;
     }
 
-    // ----------------------------------------
     // B. MP3 / GOAL AUDIO
-    // ----------------------------------------
 
     if (
       (activeType === "audio" ||
@@ -1055,9 +1272,7 @@
       return;
     }
 
-    // ----------------------------------------
     // C. SPOTIFY
-    // ----------------------------------------
 
     if (activeType === "spotify") {
 
@@ -1068,9 +1283,12 @@
     }
   }
 
-  // ==========================================
-  // 10. PLAY TRACK
-  // ==========================================
+  /* ==========================================
+     10. PLAY MAIN MUSIC
+
+     v1.9:
+     Does NOT stop announcements.
+     ========================================== */
 
   function playTrack(track, button = null) {
 
@@ -1102,9 +1320,6 @@
       return;
     }
 
-    // Validate YouTube before stopping
-    // the currently playing song.
-
     let videoId = null;
 
     if (type === "youtube") {
@@ -1128,7 +1343,8 @@
       }
     }
 
-    // Stop previous song.
+    // Stop previous MAIN song only.
+    // Announcements keep playing.
 
     stopPlayback();
 
@@ -1142,17 +1358,13 @@
       activeButton = button;
     }
 
-    // ----------------------------------------
     // A. YOUTUBE
-    // ----------------------------------------
 
     if (type === "youtube") {
 
       currentVideoId = videoId;
 
-      youtubeHost.classList.remove(
-        "hidden"
-      );
+      youtubeHost.classList.remove("hidden");
 
       youtubePlayer.loadVideoById(videoId);
 
@@ -1162,9 +1374,7 @@
       return;
     }
 
-    // ----------------------------------------
     // B. MP3 / AUDIO / GOAL
-    // ----------------------------------------
 
     if (
       type === "audio" ||
@@ -1186,8 +1396,6 @@
       playerStatus.textContent =
         "Loading audio...";
 
-      // PLAYING / RESUMED
-
       audio.addEventListener(
         "playing",
         function() {
@@ -1203,8 +1411,6 @@
             "Playing";
         }
       );
-
-      // PAUSED
 
       audio.addEventListener(
         "pause",
@@ -1226,8 +1432,6 @@
         }
       );
 
-      // FINISHED
-
       audio.addEventListener(
         "ended",
         function() {
@@ -1237,7 +1441,6 @@
           }
 
           isPaused = false;
-
           clearSelection();
 
           activeType = null;
@@ -1248,8 +1451,6 @@
         }
       );
 
-      // ERROR
-
       audio.addEventListener(
         "error",
         function() {
@@ -1259,7 +1460,6 @@
           }
 
           isPaused = false;
-
           clearSelection();
 
           activeType = null;
@@ -1269,8 +1469,6 @@
             "Unable to load this audio file.";
         }
       );
-
-      // Play immediately after button tap.
 
       const attempt = audio.play();
 
@@ -1296,9 +1494,7 @@
       return;
     }
 
-    // ----------------------------------------
     // C. SPOTIFY
-    // ----------------------------------------
 
     if (type === "spotify") {
 
@@ -1340,9 +1536,7 @@
       return;
     }
 
-    // ----------------------------------------
     // D. EXTERNAL WEBSITE
-    // ----------------------------------------
 
     if (type === "website") {
 
@@ -1376,9 +1570,6 @@
           "Invalid website URL.";
       }
 
-      // External website has no
-      // controllable playback state.
-
       clearSelection();
       activeType = null;
 
@@ -1392,9 +1583,9 @@
       "Unsupported track type: " + type;
   }
 
-  // ==========================================
-  // 11. RENDER MUSIC BUTTONS
-  // ==========================================
+  /* ==========================================
+     11. RENDER MAIN MUSIC BUTTONS
+     ========================================== */
 
   function renderButtons() {
 
@@ -1446,13 +1637,485 @@
     );
   }
 
-  // ==========================================
-  // 12. GOAL / STOP BUTTONS
-  // ==========================================
+  /* ==========================================
+     12. NEW v1.9
+     GOAL ANNOUNCEMENT CONFIGURATION
+     ========================================== */
+
+  // Player numbers from the original
+  // Atmoscraft announcement page.
+
+  const PLAYER_NUMBERS = [
+    4, 6, 13, 21, 24, 50,
+    66, 71, 73, 80, 91
+  ];
+
+  // Existing hosted recordings.
+
+  const ANNOUNCEMENT_AUDIO_BASE =
+    "https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/announcements/";
+
+  // Display names and original filenames
+  // are intentionally different for Assist 1.
+
+  const ANNOUNCEMENT_GROUPS = [
+    {
+      id: "goal",
+      label: "GOAL",
+      filenameKind: "Goal",
+      container: "announcement-goal"
+    },
+    {
+      id: "assist1",
+      label: "ASSIST 1",
+      filenameKind: "Assist",
+      container: "announcement-assist1"
+    },
+    {
+      id: "assist2",
+      label: "ASSIST 2",
+      filenameKind: "Assist 2",
+      container: "announcement-assist2"
+    }
+  ];
+
+  const announcementStatus =
+    document.getElementById(
+      "announcement-status-text"
+    );
+
+  const announcementError =
+    document.getElementById(
+      "announcement-error"
+    );
+
+  // Independent audio tracks.
+  // They are NOT controlled by stopPlayback().
+
+  const announcementTracks = new Map();
+
+  /* ==========================================
+     13. ANNOUNCEMENT AUDIO URL
+     ========================================== */
+
+  function buildAnnouncementUrl(
+    number,
+    filenameKind
+  ) {
+
+    const paddedNumber =
+      String(number).padStart(2, "0");
+
+    const filename =
+      paddedNumber +
+      " " +
+      filenameKind +
+      ".mp3.wav";
+
+    return (
+      ANNOUNCEMENT_AUDIO_BASE +
+      encodeURIComponent(filename)
+    );
+  }
+
+  /* ==========================================
+     14. ANNOUNCEMENT STATUS
+     ========================================== */
+
+  function clearAnnouncementError() {
+
+    announcementError.textContent = "";
+    announcementError.style.display = "none";
+  }
+
+  function showAnnouncementError(message) {
+
+    announcementError.textContent = message;
+    announcementError.style.display = "block";
+  }
+
+  function updateAnnouncementStatus() {
+
+    const playing = [];
+
+    let pausedCount = 0;
+
+    announcementTracks.forEach(track => {
+
+      const audio = track.audio;
+
+      if (
+        !audio.paused &&
+        !audio.ended
+      ) {
+
+        playing.push(
+          track.group.label +
+          " #" +
+          track.number
+        );
+
+      } else if (
+        audio.paused &&
+        audio.currentTime > 0 &&
+        !audio.ended
+      ) {
+
+        pausedCount++;
+      }
+    });
+
+    if (playing.length > 0) {
+
+      announcementStatus.textContent =
+        "Playing: " +
+        playing.join(" + ");
+
+    } else if (pausedCount > 0) {
+
+      announcementStatus.textContent =
+        pausedCount +
+        " announcement(s) paused.";
+
+    } else {
+
+      announcementStatus.textContent =
+        "Ready. Tap a player number.";
+    }
+  }
+
+  /* ==========================================
+     15. ANNOUNCEMENT BUTTON VISUALS
+     ========================================== */
+
+  function updateAnnouncementButton(track) {
+
+    const audio = track.audio;
+    const button = track.button;
+
+    const playing =
+      !audio.paused &&
+      !audio.ended;
+
+    const paused =
+      audio.paused &&
+      audio.currentTime > 0 &&
+      !audio.ended;
+
+    button.classList.toggle(
+      "playing",
+      playing
+    );
+
+    button.classList.toggle(
+      "paused",
+      paused
+    );
+
+    button.setAttribute(
+      "aria-pressed",
+      String(playing)
+    );
+  }
+
+  /* ==========================================
+     16. ANNOUNCEMENT PLAY / PAUSE / RESUME
+
+     IMPORTANT:
+     Never call stopPlayback() here.
+
+     Goal music continues playing.
+     Other announcements continue playing.
+     ========================================== */
+
+  function toggleAnnouncement(track) {
+
+    clearAnnouncementError();
+
+    const audio = track.audio;
+
+    // If playing, pause ONLY this recording.
+
+    if (!audio.paused) {
+
+      audio.pause();
+
+      updateAnnouncementButton(track);
+      updateAnnouncementStatus();
+
+      return;
+    }
+
+    // Restart if previously finished.
+
+    if (audio.ended) {
+
+      try {
+        audio.currentTime = 0;
+      } catch (error) {}
+    }
+
+    // Play directly from the user tap.
+    // Important for iPhone Safari.
+
+    let attempt;
+
+    try {
+
+      if (navigator.audioSession) {
+        navigator.audioSession.type = "playback";
+      }
+
+      attempt = audio.play();
+
+    } catch (error) {
+
+      showAnnouncementError(
+        "Unable to play " +
+        track.group.label +
+        " #" +
+        track.number
+      );
+
+      return;
+    }
+
+    if (
+      attempt &&
+      typeof attempt.catch === "function"
+    ) {
+
+      attempt.catch(error => {
+
+        if (
+          error &&
+          error.name === "AbortError"
+        ) {
+          return;
+        }
+
+        updateAnnouncementButton(track);
+
+        showAnnouncementError(
+          "Could not play " +
+          track.group.label +
+          " #" +
+          track.number +
+          ". Check the recording URL."
+        );
+
+        updateAnnouncementStatus();
+      });
+    }
+
+    updateAnnouncementButton(track);
+    updateAnnouncementStatus();
+  }
+
+  /* ==========================================
+     17. CREATE ANNOUNCEMENT BUTTONS
+     ========================================== */
+
+  function createAnnouncementTrack(
+    group,
+    number
+  ) {
+
+    const key =
+      group.id + "-" + number;
+
+    // Each button has its own audio element.
+
+    const audio = new Audio();
+
+    audio.preload = "none";
+
+    audio.setAttribute(
+      "playsinline",
+      ""
+    );
+
+    audio.src = buildAnnouncementUrl(
+      number,
+      group.filenameKind
+    );
+
+    const button =
+      document.createElement("button");
+
+    button.type = "button";
+    button.className = "number-button";
+    button.textContent = number;
+
+    button.setAttribute(
+      "aria-label",
+      group.label +
+      " announcement for player " +
+      number
+    );
+
+    button.setAttribute(
+      "aria-pressed",
+      "false"
+    );
+
+    const track = {
+      key,
+      group,
+      number,
+      audio,
+      button
+    };
+
+    announcementTracks.set(key, track);
+
+    // Audio started or resumed.
+
+    audio.addEventListener(
+      "playing",
+      () => {
+
+        updateAnnouncementButton(track);
+        updateAnnouncementStatus();
+      }
+    );
+
+    // Audio paused.
+
+    audio.addEventListener(
+      "pause",
+      () => {
+
+        updateAnnouncementButton(track);
+        updateAnnouncementStatus();
+      }
+    );
+
+    // Recording finished.
+
+    audio.addEventListener(
+      "ended",
+      () => {
+
+        updateAnnouncementButton(track);
+        updateAnnouncementStatus();
+      }
+    );
+
+    // Audio failed to load.
+
+    audio.addEventListener(
+      "error",
+      () => {
+
+        updateAnnouncementButton(track);
+
+        showAnnouncementError(
+          "Failed to load " +
+          group.label +
+          " #" +
+          number +
+          "."
+        );
+
+        updateAnnouncementStatus();
+      }
+    );
+
+    button.addEventListener(
+      "click",
+      () => {
+
+        toggleAnnouncement(track);
+      }
+    );
+
+    return button;
+  }
+
+  /* ==========================================
+     18. BUILD THREE ANNOUNCEMENT BOXES
+     ========================================== */
+
+  function renderAnnouncements() {
+
+    ANNOUNCEMENT_GROUPS.forEach(group => {
+
+      const container =
+        document.getElementById(
+          group.container
+        );
+
+      PLAYER_NUMBERS.forEach(number => {
+
+        const button =
+          createAnnouncementTrack(
+            group,
+            number
+          );
+
+        container.appendChild(button);
+      });
+    });
+  }
+
+  /* ==========================================
+     19. STOP ALL ANNOUNCEMENTS
+
+     Does not stop main music by itself.
+     ========================================== */
+
+  function stopAllAnnouncements() {
+
+    announcementTracks.forEach(track => {
+
+      const audio = track.audio;
+
+      audio.pause();
+
+      try {
+        audio.currentTime = 0;
+      } catch (error) {}
+
+      updateAnnouncementButton(track);
+    });
+
+    clearAnnouncementError();
+
+    announcementStatus.textContent =
+      "All announcements stopped.";
+  }
+
+  /* ==========================================
+     20. GLOBAL STOP
+
+     v1.9:
+     The TOP STOP button controls everything.
+
+     Main music + Goal Announcement
+     ========================================== */
+
+  function stopEverything() {
+
+    // Stop YouTube / Spotify / MP3 / Goal music.
+
+    stopPlayback();
+
+    // Stop Goal / Assist 1 / Assist 2.
+
+    stopAllAnnouncements();
+  }
+
+  /* ==========================================
+     21. MAIN GOAL / STOP BUTTONS
+     ========================================== */
 
   goalButton.addEventListener(
     "click",
     function() {
+
+      // Plays main GOAL music.
+      // Does not interrupt announcements.
 
       playTrack(
         goalTrack,
@@ -1465,18 +2128,19 @@
     "click",
     function() {
 
-      stopPlayback();
+      // Stop absolutely everything.
+
+      stopEverything();
     }
   );
 
-  // Goal Announcement opens in a new tab.
-  // It does not interrupt this player.
-
-  // ==========================================
-  // 13. INITIALIZE
-  // ==========================================
+  /* ==========================================
+     22. INITIALIZE
+     ========================================== */
 
   renderButtons();
+
+  renderAnnouncements();
 
 })();
 </script>
