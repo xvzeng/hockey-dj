@@ -99,7 +99,7 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=joUdzB_fg7s' },
 
   { label: 'Levels', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=_ovdm2yX4MA' },
+    url: 'https://youtu.be/wDuoOapZ9Z0?si=NpS9_juaN4qIS-uD' },
 
   // ---------- ROW 4 ----------
   { label: 'Believer', type: 'youtube',
