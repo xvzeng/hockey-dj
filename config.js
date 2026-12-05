@@ -92,7 +92,6 @@ window.HOCKEY_DJ_TRACKS = [
 
   // ---------- ROW 3 ----------
   
-  // ---------- ROW 3 ----------
   { label: 'The Hockey Song', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=F5I_zaqM8LM' },
 
@@ -308,43 +307,44 @@ window.HOCKEY_DJ_TRACKS = [
     },
 
    
+    
     // ROW 18 - CHRISTMAS MUSIC
     {
-        label: "🔔 Jingle Bell Rock - Bobby Helms",
+        label: "🔔 Jingle Bell Rock",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Bobby+Helms+Jingle+Bell+Rock+official+audio",
+        url: "https://www.youtube.com/watch?v=Rnil5LyK_B0",
         featured: false
     },
     {
-        label: "🎄 Rockin' Around the Christmas Tree - Brenda Lee",
+        label: "🎄 Rockin' Around the Christmas Tree",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Brenda+Lee+Rockin+Around+the+Christmas+Tree+official",
+        url: "https://www.youtube.com/watch?v=TFsZy9t-qDc",
         featured: false
     },
     {
-        label: "🎅 Feliz Navidad - José Feliciano",
+        label: "🎅 Feliz Navidad",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Jose+Feliciano+Feliz+Navidad+official",
+        url: "https://www.youtube.com/watch?v=N8NcQzMQN_U",
         featured: false
     },
 
     // ROW 19 - CHRISTMAS MUSIC
     {
-        label: "🎅 Santa Claus Is Coming to Town ",
+        label: "🎅 Santa Claus Is Coming to Town",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Jackson+5+Santa+Claus+Is+Coming+to+Town",
+        url: "https://www.youtube.com/watch?v=HhiUOCo8LYQ",
         featured: false
     },
     {
-        label: "🛷 Sleigh Ride ",
+        label: "🛷 Sleigh Ride",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=The+Ronettes+Sleigh+Ride+official",
+        url: "https://www.youtube.com/watch?v=DkXIJe8CaIc",
         featured: false
     },
     {
         label: "🎁 A Holly Jolly Christmas",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Burl+Ives+A+Holly+Jolly+Christmas",
+        url: "https://www.youtube.com/watch?v=e_AMTbO50vU",
         featured: false
     },
 
@@ -352,41 +352,42 @@ window.HOCKEY_DJ_TRACKS = [
     {
         label: "🔔 Jingle Bells",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Frank+Sinatra+Jingle+Bells+official",
+        url: "https://www.youtube.com/watch?v=hLf0-lro8X8",
         featured: false
     },
     {
-        label: "🦌 Rudolph the Red-Nosed Reindeer y",
+        label: "🦌 Rudolph the Red-Nosed Reindeer",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Gene+Autry+Rudolph+the+Red+Nosed+Reindeer",
+        url: "https://www.youtube.com/watch?v=44bL90HP0Ys",
         featured: false
     },
     {
-        label: "☃️ Frosty the Snowman ",
+        label: "☃️ Frosty the Snowman",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Jimmy+Durante+Frosty+the+Snowman",
+        url: "https://www.youtube.com/watch?v=3Pu-bVrndgY",
         featured: false
     },
 
     // ROW 21 - CHRISTMAS MUSIC
     {
-        label: "🦌 Run Rudolph Run ",
+        label: "🦌 Run Rudolph Run",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Chuck+Berry+Run+Rudolph+Run+official",
+        url: "https://www.youtube.com/watch?v=YiadNVhaGwk",
         featured: false
     },
     {
-        label: "🌟 It's the Most Wonderful Time of the Year ",
+        label: "🌟 It's the Most Wonderful Time of the Year",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Andy+Williams+Its+the+Most+Wonderful+Time+of+the+Year",
+        url: "https://www.youtube.com/watch?v=cbZTfrhcamA",
         featured: false
     },
     {
-        label: "🎀 All I Want for Christmas Is You ",
+        label: "🎀 All I Want for Christmas Is You",
         type: "youtube",
-        url: "https://www.youtube.com/results?search_query=Mariah+Carey+All+I+Want+for+Christmas+Is+You+official",
+        url: "https://www.youtube.com/watch?v=yXQViqx6GMY",
         featured: false
     },
+
 
 
 
