@@ -146,7 +146,7 @@ window.HOCKEY_DJ_TRACKS = [
 
   // ---------- ROW 8 ----------
   { label: 'Eye of the Tiger', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=btPJPFnesV4' },
+    url: 'https://youtu.be/S-LO6dctBms?si=7Lt9QGSk4IYbQg2X' },
 
   { label: 'Jump', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=ggJI9dKBk48' },
@@ -183,7 +183,7 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=8oP5dUVWSno' },
 
   { label: 'Bigfoot', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=9ytt1ELA82U' },
+    url: 'https://youtu.be/I7ojjXOzbx8?si=Z2t-R4iEAgUO1Rnj' },
 
  // ---------- ROW 12 -----------
    
