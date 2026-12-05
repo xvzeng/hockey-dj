@@ -155,8 +155,9 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=lYHA_7vxrgc' },
 
   // ---------- ROW 9 ----------
-  { label: "I'm Shipping Up to Boston", type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=x-64CaD8GXw' },
+  {label: 'When We Play Hockey – NHL', type: 'youtube',
+  url: 'https://www.youtube.com/watch?v=JPhHkxryEhg',
+  featured: false},
 
   { label: 'High Hopes', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=IPXIgEAGe4U' },
