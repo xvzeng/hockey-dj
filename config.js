@@ -98,8 +98,11 @@ window.HOCKEY_DJ_TRACKS = [
   { label: 'Get Ready Audio', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=joUdzB_fg7s' },
 
-  { label: 'Levels', type: 'youtube',
-    url: 'https://youtu.be/wDuoOapZ9Z0?t=63s' },
+  {  label: 'Levels',
+     type: 'youtube',
+     url: 'https://www.youtube.com/watch?v=wDuoOapZ9Z0',
+     start: 63,
+     featured: false },
 
   // ---------- ROW 4 ----------
   { label: 'Believer', type: 'youtube',
