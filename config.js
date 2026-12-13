@@ -1,108 +1,43 @@
 
-/**
- * =========================================================
- * HOCKEY DJ — MUSIC CONFIGURATION
- * Version: 1.3
- *
- * Edit this file to update music buttons.
- *
- * Supported types:
- *   audio   = MP3 / direct audio URL
- *   youtube = YouTube video URL
- *   spotify = Spotify track or playlist URL
- *   website = Embeddable website
- *
- * IMPORTANT:
- * Keep all quotes, commas, and brackets intact.
- * =========================================================
- */
+/* =========================================================
+   TEAM MUSIC — MUSIC CONFIGURATION
+   Version: 2.1
+
+   Supported types:
+   audio   = Direct MP3 / audio URL
+   youtube = YouTube video URL
+   spotify = Spotify URL
+   website = Website URL
+
+   start: Starting time in seconds
+   ⏸️ = Intermission / Period Break
+
+   IMPORTANT:
+   Keep quotes, commas and brackets intact.
+   ========================================================= */
 
 
 /* =========================================================
    SECTION 1 — INDEPENDENT GOAL HORN
-   This does NOT occupy one of the 30 music slots.
+
+   This does NOT occupy a music button.
    ========================================================= */
 
 window.HOCKEY_DJ_GOAL = {
-  label: '🚨 GOAL!',
-  type: 'audio',
-  url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/goal.mp3'
+  label: "🚨 GOAL!",
+  type: "audio",
+  url: "https://audio.atmoscraft.com/hockey/clubs/sabres/goal.mp3"
 };
 
 
 /* =========================================================
    SECTION 2 — TEAM MUSIC BUTTONS
-   First row: Team Intro 1 | Team Intro 2 | Warm Up
+
+   First 6 buttons: Featured gold buttons
+   All other songs: Music library
+
+   Only ONE HOCKEY_DJ_TRACKS array is defined.
    ========================================================= */
-
-window.HOCKEY_DJ_TRACKS = [
-
-  // ---------- ROW 1 ----------
-
-  {
-    label: "⚔️ Sabre's Edge Intro",
-    type: 'audio',
-    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%201.mp3'
-  },
-
-  {
-    label: '🔥 No More Fear Intro',
-    type: 'audio',
-    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/intro%202.mp3'
-  },
-
-
-  {
-    label: '🏆 Victory',
-    type: 'audio',
-    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/victory.mp3'
-  },
-
-
-  // ---------- ROW 2 ----------
-
-  {
-    label: '⚡ Power Play',
-    type: 'audio',
-    url: 'https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/power.mp3'
-  },
-
-  {
-    label: '🥅 Goalie Love #1',
-    type: 'audio',
-    url: 'https://audio.atmoscraft.com/hockey/hockified-hits/he-will-block-you.mp3'
-  },
-
-  {
-    label: '🥅 Goalie Love #2',
-    type: 'audio',
-    url: 'https://audio.atmoscraft.com/hockey/hockified-hits/where-them-goals-at.mp3'
-  },
-
-
-  // ---------- ROWS 3–10 ----------
-  // Automatically generate the remaining 24 buttons.
-
-  // ...Array.from({ length: 24 }, (_, index) => ({
-  //   label: `Song ${index + 7}`,
-  //   type: 'audio',
-  //   url: ''
- //  }))
-
-
- 
-/* ==========================================
-   TEAM MUSIC — config.js
-   Compatible with Team Music v2.0
-
-   ⏸️ = Intermission / Period Break
-   🎄 = Christmas Music
-
-   start = YouTube starting time in seconds
-
-   Keep the first 6 gold buttons.
-   Preserve the existing song order.
-   ========================================== */
 
 window.HOCKEY_DJ_TRACKS = [
 
@@ -552,4 +487,4 @@ window.HOCKEY_DJ_TRACKS = [
 
 ];
 
-
+// END OF CONFIGURATION
