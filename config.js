@@ -119,7 +119,9 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=EKVZrbitbd8' },
 
   { label: 'Animals', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=LyHn4Gyl9pQ' },
+    url: 'https://www.youtube.com/watch?v=LyHn4Gyl9pQ',
+       start: 66,
+     featured: false},
 
   { label: 'Cycles', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=KDdvGZn6Gfs' },
@@ -129,7 +131,7 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=dvgZkm1xWPE' },
 
 {
-  label: 'Hall of Fame',
+  label: 'Hall of Fame' ⏸️,
   type: 'youtube',
   url: 'https://www.youtube.com/watch?v=dtgoDXEOxTM'
 },
@@ -139,17 +141,23 @@ window.HOCKEY_DJ_TRACKS = [
 
   // ---------- ROW 7 ----------
   { label: 'Seven Nation Army', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=0J2QdDbelmY' },
+    url: 'https://www.youtube.com/watch?v=0J2QdDbelmY',
+     start: 02,
+     featured: false},
 
   { label: 'Centuries', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=LBr7kECsjcQ' },
+    url: 'https://www.youtube.com/watch?v=LBr7kECsjcQ',
+     start: 02,
+     featured: false},
 
-  { label: 'Try Everything', type: 'youtube',
+  { label: 'Try Everything' ⏸️, type: 'youtube',
     url: 'https://youtu.be/6z7f4IhF4Gg?si=JUTjNgKJWEOu7Nrp' },
 
   // ---------- ROW 8 ----------
   { label: 'Eye of the Tiger', type: 'youtube',
-    url: 'https://youtu.be/S-LO6dctBms?si=7Lt9QGSk4IYbQg2X' },
+    url: 'https://youtu.be/S-LO6dctBms?si=7Lt9QGSk4IYbQg2X' ,
+     start: 09,
+     featured: false},
 
   { label: 'Jump', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=ggJI9dKBk48' },
@@ -163,20 +171,24 @@ window.HOCKEY_DJ_TRACKS = [
   featured: false},
 
   { label: 'High Hopes', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=IPXIgEAGe4U' },
+    url: 'https://www.youtube.com/watch?v=IPXIgEAGe4U',
+     start: 16,
+     featured: false},
 
-  { label: 'On Top of the World', type: 'youtube',
+  { label: 'On Top of the World ⏸️', type: 'youtube',
     url: 'https://www.youtube.com/watch?v=w5tWYmIOWGk' },
 
   // ---------- ROW 10 ----------
-  { label: "Can't Stop the Feeling", type: 'youtube',
+  { label: "Can't Stop the Feeling ⏸️", type: 'youtube',
     url: 'https://www.youtube.com/watch?v=ru0K8uYEZWw' },
 
-  { label: "Don't Stop Believin'", type: 'youtube',
+  { label: "Don't Stop Believin' ⏸️", type: 'youtube',
     url: 'https://www.youtube.com/watch?v=1k8craCGpgs' },
 
   { label: 'Split', type: 'youtube',
-    url: 'https://www.youtube.com/watch?v=1Lc3cwbLI_c' },
+    url: 'https://www.youtube.com/watch?v=1Lc3cwbLI_c',
+     start: 35,
+     featured: false },
 
   // ---------- ROW 11 ----------
   { label: 'Tsunami (Radio Edit)', type: 'youtube',
