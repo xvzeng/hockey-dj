@@ -11,11 +11,14 @@
 
 <style>
 /* ==========================================
-   TEAM MUSIC v1.9
+   TEAM MUSIC v2.0
    Notre Dame Navy & Gold
 
    Main Music:
    YouTube / MP3 / Spotify / Website
+
+   NEW:
+   Configurable YouTube start time.
 
    Goal Announcement:
    Goal / Assist 1 / Assist 2
@@ -78,9 +81,7 @@ h1 {
   color: var(--muted);
 }
 
-/* ==========================================
-   GOAL / STOP
-   ========================================== */
+/* GOAL / STOP */
 
 .top {
   position: sticky;
@@ -148,9 +149,7 @@ a:focus-visible {
   outline-offset: 2px;
 }
 
-/* ==========================================
-   MAIN PLAYER
-   ========================================== */
+/* MAIN PLAYER */
 
 .player {
   background: var(--panel);
@@ -209,9 +208,7 @@ a:focus-visible {
   display: none !important;
 }
 
-/* ==========================================
-   MUSIC LIBRARY
-   ========================================== */
+/* MUSIC LIBRARY */
 
 .grid {
   display: grid;
@@ -237,8 +234,6 @@ a:focus-visible {
     border-color 0.15s ease,
     transform 0.1s ease;
 }
-
-/* Currently selected song */
 
 .tile.active {
   position: relative;
@@ -303,12 +298,8 @@ a:focus-visible {
 }
 
 @keyframes equalizerBounce {
-  from {
-    height: 5px;
-  }
-  to {
-    height: 19px;
-  }
+  from { height: 5px; }
+  to { height: 19px; }
 }
 
 .tile.empty {
@@ -356,15 +347,11 @@ a:focus-visible {
   grid-column: 1 / -1;
 }
 
-/* ==========================================
-   NEW v1.9: GOAL ANNOUNCEMENT
-   ========================================== */
+/* GOAL ANNOUNCEMENT */
 
 .announcement-section {
   margin-top: 30px;
 }
-
-/* Three independent announcement boxes */
 
 .announcement-box {
   background: var(--panel);
@@ -381,11 +368,10 @@ a:focus-visible {
   font-weight: 800;
 }
 
-/* Four player numbers per row */
-
 .number-grid {
   display: grid;
-  grid-template-columns: repeat(6, minmax(0, 1fr));
+  grid-template-columns:
+    repeat(6, minmax(0, 1fr));
   gap: 7px;
 }
 
@@ -411,8 +397,6 @@ a:focus-visible {
   background: #FFF1BF;
   border-color: var(--gold);
 }
-
-/* Playing indicator */
 
 .number-button.playing::after {
   content: "♫";
@@ -475,8 +459,6 @@ a:focus-visible {
   overflow-wrap: anywhere;
 }
 
-/* Creator attribution */
-
 .creator-link {
   margin-top: 15px;
   text-align: center;
@@ -489,8 +471,6 @@ a:focus-visible {
   color: #D6BC72;
   text-decoration: underline;
 }
-
-/* Footer */
 
 .footer {
   margin-top: 22px;
@@ -534,8 +514,8 @@ a:focus-visible {
 }
 </style>
 
-<!-- Existing music configuration: unchanged -->
-<script src="config.js?v=1.5"></script>
+<!-- Updated cache version for config.js -->
+<script src="config.js?v=2.0"></script>
 
 </head>
 
@@ -546,8 +526,8 @@ a:focus-visible {
   <!-- HEADER -->
 
   <header class="header">
-    <h1>⚔️Sabre CHUL3 Team Music</h1>
-    <div class="version">   </div>
+    <h1>⚔️Team Music</h1>
+    <div class="version"></div>
   </header>
 
   <!-- MAIN GOAL / STOP -->
@@ -601,13 +581,11 @@ a:focus-visible {
       class="player-slot">
 
       <!-- Persistent YouTube player -->
-
       <div id="youtube-host">
         <div id="youtube-player"></div>
       </div>
 
       <!-- MP3 and Spotify -->
-
       <div id="other-player"></div>
 
     </div>
@@ -619,10 +597,8 @@ a:focus-visible {
   <div
     id="config-warning"
     class="warning hidden">
-
     Music configuration could not be loaded.
     Check config.js.
-
   </div>
 
   <!-- MUSIC LIBRARY -->
@@ -630,25 +606,22 @@ a:focus-visible {
   <section>
 
     <div class="music-section-title">
-      <span>Team Music by Nick + <a
-        href="https://www.atmoscraft.com/cuhl3sabres/"
-        target="_blank"
-        rel="noopener noreferrer">
-
-        Atmoscraft ↗
-
-      </a> </span>
+      <span>
+        Team Music by Nick +
+        <a
+          href="https://www.atmoscraft.com/cuhl3sabres/"
+          target="_blank"
+          rel="noopener noreferrer">
+          Atmoscraft ↗
+        </a>
+      </span>
     </div>
 
     <div id="grid" class="grid"></div>
 
   </section>
 
-  <!-- ======================================
-       NEW v1.9
-       GOAL ANNOUNCEMENT
-       BELOW THE ENTIRE MUSIC LIBRARY
-       ====================================== -->
+  <!-- GOAL ANNOUNCEMENT -->
 
   <section
     id="goal-announcement"
@@ -728,18 +701,13 @@ a:focus-visible {
     <!-- ORIGINAL CREATOR -->
 
     <div class="creator-link">
-
-      Announcement recordings by Nick + 
-
+      Announcement recordings by Nick +
       <a
         href="https://www.atmoscraft.com/cuhl3sabres/"
         target="_blank"
         rel="noopener noreferrer">
-
         Atmoscraft ↗
-
       </a>
-
     </div>
 
   </section>
@@ -799,6 +767,9 @@ a:focus-visible {
 
   /* ==========================================
      3. MUSIC CONFIGURATION
+
+     NEW v2.0:
+     Preserve optional start and end settings.
      ========================================== */
 
   const defaultNames = [
@@ -836,9 +807,59 @@ a:focus-visible {
         defaultNames[index] ||
         `Song ${index + 1}`,
       type: "audio",
-      url: ""
+      url: "",
+      start: 0
     })
   );
+
+  /*
+   * Convert a start time to seconds.
+   *
+   * Supported formats:
+   *   start: 63
+   *   start: "63"
+   *   start: "1:03"
+   *
+   * Invalid values default to zero.
+   */
+
+  function parseStartTime(value) {
+
+    if (
+      value === undefined ||
+      value === null ||
+      value === ""
+    ) {
+      return 0;
+    }
+
+    if (typeof value === "number") {
+      return Number.isFinite(value)
+        ? Math.max(0, value)
+        : 0;
+    }
+
+    const input = String(value).trim();
+
+    if (/^\d+(\.\d+)?$/.test(input)) {
+      return Math.max(0, Number(input));
+    }
+
+    if (/^\d+:\d{1,2}$/.test(input)) {
+
+      const parts = input.split(":").map(Number);
+
+      return parts[0] * 60 + parts[1];
+    }
+
+    return 0;
+  }
+
+  /*
+   * NEW:
+   * Keep every configured property,
+   * including start and end.
+   */
 
   const tracks = defaultTracks.map(
     (fallback, index) => {
@@ -852,12 +873,20 @@ a:focus-visible {
       }
 
       return {
+        ...fallback,
+        ...configured,
+
         label:
           configured.label || fallback.label,
+
         type:
           configured.type || fallback.type,
+
         url:
-          configured.url || ""
+          configured.url || "",
+
+        start:
+          parseStartTime(configured.start)
       };
     }
   );
@@ -963,6 +992,69 @@ a:focus-visible {
 
     } catch {
       return null;
+    }
+  }
+
+  /*
+   * NEW v2.0:
+   * Determine the desired YouTube start time.
+   *
+   * Priority:
+   * 1. track.start
+   * 2. URL parameter t=
+   * 3. URL parameter start=
+   * 4. Default zero
+   *
+   * Examples:
+   *   start: 63
+   *   ?t=63s
+   *   ?t=1m3s
+   *   ?start=63
+   */
+
+  function getYouTubeStart(track) {
+
+    if (
+      track.start !== undefined &&
+      track.start !== null &&
+      track.start !== ""
+    ) {
+      return parseStartTime(track.start);
+    }
+
+    try {
+
+      const parsed = new URL(track.url);
+
+      const raw =
+        parsed.searchParams.get("t") ||
+        parsed.searchParams.get("start");
+
+      if (!raw) {
+        return 0;
+      }
+
+      const normalized = raw.toLowerCase();
+
+      const match = normalized.match(
+        /^(?:(\d+)h)?(?:(\d+)m)?(?:(\d+)s?)?$/
+      );
+
+      if (match && match[0]) {
+
+        const hours = Number(match[1] || 0);
+        const minutes = Number(match[2] || 0);
+        const seconds = Number(match[3] || 0);
+
+        return hours * 3600 +
+               minutes * 60 +
+               seconds;
+      }
+
+      return parseStartTime(raw);
+
+    } catch {
+      return 0;
     }
   }
 
@@ -1115,14 +1207,8 @@ a:focus-visible {
   /* ==========================================
      8. STOP MAIN MUSIC ONLY
 
-     IMPORTANT v1.9:
-     Switching songs must NOT stop announcements.
-
-     This function controls only:
-     - YouTube
-     - MP3
-     - Main GOAL music
-     - Spotify
+     Switching songs must NOT stop
+     independent announcements.
      ========================================== */
 
   function stopPlayback() {
@@ -1141,11 +1227,8 @@ a:focus-visible {
     if (youtubeReady && youtubePlayer) {
 
       try {
-
         youtubePlayer.stopVideo();
-
       } catch (error) {
-
         console.warn(
           "YouTube stop failed",
           error
@@ -1287,8 +1370,10 @@ a:focus-visible {
   /* ==========================================
      10. PLAY MAIN MUSIC
 
-     v1.9:
-     Does NOT stop announcements.
+     NEW v2.0:
+     YouTube supports startSeconds.
+
+     Announcements remain independent.
      ========================================== */
 
   function playTrack(track, button = null) {
@@ -1365,12 +1450,52 @@ a:focus-visible {
 
       currentVideoId = videoId;
 
+      const startSeconds =
+        getYouTubeStart(track);
+
       youtubeHost.classList.remove("hidden");
 
-      youtubePlayer.loadVideoById(videoId);
+      /*
+       * FIX:
+       *
+       * Old code:
+       * youtubePlayer.loadVideoById(videoId);
+       *
+       * New code:
+       * Pass startSeconds to YouTube API.
+       *
+       * Example:
+       * Levels -> start: 63
+       */
 
-      playerStatus.textContent =
-        "Requested playback...";
+      try {
+
+        youtubePlayer.loadVideoById({
+          videoId: videoId,
+          startSeconds: startSeconds
+        });
+
+        playerStatus.textContent =
+          startSeconds > 0
+            ? "Starting at " +
+              Math.floor(startSeconds / 60) +
+              ":" +
+              String(
+                Math.floor(startSeconds % 60)
+              ).padStart(2, "0") +
+              "..."
+            : "Requested playback...";
+
+      } catch (error) {
+
+        console.warn(
+          "YouTube playback failed",
+          error
+        );
+
+        playerStatus.textContent =
+          "Unable to start YouTube playback.";
+      }
 
       return;
     }
@@ -1639,8 +1764,7 @@ a:focus-visible {
   }
 
   /* ==========================================
-     12. NEW v1.9
-     GOAL ANNOUNCEMENT CONFIGURATION
+     12. GOAL ANNOUNCEMENT CONFIGURATION
      ========================================== */
 
   // Player numbers from the original
@@ -1655,9 +1779,6 @@ a:focus-visible {
 
   const ANNOUNCEMENT_AUDIO_BASE =
     "https://audio.atmoscraft.com/hockey/clubs/sabres/cuhl3/announcements/";
-
-  // Display names and original filenames
-  // are intentionally different for Assist 1.
 
   const ANNOUNCEMENT_GROUPS = [
     {
@@ -1691,7 +1812,7 @@ a:focus-visible {
     );
 
   // Independent audio tracks.
-  // They are NOT controlled by stopPlayback().
+  // NOT controlled by stopPlayback().
 
   const announcementTracks = new Map();
 
@@ -1738,7 +1859,6 @@ a:focus-visible {
   function updateAnnouncementStatus() {
 
     const playing = [];
-
     let pausedCount = 0;
 
     announcementTracks.forEach(track => {
@@ -1822,7 +1942,6 @@ a:focus-visible {
   /* ==========================================
      16. ANNOUNCEMENT PLAY / PAUSE / RESUME
 
-     IMPORTANT:
      Never call stopPlayback() here.
 
      Goal music continues playing.
@@ -1856,7 +1975,7 @@ a:focus-visible {
       } catch (error) {}
     }
 
-    // Play directly from the user tap.
+    // Play directly from user tap.
     // Important for iPhone Safari.
 
     let attempt;
@@ -2003,7 +2122,7 @@ a:focus-visible {
       }
     );
 
-    // Audio failed to load.
+    // Recording failed.
 
     audio.addEventListener(
       "error",
@@ -2090,20 +2209,15 @@ a:focus-visible {
   /* ==========================================
      20. GLOBAL STOP
 
-     v1.9:
-     The TOP STOP button controls everything.
-
      Main music + Goal Announcement
      ========================================== */
 
   function stopEverything() {
 
     // Stop YouTube / Spotify / MP3 / Goal music.
-
     stopPlayback();
 
     // Stop Goal / Assist 1 / Assist 2.
-
     stopAllAnnouncements();
   }
 
@@ -2140,7 +2254,6 @@ a:focus-visible {
      ========================================== */
 
   renderButtons();
-
   renderAnnouncements();
 
 })();
