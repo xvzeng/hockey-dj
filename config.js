@@ -166,7 +166,7 @@ window.HOCKEY_DJ_TRACKS = [
     label: "Centuries",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=LBr7kECsjcQ",
-    start: 2,
+    start: 17,
     featured: false
   },
   {
@@ -207,7 +207,7 @@ window.HOCKEY_DJ_TRACKS = [
     label: "High Hopes",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=IPXIgEAGe4U",
-    start: 16,
+    start: 11,
     featured: false
   },
   {
@@ -272,6 +272,7 @@ window.HOCKEY_DJ_TRACKS = [
     label: "White Clouds",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=PGkI2Yi4QUQ",
+    start: 19,
     featured: false
   },
 
@@ -281,18 +282,21 @@ window.HOCKEY_DJ_TRACKS = [
     label: "Immortal",
     type: "youtube",
     url: "https://youtu.be/2R06ch5QYYA?si=U4o4h1CRD_-Fb95F",
+     start: 59,
     featured: false
   },
   {
     label: "Breathe",
     type: "youtube",
     url: "https://youtu.be/LGG6OXR3W5I?si=0bV5OIJaA0q1MMlO",
+      start: 30,
     featured: false
   },
   {
     label: "Stampede",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=Qt0aBhKoeFc",
+       start: 60,
     featured: false
   },
 
@@ -302,18 +306,21 @@ window.HOCKEY_DJ_TRACKS = [
     label: "Sandstorm",
     type: "youtube",
     url: "https://youtu.be/hQ5ufAE3d7w?si=llfTDHbs6ngKvhMy",
+        start: 29,
     featured: false
   },
   {
     label: "El Mariachi",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=ocLD1FW0WKg",
+        start: 16,
     featured: false
   },
   {
     label: "Tremor",
     type: "youtube",
     url: "https://youtu.be/tRwJ-Yx2u6A?si=AHsTt_fNCbae-EMY",
+         start: 45,
     featured: false
   },
 
@@ -323,25 +330,28 @@ window.HOCKEY_DJ_TRACKS = [
     label: "Thunderstruck - Instrumental",
     type: "youtube",
     url: "https://youtu.be/mi0gw3iG1rE?si=imMjlOtop7MbopOW",
+    start: 39,
     featured: false
   },
   {
     label: "Song 2 - Blur",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=SSbBvKaM6sk",
+     start: 15,
     featured: false
   },
   {
-    label: "Best Day of My Life",
+    label: "Best Day of My Life ⏸️",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=Y66j_BUCBMY",
+      start: 3,
     featured: false
   },
 
   // ---------- ROW 16 ----------
 
   {
-    label: "Sirius",
+    label: "Sirius ⏸️",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=OkC_oi0ksuw",
     featured: false
@@ -350,6 +360,7 @@ window.HOCKEY_DJ_TRACKS = [
     label: "The Final Countdown",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=9jK-NcRmVcw",
+       start: 13,
     featured: false
   },
   {
@@ -377,6 +388,7 @@ window.HOCKEY_DJ_TRACKS = [
     label: "Thunder",
     type: "youtube",
     url: "https://www.youtube.com/watch?v=fKopy74weus",
+       start: 22,
     featured: false
   },
 
