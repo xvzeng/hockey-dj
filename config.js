@@ -131,7 +131,7 @@ window.HOCKEY_DJ_TRACKS = [
     url: 'https://www.youtube.com/watch?v=dvgZkm1xWPE' },
 
 {
-  label: 'Hall of Fame' ⏸️,
+  label: 'Hall of Fame ⏸️' ,
   type: 'youtube',
   url: 'https://www.youtube.com/watch?v=dtgoDXEOxTM'
 },
@@ -150,7 +150,7 @@ window.HOCKEY_DJ_TRACKS = [
      start: 02,
      featured: false},
 
-  { label: 'Try Everything' ⏸️, type: 'youtube',
+  { label: 'Try Everything ⏸️' , type: 'youtube',
     url: 'https://youtu.be/6z7f4IhF4Gg?si=JUTjNgKJWEOu7Nrp' },
 
   // ---------- ROW 8 ----------
